@@ -93,12 +93,14 @@ For devices with only one page of mappings (NN-XT, Basimilus Iteritas Alter), on
 
 **Codec files** (`OXI_E16.luacodec` + `OXI_E16.lua`):
 ```
-/Library/Application Support/Propellerhead Software/Remote/Codecs/Lua Codecs/OXI Instruments/
+/Applications/Reason 13.app/Contents/Resources/Remote/DefaultCodecs/Lua Codecs/OXI Instruments
 ```
+
+
 
 **Map file** (`OXI_E16.remotemap`):
 ```
-/Library/Application Support/Propellerhead Software/Remote/Maps/
+/Applications/Reason 13.app/Contents/Resources/Remote/DefaultMaps
 ```
 
 Create the `OXI Instruments` folder if it doesn't exist.
