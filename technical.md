@@ -62,28 +62,24 @@ Scenes 7, 10, 11, and 13 are Rack Extensions — you need those REs installed in
 ## E16 Hardware Setup
 
 The codec handles the Reason side — sending a Program Change to the E16 when device focus changes. But the E16 also needs hardware scenes configured that match what the remotemap expects.
-
-### MIDI settings (required)
-
+ 
+### MIDI settings
+ 
 On the E16:
 1. **Conf → MIDI → PC Channel = 8**
 2. **PC receive port = USB1**
-3. **Encoders: CC 1–127, MIDI Channel 1, Absolute mode** — CC numbers increment continuously across pages (Page 1 = CC 1–16, Page 2 = CC 17–32, Page 3 = CC 33–48, etc.)
-4. **Encoder pushes: CC 64–79, MIDI Channel 2, Press & Release mode**
-   - Button 1 = CC 64, Button 2 = CC 65, … Button 16 = CC 79
 
-### Hardware scenes
+### Loading scene files
+ 
+Pre-configured `.oxie16` files are included — load them using the [OXI App](https://oxiinstruments.com) (free download).
+ 
+1. Open the OXI App and connect the E16 via USB
+2. Click **Select a storage directory** and point it to your downloaded scene files
+3. Go to the **Scenes** tab → drag each file from **On Computer** to the matching slot in **On Device** (Subtractor → S.1, Thor → S.2, etc.)
+4. Restart the E16 if scenes don't appear immediately
 
-Each of the 16 E16 hardware scenes should be configured with encoder CC numbers that increment continuously across pages:
-
-- **Page 1** — encoders send CC 1–16 on MIDI channel 1
-- **Page 2** — encoders send CC 17–32 on MIDI channel 1
-- **Page 3** — encoders send CC 33–48 on MIDI channel 1
-- And so on, up to Page 8 (CC 113–127 on the last encoder)
-
-This maps directly to `Rotary 1–16` (page 1), `Rotary 17–32` (page 2), `Rotary 33–48` (page 3), etc. in the remotemap. The codec defines Rotary items for CC 1–127 continuously — there's no reset between pages.
-
-For devices with only one page of mappings (NN-XT, Basimilus Iteritas Alter), only a single E16 scene page needs to be configured.
+**Encoders: CC 1–127, MIDI Ch 1, Absolute** — CCs increment across pages (Page 1 = CC 1–16, Page 2 = CC 17–32, etc.)
+**Encoder pushes: CC 64–79, MIDI Ch 2, Press & Release** (Button 1 = CC 64 … Button 16 = CC 79)
 
 ---
 
