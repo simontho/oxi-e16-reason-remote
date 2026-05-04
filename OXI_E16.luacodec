@@ -1,0 +1,27 @@
+-- OXI_E16.luacodec
+-- Entry point file: registers the OXI E16 with Reason's
+-- control surface preferences dropdown.
+--
+-- INSTALL THIS FILE (and OXI_E16.lua) to:
+--   macOS:   /Library/Application Support/Propellerhead Software/
+--              Remote/Codecs/Lua Codecs/OXI Instruments/
+--   Windows: C:\ProgramData\Propellerhead Software\
+--              Remote\Codecs\Lua Codecs\OXI Instruments\
+--
+-- Both files must be in the same "OXI Instruments" subfolder.
+
+function remote_supported_control_surfaces()
+  local surfaces = {
+    {
+      manufacturer          = "OXI Instruments",
+      model                 = "OXI E16",
+      source                = "OXI_E16.lua",
+      in_ports              = { { description = "MIDI In" } },
+      out_ports             = { { description = "MIDI Out" } },
+      has_keyboard          = false,
+      setup_info_text       = "Set the OXI E16 PC receive channel to MIDI Channel 8 in Conf > MIDI > PC Channel. Encoders should be set to CC 1-16 on MIDI Channel 1.",
+      setup_user_action_text = "Please ensure your OXI E16 has PC Channel set to 8 before continuing.",
+    },
+  }
+  return surfaces
+end
