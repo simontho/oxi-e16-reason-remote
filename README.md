@@ -46,17 +46,18 @@ Scenes marked with a developer name in italics are third-party Rack Extensions �
 On the E16:
 1. **Conf → MIDI → PC Channel = 8**
 2. **PC receive port = USB1**
-3. **Encoders: CC 1–127, MIDI Ch 1, Absolute** — CCs increment across pages (Page 1 = CC 1–16, Page 2 = CC 17–32, etc.)
-4. **Encoder pushes: CC 64–79, MIDI Ch 2, Press & Release** (Button 1 = CC 64 … Button 16 = CC 79)
+
 ### Loading scene files
  
 Pre-configured `.oxie16` files are included — load them using the [OXI App](https://oxiinstruments.com) (free download).
  
 1. Open the OXI App and connect the E16 via USB
 2. Click **Select a storage directory** and point it to your downloaded scene files
-3. Go to the **Scenes** tab → drag each file from **On Computer** to the matching slot in **On Device** (Scene 1 → S.1, Scene 2 → S.2, etc.)
+3. Go to the **Scenes** tab → drag each file from **On Computer** to the matching slot in **On Device** (Subtractor → S.1, Thor → S.2, etc.)
 4. Restart the E16 if scenes don't appear immediately
-To assign a scene to a quick-access knob: hold **[Shift]** + tap the knob, turn to select your scene, tap to confirm.
+
+**Encoders: CC 1–127, MIDI Ch 1, Absolute** — CCs increment across pages (Page 1 = CC 1–16, Page 2 = CC 17–32, etc.)
+**Encoder pushes: CC 64–79, MIDI Ch 2, Press & Release** (Button 1 = CC 64 … Button 16 = CC 79)
  
 ---
  
@@ -64,11 +65,11 @@ To assign a scene to a quick-access knob: hold **[Shift]** + tap the knob, turn 
  
 **macOS** — copy codec files (`OXI_E16.luacodec` + `OXI_E16.lua`) to:
 ```
-/Library/Application Support/Propellerhead Software/Remote/Codecs/Lua Codecs/OXI Instruments/
+/Applications/Reason 13.app/Contents/Resources/Remote/DefaultCodecs/Lua Codecs/OXI Instruments
 ```
 Copy `OXI_E16.remotemap` to:
 ```
-/Library/Application Support/Propellerhead Software/Remote/Maps/
+/Applications/Reason 13.app/Contents/Resources/Remote/DefaultMaps
 ```
  
 **Windows** — same files go to:
