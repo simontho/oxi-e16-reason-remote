@@ -2,7 +2,15 @@
  
 Automatic scene switching for Reason using the [OXI Instruments E16](https://oxiinstruments.com/e16/) controller. When you click a device in Reason's rack, the codec sends a Program Change to the E16 — no button presses needed. Each scene maps up to 127 encoders across multiple pages with full LED ring feedback.
  
-> This codec handles the Reason ↔ E16 communication. You also need matching hardware scenes loaded on the E16 — pre-configured `.oxie16` files are included for each instrument.
+## What's Included
+
+| File | Purpose |
+|---|---|
+| `OXI_E16.luacodec` | Registers the controller with Reason |
+| `OXI_E16.lua` | The Remote codec — scene switching logic and encoder feedback |
+| `OXI_E16.remotemap` | Maps Reason device parameters to E16 encoders, per scene |
+
+> **Note:** This codec handles the Reason ↔ E16 communication only. You also need a corresponding hardware scene configured on the E16 itself for each instrument. See [E16 Hardware Setup](#e16-hardware-setup).
  
 ---
  
