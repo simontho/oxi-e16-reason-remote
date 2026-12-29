@@ -18,30 +18,119 @@ Click a device in Reason and the E16 follows it: the screen shows the device's n
 
 ## Requirements
 
-- OXI E16, firmware 1.3.1 or later (it uses the E16's Remote mode).
-- Reason with Remote control surface support. Tested with Reason 13.5.1 on macOS and an E16 with firmware 1.3.1 (hardware V5). Windows should work but hasn't been tested yet.
-- The E16 connected over USB.
-- Nothing to install on the E16: the surface uses the E16's built-in Remote mode, so no script or scene is needed.
+| You need | Notes |
+|---|---|
+| **OXI E16** with firmware **1.3.1** or later | Connected to your computer over USB. |
+| **Reason** | Tested with Reason 13.5.1 on macOS. Windows should work but hasn't been tested yet. |
+
+> [!NOTE]
+> **Nothing to install on the E16.** The surface uses the E16's built-in Remote mode, so you don't need any E16 script or scene.
 
 ## Install
 
-1. **Quit Reason.**
-2. Download the latest release zip from the [Releases](../../releases) page and unzip it.
-3. Copy the files into Reason's Remote folder (create any folder that doesn't exist):
+Installing takes about five minutes. You copy four files into Reason's Remote folder, then add the surface in Reason's preferences.
 
-   | File | macOS | Windows |
-   |---|---|---|
-   | `OXI_E16_Remote.lua`, `OXI_E16_Remote.luacodec`, `OXI_E16_Remote.png` | `~/Library/Application Support/Propellerhead Software/Remote/Codecs/Lua Codecs/OXI Instruments/` | `%APPDATA%\Propellerhead Software\Remote\Codecs\Lua Codecs\OXI Instruments\` |
-   | `OXI_E16_Remote.remotemap` | `~/Library/Application Support/Propellerhead Software/Remote/Maps/OXI Instruments/` | `%APPDATA%\Propellerhead Software\Remote\Maps\OXI Instruments\` |
+### Step 1: Quit Reason
 
-   On macOS, `~/Library` is hidden: in Finder, press Cmd + Shift + G and paste the path.
-4. Start Reason and open **Preferences → Control Surfaces → Add manually**. Choose **OXI Instruments → OXI E16 Remote**.
-5. Set **MIDI Input = OXI E16 Port 1** and **MIDI Output = OXI E16 Port 2**. (Reason can't open Port 1 for output; the E16 also listens on Port 2.)
-6. Make sure **Use with Reason** is ticked for OXI E16 Remote, and **off** for any other surface that uses the E16.
+Reason only looks for new control surfaces when it starts.
 
-The E16 switches into Remote mode and shows the Song page. Click a device in the rack and the E16 follows it.
+### Step 2: Download the files
 
-**Updating:** remove the surface in Preferences, quit Reason, replace the files, then add the surface again. Reason caches a surface's controls, so re-adding is needed whenever a release adds new ones.
+1. Go to the [Releases](../../releases) page.
+2. Download the latest `oxi-e16-reason-remote-….zip` and unzip it.
+
+Inside the unzipped folder there is a `Remote` folder. It has the same layout as Reason's own Remote folder:
+
+```
+Remote/
+├── Codecs/Lua Codecs/OXI Instruments/
+│   ├── OXI_E16_Remote.lua
+│   ├── OXI_E16_Remote.luacodec
+│   └── OXI_E16_Remote.png
+└── Maps/OXI Instruments/
+    └── OXI_E16_Remote.remotemap
+```
+
+### Step 3: Open Reason's Remote folder
+
+<details open>
+<summary><b>macOS</b></summary>
+
+1. In Finder, press **Cmd + Shift + G**.
+2. Paste this path and press **Return**:
+
+   ```
+   ~/Library/Application Support/Propellerhead Software/Remote
+   ```
+
+</details>
+
+<details open>
+<summary><b>Windows</b></summary>
+
+1. Press **Windows + R**.
+2. Paste this path and press **Enter**:
+
+   ```
+   %APPDATA%\Propellerhead Software\Remote
+   ```
+
+</details>
+
+### Step 4: Copy the files
+
+Copy each file from the download into the same folder inside Reason's Remote folder:
+
+| Copy these files | Into this folder inside `Remote` |
+|---|---|
+| `OXI_E16_Remote.lua`<br>`OXI_E16_Remote.luacodec`<br>`OXI_E16_Remote.png` | `Codecs` › `Lua Codecs` › `OXI Instruments` |
+| `OXI_E16_Remote.remotemap` | `Maps` › `OXI Instruments` |
+
+> [!TIP]
+> If the `OXI Instruments` folder doesn't exist yet, create it. Name it exactly `OXI Instruments`.
+
+### Step 5: Add the surface in Reason
+
+1. Start Reason.
+2. Open the preferences:
+   - **macOS:** **Reason** menu › **Preferences…**
+   - **Windows:** **Edit** menu › **Preferences…**
+3. Click the **Control Surfaces** tab.
+4. Click **Add manually**.
+5. Choose:
+
+   | Setting | Choose |
+   |---|---|
+   | **Manufacturer** | OXI Instruments |
+   | **Model** | OXI E16 Remote |
+   | **MIDI Input** | OXI E16 Port 1 |
+   | **MIDI Output** | OXI E16 Port **2** |
+
+6. Click **OK**.
+7. Make sure **Use with Reason** is ticked for **OXI E16 Remote**.
+
+> [!IMPORTANT]
+> Use **Port 2** for the output, not Port 1. Reason can't send to Port 1, and the E16 listens on Port 2 too.
+>
+> If another control surface also uses the E16, untick its **Use with Reason**. Only one surface can use the E16 at a time.
+
+### Step 6: Check that it works
+
+- The E16's screen changes to the **Song page**: `Song     Main 1` at the top, with labels such as `Play`, `Rec` and `Loop`.
+- Click a device in Reason's rack, for example a SubTractor. The E16 shows its name and its knob labels.
+
+It works. Continue with [Quick start](#quick-start).
+
+If nothing changes on the E16, see [Troubleshooting](docs/USER_GUIDE.md#troubleshooting) in the user guide.
+
+### Updating to a new version
+
+Reason remembers a surface's controls, so remove and re-add the surface when you update:
+
+1. In Reason's preferences, **Control Surfaces** tab: select **OXI E16 Remote** and click **Delete**.
+2. Quit Reason.
+3. Copy the new files over the old ones (steps 2 to 4).
+4. Start Reason and add the surface again (step 5).
 
 ## Quick start
 
