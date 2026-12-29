@@ -1,6 +1,6 @@
 # OXI E16 Remote: user guide
 
-This guide explains what the OXI E16 Remote surface does in Reason, how to read the E16's screen and rings while it runs, the Song page, how to customise the map, and what to do when something goes wrong. Installation is in the [README](../README.md#install).
+This guide explains what the OXI E16 Remote surface does in Reason, how to read the E16's screen and rings while it runs, the Song page, how to customize the map, and what to do when something goes wrong. Installation is in the [README](../README.md#install).
 
 ## Contents
 
@@ -12,7 +12,7 @@ This guide explains what the OXI E16 Remote surface does in Reason, how to read 
 - [Browsing patches](#browsing-patches)
 - [The Song page](#the-song-page)
 - [Devices](#devices)
-- [Customising](#customising)
+- [Customizing](#customizing)
 - [Troubleshooting](#troubleshooting)
 
 ## How it works
@@ -43,9 +43,9 @@ While the surface is active, the E16's own scenes and scripts don't run. See [Le
 
 ## The rings
 
-Each knob's ring shows the parameter's value, in a colour that tells you what kind of parameter it is:
+Each knob's ring shows the parameter's value, in a color that tells you what kind of parameter it is:
 
-| Colour | Function | Examples |
+| Color | Function | Examples |
 |---|---|---|
 | Rose | Envelope | Attack, Decay, Sustain, Release |
 | Blue | Filter | Freq, Resonance, Filter Env Amount |
@@ -56,9 +56,9 @@ Each knob's ring shows the parameter's value, in a colour that tells you what ki
 | Orange | Effects | Delay, Reverb, Chorus |
 | Pink | Sequence | Steps, Patterns, Gate, Swing |
 
-Knob 16 (the patch knob) lights in the device's own colour. A parameter that doesn't fit any group shows the device colour, dimmed. Parameters that go from negative to positive (pan, bipolar amounts, fine tune) draw their ring from the centre.
+Knob 16 (the patch knob) lights in the device's own color. A parameter that doesn't fit any group shows the device color, dimmed. Parameters that go from negative to positive (pan, bipolar amounts, fine tune) draw their ring from the center.
 
-The rings are kept deliberately dim so the colours stay distinct in a dark room. To make them brighter, see [Ring brightness](#ring-brightness).
+The rings are kept deliberately dim so the colors stay distinct in a dark room. To make them brighter, see [Ring brightness](#ring-brightness).
 
 ## Knobs and pushes
 
@@ -69,7 +69,7 @@ The rings are kept deliberately dim so the colours stay distinct in a dark room.
 
 Most devices have several pages (up to 12). Hold **Shift** to see them:
 
-- Knobs 1–n show the page names. The current one is highlighted and its ring is full; the other pages' rings show in the colour of that page's main function, dimmed.
+- Knobs 1–n show the page names. The current one is highlighted and its ring is full; the other pages' rings show in the color of that page's main function, dimmed.
 - The header shows `PG 3/8` (page 3 of 8).
 - **Shift + push 1–12** goes to that page.
 - **Shift + push 15** brings up the [Song page](#the-song-page) (shown as `Song` on knob 15).
@@ -156,7 +156,7 @@ Notes:
 - **Combinator:** page 1 is the Combinator's own knobs and buttons.
 - **Kong:** its pages are per function (level, decay, tone, pitch…), with each pad's switches on the pushes.
 
-## Customising
+## Customizing
 
 The files are plain text. Make a backup first, and after any change **remove the surface, quit Reason, copy the files and add the surface again**.
 
@@ -173,13 +173,13 @@ Map	Button 3		Osc2 On/Off
 - **Push** *k* uses the page's push bank *b*: `Button` 16 × (b − 1) + k. A device's banks are the second string in its row of `SCOPES` in `OXI_E16_Remote.lua` (one character per page: `0` = no pushes, `1`–`9`, then `A`–`C` for banks 10–12).
 - The parameter names must be exactly Reason's names. Reason's Remote Info documentation lists every device's remotable items.
 
-### Page names and colours
+### Page names and colors
 
-Each device's row in `SCOPES` (in `OXI_E16_Remote.lua`) holds its page names (up to 4 characters each, separated by spaces), its push banks and its colour. The number of page names must match the pages the map uses.
+Each device's row in `SCOPES` (in `OXI_E16_Remote.lua`) holds its page names (up to 4 characters each, separated by spaces), its push banks and its color. The number of page names must match the pages the map uses.
 
 ### Ring brightness
 
-`RING_TOP` near the top of `OXI_E16_Remote.lua` sets how bright the rings are (default 5; OXI's own colours go up to about 22). Higher is brighter; below 5 the colours start to look alike.
+`RING_TOP` near the top of `OXI_E16_Remote.lua` sets how bright the rings are (default 5; OXI's own colors go up to about 22). Higher is brighter; below 5 the colors start to look alike.
 
 ### Adding a device
 

@@ -1,8 +1,8 @@
 # OXI E16 Remote for Reason
 
-A Reason Remote control surface for the [OXI E16](https://oxiinstruments.com/) that turns it into a dedicated, self-labelling controller for Reason's devices.
+A Reason Remote control surface for the [OXI E16](https://oxiinstruments.com/) that turns it into a dedicated, self-labeling controller for Reason's devices.
 
-Click a device in Reason and the E16 follows it: the screen shows the device's name, the page, and a label for each of the 16 knobs, and each knob's ring lights in a colour that tells you what it does (envelope, filter, pitch, modulation…). Turn a knob and the header shows the parameter and its value. With no device selected, the E16 becomes a transport and song controller.
+Click a device in Reason and the E16 follows it: the screen shows the device's name, the page, and a label for each of the 16 knobs, and each knob's ring lights in a color that tells you what it does (envelope, filter, pitch, modulation…). Turn a knob and the header shows the parameter and its value. With no device selected, the E16 becomes a transport and song controller.
 
 > Unofficial. Not made or supported by OXI Instruments or Reason Studios.
 
@@ -10,7 +10,7 @@ Click a device in Reason and the E16 follows it: the screen shows the device's n
 
 - **34 devices mapped**, most on several pages (up to 12): Reason's synths, samplers, drum machines, players and effects, the mixer channel strip, and a few Rack Extensions. Full list: [docs/DEVICES.md](docs/DEVICES.md).
 - **Its own screen layout.** The device and page name in the header, a 4-character label in each knob's cell (`Freq`, `Reso`, `Sust`), the knob you're using highlighted, and the parameter's value in the header while you turn.
-- **Rings coloured by function.** Envelope rose, filter blue, pitch green, tone cyan, modulation purple, level white, effects orange, sequencing pink.
+- **Rings colored by function.** Envelope rose, filter blue, pitch green, tone cyan, modulation purple, level white, effects orange, sequencing pink.
 - **Pages on Shift.** Hold Shift to see the device's pages and press a push to jump to one.
 - **Pushes do things too.** Each page has its own set of switches on the pushes (filter on, sync, mute, pattern select…).
 - **Patch browsing on knob 16.** One patch per detent, however fast you turn, with the patch name in the header.
@@ -164,21 +164,21 @@ Remote/Codecs/Lua Codecs/OXI Instruments/
   OXI_E16_Remote.png          the controller picture Reason shows
 Remote/Maps/OXI Instruments/
   OXI_E16_Remote.remotemap    which knob and push drives which parameter, per device
-docs/USER_GUIDE.md            how it works, the Song page, customising, troubleshooting
+docs/USER_GUIDE.md            how it works, the Song page, customizing, troubleshooting
 docs/DEVICES.md               every device's pages, knob by knob
 CHANGELOG.md, LICENSE
 ```
 
-## Customising
+## Customizing
 
-The map is a plain-text Reason `.remotemap` file: you can change which parameter a knob drives by editing it (keep the tab characters). See [Customising](docs/USER_GUIDE.md#customising) in the user guide for the rules, including how to make the rings brighter.
+The map is a plain-text Reason `.remotemap` file: you can change which parameter a knob drives by editing it (keep the tab characters). See [Customizing](docs/USER_GUIDE.md#customizing) in the user guide for the rules, including how to make the rings brighter.
 
 ## Older version
 
 Before 1.0, this repo held a different, simpler codec (v1.4, surface "OXI Instruments / OXI E16"): it switched the E16's own scenes by Program Change and needed a matching E16 scene for each device. It is kept in [legacy/v1.4](legacy/v1.4) and under the `v1.4` tag. You don't need it for 1.0. If both are installed, only one may have "Use with Reason" on.
 
-## Credits and licence
+## Credits and license
 
-Made by Simon Ho. Thanks to OXI Instruments for documenting the E16's Remote mode. Released under the [MIT licence](LICENSE).
+Made by Simon Ho. Thanks to OXI Instruments for documenting the E16's Remote mode. Released under the [MIT license](LICENSE).
 
 OXI E16 is a product of OXI Instruments. Reason and Rack Extension are trademarks of Reason Studios. Other device names belong to their makers.

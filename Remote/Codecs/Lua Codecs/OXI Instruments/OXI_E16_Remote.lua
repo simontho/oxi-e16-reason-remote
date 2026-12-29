@@ -8,7 +8,7 @@
 -- transport. In = OXI E16 Port 1, Out = OXI E16 Port 2.
 --
 -- Unofficial: not made or supported by OXI Instruments.
--- Copyright (c) 2026 Simon Ho. MIT licence (see LICENSE).
+-- Copyright (c) 2026 Simon Ho. MIT license (see LICENSE).
 -- https://github.com/simontho/oxi-e16-reason-remote
 --
 -- What the E16 shows (v8 draws the screen itself, in pixel mode):
@@ -20,19 +20,19 @@
 --           filled cell (black text on white) marks the last knob
 --           touched and any other touched in the last TOGETHER_MS (two
 --           hands turning at once); none after a device or page change
---   rings:  the values, in the colour of the knob's function (v9.1: one of
+--   rings:  the values, in the color of the knob's function (v9.1: one of
 --           8 groups, from the remotable's name: GROUP_RULES), one brightness
 --           (brightest channel RING_TOP); the patch knob (Select Patch
---           Delta) in the device's colour, a knob no rule covers in the
---           device's colour dimmed; bipolar where the map sets the Bi mode;
+--           Delta) in the device's color, a knob no rule covers in the
+--           device's color dimmed; bipolar where the map sets the Bi mode;
 --           unmapped knobs dark
 --   1 s after a turn: the header shows the short name and Reason's
 --           value text ("F1 Freq  2.1kHz"); after a push, ON / OFF; after a
 --           turn of the patch knob, the patch name
 --   Shift held: the page names on knobs 1-n (the current page filled, its
 --           ring at full, the others and EXIT dimmed), each page knob in its
---           page's main group colour (v9.5: page_ring; none: the device's
---           colour), EXIT on 16, header "<device> PG p/n";
+--           page's main group color (v9.5: page_ring; none: the device's
+--           color), EXIT on 16, header "<device> PG p/n";
 --           Song on 15 (filled while the Song page shows); on the Song page
 --           the header is VERSION_HEADER
 --
@@ -144,8 +144,8 @@ REGION_GAP_MS = 40      -- the header goes out at most once per 40 ms (unless ur
 DISPLAY_WAIT_MS = 100   -- the next rectangle after its reply, or after this long
 BANDS_OVER   = 8        -- more changed regions than this: the 8 bands instead
 SHIFT_NOTE   = 16
-RING_TOP     = 5        -- a device colour's brightest channel (v7: 40, v8.0: 12, v8.1: 10, v8.2: 7)
-SUM_CAP      = 1.5      -- a colour's channel sum is held to SUM_CAP x RING_TOP
+RING_TOP     = 5        -- a device color's brightest channel (v7: 40, v8.0: 12, v8.1: 10, v8.2: 7)
+SUM_CAP      = 1.5      -- a color's channel sum is held to SUM_CAP x RING_TOP
 OVERLAY_DIM  = 0.5      -- the Shift overlay: the other pages' rings and EXIT (the current page at full)
 DEFAULT_RGB  = { 0, 40, 40 }   -- cyan: a device with no scope row (flat)
 EXIT_RGB     = { 40, 0, 0 }    -- flat
@@ -172,11 +172,11 @@ end
 --   page names (4 characters each, one per mapped page; tools/remotemap_check.py
 --   checks the count against the map), button bank per page (0 = none; 1-9, then
 --   A-C for 10-12; past the string's end: none; v6.4's 16 use banks 0-4 only),
---   ring colour R, G, B as ratios (written at max 40; scaled to RING_TOP),
+--   ring color R, G, B as ratios (written at max 40; scaled to RING_TOP),
 --   after each device's front panel in Reason.
 SCOPES = {
   [1]  = { "Main Envs Osc Mod",                     "11111111", {  0, 40, 34 } },  -- SubTractor (teal)
-  [2]  = { "Main Mods Note Vel Gate Crv1 Crv2 SqOs", "22111113", { 40,  0, 40 } },  -- Thor (purple to pink: magenta at the centre)
+  [2]  = { "Main Mods Note Vel Gate Crv1 Crv2 SqOs", "22111113", { 40,  0, 40 } },  -- Thor (purple to pink: magenta at the center)
   [3]  = { "Main Osc1 Osc2 Osc3 Mix Mod Mtrx FX",    "12340000", { 40,  0,  4 } },  -- Europa (dark red)
   [4]  = { "Lvl Dcy DMDc Tone Ptch Snd1 Snd2 Bus",  "11113224", { 40, 26,  6 } },  -- Kong (ochre)
   [5]  = { "OscA OscB Xtra Mod",                    "11200000", { 14, 40,  0 } },  -- Malstrom (green)
@@ -189,7 +189,7 @@ SCOPES = {
   [12] = { "Main Mod Xtra",                         "11111111", {  0, 30, 40 } },  -- Alligator
   [13] = { "Main Dly FX Mod Dest Amt",              "12340000", { 40, 20,  0 } },  -- Ripley (orange)
   [14] = { "1-16 17+",                              "12000000", { 20, 20, 40 } },  -- Combinator
-  [15] = { "Inpt Dyn EQ Send",                      "12340000", { 30, 35, 40 } },  -- Mixer channel strip (a light blue-grey)
+  [15] = { "Inpt Dyn EQ Send",                      "12340000", { 30, 35, 40 } },  -- Mixer channel strip (a light blue-gray)
   [16] = { "Main Voic",                             "12000000", {  0, 40, 12 } },  -- BeatMap (green)
   ["Grain"]    = { "Main Grn Mod FX Voic Xtra M1-4 M5-8", "11211300", { 23, 35, 40 } },  -- light baby blue (v9.4: mod rows)
   ["Polytone"] = { "Main OscA OscB",                "11100000", { 40, 32, 22 } },  -- warm white
@@ -218,7 +218,7 @@ SCOPES = {
 FIXED_NAMES = { [8] = "Dr.REX", [15] = "Mixer Ch", ["Polytone"] = "Polytone" }
 
 -- The Song page (the map's Reason Document block; not in SCOPES, whose string
--- keys are DEVICE_MODES names): page names, flat colour (written at max 40),
+-- keys are DEVICE_MODES names): page names, flat color (written at max 40),
 -- and the Transport Button whose state ring is red (3 = Record). Mint
 -- {8, 40, 8} = (1, 5, 1) at RING_TOP 5.
 SONG = { "Main Edit", { 8, 40, 8 }, 3 }
@@ -443,7 +443,7 @@ function clean(s, n)
   return string.char(unpack(out))
 end
 
--- without trailing spaces (a cell label is centred on its length)
+-- without trailing spaces (a cell label is centered on its length)
 function trim_end(s)
   local n = string.len(s)
   while n > 0 and string.byte(s, n) == 32 do n = n - 1 end
@@ -452,12 +452,12 @@ end
 
 
 -- ==============================================================
--- Ring colours (v8 Decision 1; v9.5: no hue sweep)
+-- Ring colors (v8 Decision 1; v9.5: no hue sweep)
 -- ==============================================================
 
 -- scaled so the brightest channel is RING_TOP, then the channel sum held to
 -- SUM_CAP x RING_TOP; a channel non-zero after scaling never rounds to 0
-function ring_colour(rgb)
+function ring_color(rgb)
   local m = math.max(rgb[1], rgb[2], rgb[3])
   if m <= 0 then return { 0, 0, 0 } end
   local s, t = {}, 0
@@ -477,7 +477,7 @@ function ring_colour(rgb)
   return s
 end
 
--- a ring colour at OVERLAY_DIM (a lit channel keeps at least 1)
+-- a ring color at OVERLAY_DIM (a lit channel keeps at least 1)
 function dim(c)
   local out = {}
   for j = 1, 3 do
@@ -487,26 +487,26 @@ function dim(c)
   end
   return out
 end
-EXIT_RING = dim(ring_colour(EXIT_RGB))
-SONG_RING = ring_colour(SONG[2])          -- (1, 5, 1)
-RED_RING  = ring_colour(EXIT_RGB)         -- Record's state ring
-PLAY_RING = ring_colour(PLAY_RGB)         -- Play's state ring (v9.2)
-ON_RING   = ring_colour(SONG_ON_RGB)      -- the Song page: a toggle on, a knob or push engaged (v9.2)
+EXIT_RING = dim(ring_color(EXIT_RGB))
+SONG_RING = ring_color(SONG[2])          -- (1, 5, 1)
+RED_RING  = ring_color(EXIT_RGB)         -- Record's state ring
+PLAY_RING = ring_color(PLAY_RGB)         -- Play's state ring (v9.2)
+ON_RING   = ring_color(SONG_ON_RGB)      -- the Song page: a toggle on, a knob or push engaged (v9.2)
 
 
 -- ==============================================================
--- Ring colours by function
---   A device page's knob takes its group's colour, from the remotable's name
+-- Ring colors by function
+--   A device page's knob takes its group's color, from the remotable's name
 --   (remote.get_item_name). GROUP_EXACT first ("Key/Name" = in that scope
 --   only), then GROUP_RULES in order, first hit wins: Lua patterns matched
 --   with string.find. A leading "<" / trailing ">" is a word edge (Python's
 --   \b): the name is padded with a space on each side and the edge is %W.
---   "D" = the patch knob: the device's colour; no hit: the device's colour
+--   "D" = the patch knob: the device's color; no hit: the device's color
 --   dimmed. test/remote_codec_test.lua checks every Rotary line of the map
 --   against test/remote_v91_groups.txt.
 -- ==============================================================
 
--- written at max 40, scaled by ring_colour (at RING_TOP 5 in brackets)
+-- written at max 40, scaled by ring_color (at RING_TOP 5 in brackets)
 GROUP_RGB = {
   E = { 40,  4, 20 },   -- Envelope: rose (4,1,3)
   F = {  0,  8, 40 },   -- Filter: blue (0,1,5)
@@ -518,7 +518,7 @@ GROUP_RGB = {
   S = { 40,  0, 16 },   -- Sequence: pink (5,0,2)
 }
 GROUP_RING = {}
-for g, c in pairs(GROUP_RGB) do GROUP_RING[g] = ring_colour(c) end
+for g, c in pairs(GROUP_RGB) do GROUP_RING[g] = ring_color(c) end
 
 GROUP_EXACT = { ["Grain Length"] = "O", ["Noise Rate"] = "O", ["Freq"] = "P", ["Synth Bank"] = "O",
   ["Oscillator A Shift"] = "O", ["Oscillator B Shift"] = "O", ["Multiplex/Spread"] = "S",
@@ -605,14 +605,14 @@ function group_of(name, key)
   return "-"
 end
 
--- the device's own colour at RING_TOP (flat cyan with no scope row)
+-- the device's own color at RING_TOP (flat cyan with no scope row)
 function device_ring(key)
   local row = SCOPES[key]
-  if row == nil then return ring_colour(DEFAULT_RGB) end
-  return ring_colour(row[3])
+  if row == nil then return ring_color(DEFAULT_RGB) end
+  return ring_color(row[3])
 end
 
--- an item's group and ring colour on a device page { name, key, g, rgb }, cached per item
+-- an item's group and ring color on a device page { name, key, g, rgb }, cached per item
 -- while its name and the scope stay
 g_grp = {}
 function item_group(item, key)
@@ -627,7 +627,7 @@ function item_group(item, key)
   g_grp[item] = c
   return c
 end
-function knob_colour(item, key) return item_group(item, key).rgb end
+function knob_color(item, key) return item_group(item, key).rgb end
 
 -- the main group of a page's 16 group letters: the group most knobs have, a tie to the group whose first knob comes
 -- first; the patch knob ("D") and knobs no rule covers ("-") don't count; nil with none
@@ -644,7 +644,7 @@ function main_group(gs)
   return best
 end
 
--- page p's knob colour in the Shift overlay: its main group's colour, the device's colour
+-- page p's knob color in the Shift overlay: its main group's color, the device's color
 -- with no group; cached per page while the scope and the page's 16 remotable names stay
 g_pring = {}
 function page_ring(key, p)
@@ -766,8 +766,8 @@ end
 --   g_shift     : Shift held (the page overlay)
 --   g_touch     : per knob 1-16 the time it was last turned or pushed (filled for TOGETHER_MS)
 --   g_head_ro   : the header readout { item, kind (rotary, button, patch), at }, the last one started
---   g_grp       : per item its group and ring colour by function { name, key, g, rgb } (item_group)
---   g_pring     : per page its overlay ring colour { key, sig, rgb, g } (page_ring, v9.5)
+--   g_grp       : per item its group and ring color by function { name, key, g, rgb } (item_group)
+--   g_pring     : per page its overlay ring color { key, sig, rgb, g } (page_ring, v9.5)
 --   g_last      : the knob (1-16) touched last on this page, 0 = none (its cell stays filled)
 --   g_held      : per push note 0-15 the Button item pressed (for its release)
 --   g_model     : what the screen should show { title, labels[1-16], fills[1-16] }
@@ -966,7 +966,7 @@ function build_state(now)
           lab = PATCH_LABEL
         end
         local v = remote.get_item_value(it) or 0
-        ring = { rgb = knob_colour(it, g_key), amount = math.floor(v * 129 + 0.5), bi = is_bi(it) }
+        ring = { rgb = knob_color(it, g_key), amount = math.floor(v * 129 + 0.5), bi = is_bi(it) }
       end
       local fill = (k == g_last)
       local t = g_touch[k]
