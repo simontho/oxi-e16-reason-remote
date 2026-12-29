@@ -1,0 +1,3550 @@
+Propellerhead Remote Mapping File
+File Format Version	1.0.0
+Control Surface Manufacturer	OXI Instruments
+Control Surface Model	OXI E16 Remote
+Map Version	2.4.0
+
+// ==============================================================
+// OXI E16 Remote Map — v2.4.0
+//
+// WHAT'S NEW IN v2.4.0 (2026-12-26):
+//   Thor (Scene 2): page 8 fills its 8 free knobs with the oscillator
+//   mix (Shaper Drive, Osc 1-3 Mod, Amplifier Gain, Osc levels / balance)
+//   and gets routing toggles on Button 33-48 Latch (bank 3). Kong (Scene
+//   4): Pad Solo on Button 17-32, Drum DM On on 33-48, Drum FX1 On on
+//   49-64 (Latch). EDS06s (Scene 11): pages 7-8, a row per channel (delay,
+//   foldback, bit crush) with Solo / Play pushes. Alligator (Scene 12) and
+//   BeatMap (Scene 16): Previous / Next Patch on knobs 15 / 16; Alligator
+//   page 3 (Shift, Resolution, phaser, delay, pans), BeatMap page 2 (a row
+//   per voice). Combinator (Scene 14): Button 17-32. Dr.REX (Scene 8):
+//   page 2 Xtra, page 3 Loop with Select Loop 1-8 (names from a Reason
+//   export). Every name checked against device-remote-info/. Within v6.4's
+//   items: Rotary <= 127, Button <= 64.
+//
+// WHAT'S NEW IN v2.3.0 (2026-12-26):
+//   Scene 3 (Europa) is 8 pages: Main / Osc1 / Osc2 / Osc3 / Mix / Mod /
+//   Mtrx / FX, with each engine's pushes on Button 17-64 under its page
+//   (bank 2-4); Master Volume moves to knob 13 and the ID line is Select
+//   Patch Delta, as on the other synths. SubTractor (Scene 1) and Malstrom
+//   (Scene 5) get pages 3-4, Monotone (Scene 6) page 3 and its first two
+//   pushes. Dr.REX (Scene 8): Previous / Next Patch on knobs 15 / 16 like
+//   the others (knob 8 had Next Patch), its Filter Env on page 2, and LFO1
+//   Rate / Amount (the names in Reason's list). Every name checked against
+//   device-remote-info/. Within v6.4's items: Rotary <= 127, Button <= 64.
+//
+// WHAT'S NEW IN v2.2.0 (2026-12-26):
+//   Scene 13 (Ripley) is 6 pages with section pushes: Main / Dly /
+//   FX / Mod / Dest / Amt; Button 1-16 on page 1, 17-32 on page 2,
+//   33-48 on page 3, 49-64 on page 4 (each section's On under its knobs).
+//
+// WHAT'S NEW IN v2.1.0 (2026-12-23):
+//   Scene 15 (Reason Main Mixer Channel) is a channel strip, 4 pages:
+//   Inpt / Dyn / EQ / Send. Its old lines used the master section's
+//   Channel 1-16 Level / Pan / Mute names, which a channel doesn't have.
+//
+// WHAT'S NEW IN v2.0.0:
+//   Button 1–16 items added — mapped to encoder push actions.
+//   E16 hardware: each push set to CC, Ch 2, CC nr = encoder
+//   number (1–16), Mode = Press & release, Output = USB1
+//
+// GLOBAL LAYOUT (synths/samplers):
+//   Rotary  1-4  : Amp Attack, Decay, Sustain, Release
+//   Rotary  5-8  : Filter Freq, Res, Env Amt, Drive/extra
+//   Rotary  9-12 : LFO Rate, Amount, Osc/device-specific
+//   Rotary 13-16 : Volume, Portamento, Prev/Next Patch
+//   Rotary 17-32 : Device-specific page 2
+//
+// Kong:   P1=Levels 1-15+Master, P2=Pans+Pitches 1-8,
+//         P3=Pans+Pitches 9-16,  P4=Sends 1-16
+// EDS06s: P1-P6 = Ch 1-6 (1 page each), P7-P8 = X1-3 / X4-6 (a row per channel)
+// Combi:  P1=Rotary 1-16, P2=Rotary 17-32
+// Mixer channel: P1=Input+Level/Pan, P2=Dynamics, P3=EQ, P4=Sends
+// Ripley: P1=Main, P2=Delay, P3=FX, P4=Mod, P5=Mod Dest, P6=Mod Amt
+// Europa: P1=Main, P2-P4=Osc1-3, P5=Mix, P6=Mod, P7=Mod matrix, P8=FX
+// SubTractor: P3=Osc+Filter 2+LFO 2, P4=Vel/Wheel amounts
+// Malstrom: P3=Pitch+Filter Env+Shaper, P4=Mod curves+amounts
+// Monotone: P3=Extras   Dr.REX: P2=Xtra, P3=Loop
+// Thor: P8=Step Seq globals + Osc mix   Alligator: P3=Xtra   BeatMap: P2=Voices
+//
+// TAB FORMAT: Map[TAB]ItemName[TAB][TAB]RemotableName
+// ==============================================================
+
+
+// --------------------------------------------------------------
+// SCENE 1 — SubTractor Analog Synthesizer
+// --------------------------------------------------------------
+Scope	Propellerheads	SubTractor Analog Synthesizer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Amp ADSR | Filter | LFO+Osc | Macro
+// Page 2 (Rotary 17-32): Mod Env | Filter Env | Osc detail
+// Page 3 (Rotary 33-48): Osc octave / phase | Filter 2 | LFO 2 | Kbd track, Mod Env dest, Polyphony, Bend
+// Page 4 (Rotary 49-64): Velocity, mod wheel and external amounts (symmetric: Bi in v8)
+// Pushes: Button 1-16 on every page (v6.4's bank 1)
+Map	Scene 1 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Env Attack
+Map	Rotary 2		Amp Env Decay
+Map	Rotary 3		Amp Env Sustain
+Map	Rotary 4		Amp Env Release
+Map	Rotary 5		Filter Freq
+Map	Rotary 6		Filter Res
+Map	Rotary 7		Filter Env Amount
+Map	Rotary 8		Filter Env Decay
+Map	Rotary 9		LFO1 Rate
+Map	Rotary 10		LFO1 Amount
+Map	Rotary 11		Osc Mix
+Map	Rotary 12		Osc1 Fine Tune		Bi
+Map	Rotary 13		Master Level
+Map	Rotary 14		Portamento
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Mod Env Attack
+Map	Rotary 18		Mod Env Decay
+Map	Rotary 19		Mod Env Sustain
+Map	Rotary 20		Mod Env Release
+Map	Rotary 21		Mod Env Gain
+Map	Rotary 22		Filter Env Attack
+Map	Rotary 23		Filter Env Sustain
+Map	Rotary 24		Filter Env Release
+Map	Rotary 25		Osc2 Fine Tune		Bi
+Map	Rotary 26		Osc1 Semitone
+Map	Rotary 27		Osc2 Semitone
+Map	Rotary 28		Noise Level
+Map	Rotary 29		Noise Decay
+Map	Rotary 30		LFO2 Delay
+Map	Rotary 31		FM Amount
+Map	Rotary 32		Osc1 Phase Diff
+Map	Rotary 33		Osc1 Octave
+Map	Rotary 34		Osc1 Phase Mode
+Map	Rotary 35		Osc2 Octave
+Map	Rotary 36		Osc2 Phase Mode
+Map	Rotary 37		Osc2 Phase Diff
+Map	Rotary 38		Noise Color
+Map	Rotary 39		Filter2 Freq
+Map	Rotary 40		Filter2 Res
+Map	Rotary 41		LFO2 Rate
+Map	Rotary 42		LFO2 Amount
+Map	Rotary 43		LFO2 Dest
+Map	Rotary 44		LFO2 Kbd Track
+Map	Rotary 45		Filter Kbd Track
+Map	Rotary 46		Mod Env Dest
+Map	Rotary 47		Polyphony
+Map	Rotary 48		Pitch Bend Range
+Map	Rotary 49		Amp Vel Amount		Bi
+Map	Rotary 50		Amp Attack Vel Amount		Bi
+Map	Rotary 51		Mix Vel Amount		Bi
+Map	Rotary 52		FM Vel Amount		Bi
+Map	Rotary 53		Filter Env Vel Amount		Bi
+Map	Rotary 54		Filter Decay Vel Amount		Bi
+Map	Rotary 55		Filter2 Freq Vel Amount		Bi
+Map	Rotary 56		Mod Env Vel Amount		Bi
+Map	Rotary 57		Filter Freq Mod Wheel Amount		Bi
+Map	Rotary 58		Filter Res Mod Wheel Amount		Bi
+Map	Rotary 59		FM Mod Wheel Amount		Bi
+Map	Rotary 60		LFO1 Mod Wheel Amount		Bi
+Map	Rotary 61		Phase Vel Amount		Bi
+Map	Rotary 62		Phase Diff Mod Wheel Amount		Bi
+Map	Rotary 63		Filter Freq Ext Mod		Bi
+Map	Rotary 64		LFO1 Ext Mod		Bi
+Map	Button 1		Filter Type
+Map	Button 2		LFO Sync Enable
+Map	Button 3		Osc1 Wave
+Map	Button 4		Osc2 Wave
+Map	Button 5		Osc2 On/Off
+Map	Button 6		Ring Mod
+Map	Button 7		Noise On/Off
+Map	Button 8		Filter2 On/Off
+Map	Button 9		Filter Link Freq On/Off
+Map	Button 10		Mod Env Invert
+Map	Button 11		Filter Env Invert
+Map	Button 12		Osc1 Kbd Track
+Map	Button 13		Osc2 Kbd Track
+Map	Button 14		Key Mode
+Map	Button 15		LFO1 Wave
+Map	Button 16		LFO1 Dest
+
+
+// SCENE 2 — Thor Polysonic Synthesizer
+// --------------------------------------------------------------
+Scope	Propellerheads	Thor Polysonic Synthesizer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16):    Amp ADSR | Filter 1 | LFO 1 | Macro
+// Page 2 (Rotary 17-32):   Filter Env | Filters 2-3 | Delay | LFO 2 | Mod Env
+// Page 3 (Rotary 33-48):   Step Seq — Pattern Step Note 1-16
+// Page 4 (Rotary 49-64):   Step Seq — Pattern Step Vel 1-16
+// Page 5 (Rotary 65-80):   Step Seq — Pattern Step Gate Length 1-16
+// Page 6 (Rotary 81-96):   Step Seq — Pattern Step Curve 1 1-16
+// Page 7 (Rotary 97-112):  Step Seq — Pattern Step Curve 2 1-16
+// Page 8 (Rotary 113-127): SqOs — Step Count / Direction / Run Mode / Octave Range |
+//                          Pattern Reset All / Synced / Rate, Shaper Drive |
+//                          Osc 1-3 Mod, Amplifier Gain | Osc 1+2 Level, 1/2 Balance, Osc 3 Level (v2.4.0)
+// Buttons — three banks (a page's presses pick the bank; all Thor pages in Toggle mode):
+//   Bank 1 (Button 1-16 Latch, CC 64-79):  gate row -> Pattern Step Gate 1-16 (LED tick),
+//                                           reached from step pages 3-7.
+//   Bank 2 (Button 17-32 Latch, CC 80-95): synth toggles (list below, incl. Step Seq Run
+//                                           at Btn 30), reached from synth pages 1/2.
+//   Bank 3 (Button 33-48 Latch, v2.4.0):   page 8 routing: Note Trigger Step Seq / MIDI,
+//                                           Shaper Output Dest, Osc 1-3 To Filter 1 / 2, Filter 2 To Amp.
+Map	Scene 2 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Env Attack
+Map	Rotary 2		Amp Env Decay
+Map	Rotary 3		Amp Env Sustain
+Map	Rotary 4		Amp Env Release
+Map	Rotary 5		Filter 1 Freq
+Map	Rotary 6		Filter 1 Res
+Map	Rotary 7		Filter 1 Drive
+Map	Rotary 8		Filter 1 Env Amount
+Map	Rotary 9		LFO 1 Rate
+Map	Rotary 10		LFO 1 Delay
+Map	Rotary 11		Rotary 1
+Map	Rotary 12		Rotary 2
+Map	Rotary 13		Master Level
+Map	Rotary 14		Portamento
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Filter Env Attack
+Map	Rotary 18		Filter Env Decay
+Map	Rotary 19		Filter Env Sustain
+Map	Rotary 20		Filter Env Release
+Map	Rotary 21		Filter 2 Freq
+Map	Rotary 22		Filter 2 Res
+Map	Rotary 23		Filter 3 Freq
+Map	Rotary 24		Filter 3 Res
+Map	Rotary 25		Delay Time
+Map	Rotary 26		Delay Feedback
+Map	Rotary 27		LFO 2 Rate
+Map	Rotary 28		LFO 2 Delay
+Map	Rotary 29		Mod Env Attack
+Map	Rotary 30		Mod Env Decay
+Map	Rotary 31		Mod Env Delay
+Map	Rotary 32		Mod Env Release
+Map	Rotary 33		Pattern Step Note 1
+Map	Rotary 34		Pattern Step Note 2
+Map	Rotary 35		Pattern Step Note 3
+Map	Rotary 36		Pattern Step Note 4
+Map	Rotary 37		Pattern Step Note 5
+Map	Rotary 38		Pattern Step Note 6
+Map	Rotary 39		Pattern Step Note 7
+Map	Rotary 40		Pattern Step Note 8
+Map	Rotary 41		Pattern Step Note 9
+Map	Rotary 42		Pattern Step Note 10
+Map	Rotary 43		Pattern Step Note 11
+Map	Rotary 44		Pattern Step Note 12
+Map	Rotary 45		Pattern Step Note 13
+Map	Rotary 46		Pattern Step Note 14
+Map	Rotary 47		Pattern Step Note 15
+Map	Rotary 48		Pattern Step Note 16
+Map	Rotary 49		Pattern Step Vel 1
+Map	Rotary 50		Pattern Step Vel 2
+Map	Rotary 51		Pattern Step Vel 3
+Map	Rotary 52		Pattern Step Vel 4
+Map	Rotary 53		Pattern Step Vel 5
+Map	Rotary 54		Pattern Step Vel 6
+Map	Rotary 55		Pattern Step Vel 7
+Map	Rotary 56		Pattern Step Vel 8
+Map	Rotary 57		Pattern Step Vel 9
+Map	Rotary 58		Pattern Step Vel 10
+Map	Rotary 59		Pattern Step Vel 11
+Map	Rotary 60		Pattern Step Vel 12
+Map	Rotary 61		Pattern Step Vel 13
+Map	Rotary 62		Pattern Step Vel 14
+Map	Rotary 63		Pattern Step Vel 15
+Map	Rotary 64		Pattern Step Vel 16
+Map	Rotary 65		Pattern Step Gate Length 1
+Map	Rotary 66		Pattern Step Gate Length 2
+Map	Rotary 67		Pattern Step Gate Length 3
+Map	Rotary 68		Pattern Step Gate Length 4
+Map	Rotary 69		Pattern Step Gate Length 5
+Map	Rotary 70		Pattern Step Gate Length 6
+Map	Rotary 71		Pattern Step Gate Length 7
+Map	Rotary 72		Pattern Step Gate Length 8
+Map	Rotary 73		Pattern Step Gate Length 9
+Map	Rotary 74		Pattern Step Gate Length 10
+Map	Rotary 75		Pattern Step Gate Length 11
+Map	Rotary 76		Pattern Step Gate Length 12
+Map	Rotary 77		Pattern Step Gate Length 13
+Map	Rotary 78		Pattern Step Gate Length 14
+Map	Rotary 79		Pattern Step Gate Length 15
+Map	Rotary 80		Pattern Step Gate Length 16
+Map	Rotary 81		Pattern Step Curve 1 1
+Map	Rotary 82		Pattern Step Curve 1 2
+Map	Rotary 83		Pattern Step Curve 1 3
+Map	Rotary 84		Pattern Step Curve 1 4
+Map	Rotary 85		Pattern Step Curve 1 5
+Map	Rotary 86		Pattern Step Curve 1 6
+Map	Rotary 87		Pattern Step Curve 1 7
+Map	Rotary 88		Pattern Step Curve 1 8
+Map	Rotary 89		Pattern Step Curve 1 9
+Map	Rotary 90		Pattern Step Curve 1 10
+Map	Rotary 91		Pattern Step Curve 1 11
+Map	Rotary 92		Pattern Step Curve 1 12
+Map	Rotary 93		Pattern Step Curve 1 13
+Map	Rotary 94		Pattern Step Curve 1 14
+Map	Rotary 95		Pattern Step Curve 1 15
+Map	Rotary 96		Pattern Step Curve 1 16
+Map	Rotary 97		Pattern Step Curve 2 1
+Map	Rotary 98		Pattern Step Curve 2 2
+Map	Rotary 99		Pattern Step Curve 2 3
+Map	Rotary 100		Pattern Step Curve 2 4
+Map	Rotary 101		Pattern Step Curve 2 5
+Map	Rotary 102		Pattern Step Curve 2 6
+Map	Rotary 103		Pattern Step Curve 2 7
+Map	Rotary 104		Pattern Step Curve 2 8
+Map	Rotary 105		Pattern Step Curve 2 9
+Map	Rotary 106		Pattern Step Curve 2 10
+Map	Rotary 107		Pattern Step Curve 2 11
+Map	Rotary 108		Pattern Step Curve 2 12
+Map	Rotary 109		Pattern Step Curve 2 13
+Map	Rotary 110		Pattern Step Curve 2 14
+Map	Rotary 111		Pattern Step Curve 2 15
+Map	Rotary 112		Pattern Step Curve 2 16
+// Bank 1 gate row — Latch twins (LED tick on active steps); step pages 3-7 in Toggle mode
+Map	Button 1 Latch		Pattern Step Gate 1
+Map	Button 2 Latch		Pattern Step Gate 2
+Map	Button 3 Latch		Pattern Step Gate 3
+Map	Button 4 Latch		Pattern Step Gate 4
+Map	Button 5 Latch		Pattern Step Gate 5
+Map	Button 6 Latch		Pattern Step Gate 6
+Map	Button 7 Latch		Pattern Step Gate 7
+Map	Button 8 Latch		Pattern Step Gate 8
+Map	Button 9 Latch		Pattern Step Gate 9
+Map	Button 10 Latch		Pattern Step Gate 10
+Map	Button 11 Latch		Pattern Step Gate 11
+Map	Button 12 Latch		Pattern Step Gate 12
+Map	Button 13 Latch		Pattern Step Gate 13
+Map	Button 14 Latch		Pattern Step Gate 14
+Map	Button 15 Latch		Pattern Step Gate 15
+Map	Button 16 Latch		Pattern Step Gate 16
+// Bank 2 synth toggles — Latch twins (0/1); synth pages 1/2 + seq page 8 in Toggle mode
+Map	Button 17 Latch		Osc 2 Sync To Osc 1
+Map	Button 18 Latch		Osc 3 Sync To Osc 1
+Map	Button 19 Latch		Filter 1 Self Osc
+Map	Button 20 Latch		Filter 2 Self Osc
+Map	Button 21 Latch		Shaper On
+Map	Button 22 Latch		Chorus On
+Map	Button 23 Latch		Delay On
+Map	Button 24 Latch		Delay Sync
+Map	Button 25 Latch		LFO 1 Key Sync
+Map	Button 26 Latch		LFO 1 Tempo Sync
+Map	Button 27 Latch		LFO 2 Key Sync
+Map	Button 28 Latch		LFO 2 Tempo Sync
+Map	Button 29 Latch		Mod Env Loop
+Map	Button 30 Latch		Step Sequencer Run
+Map	Button 31 Latch		Button 1
+Map	Button 32 Latch		Button 2
+// Page 8 encoders — Step Sequencer globals (Rotary 113-119)
+Map	Rotary 113		Step Sequencer Step Count
+Map	Rotary 114		Step Sequencer Direction
+Map	Rotary 115		Step Sequencer Run Mode
+Map	Rotary 116		Step Sequencer Octave Range
+Map	Rotary 117		Pattern Reset All
+Map	Rotary 118		Step Sequencer Synced
+Map	Rotary 119		Step Sequencer Rate
+// v2.4.0 additions
+Map	Rotary 120		Shaper Drive
+Map	Rotary 121		Osc 1 Mod
+Map	Rotary 122		Osc 2 Mod
+Map	Rotary 123		Osc 3 Mod
+Map	Rotary 124		Amplifier Gain
+Map	Rotary 125		Osc 1 And 2 Level
+Map	Rotary 126		Osc 1 And 2 Balance
+Map	Rotary 127		Osc 3 Level
+Map	Button 33 Latch		Note Trigger Step Seq
+Map	Button 34 Latch		Note Trigger MIDI
+Map	Button 40 Latch		Shaper Output Dest
+Map	Button 41 Latch		Osc 1 To Filter 1 Enable
+Map	Button 42 Latch		Osc 2 To Filter 1 Enable
+Map	Button 43 Latch		Osc 3 To Filter 1 Enable
+Map	Button 44 Latch		Filter2ToAmplifier Enable
+Map	Button 45 Latch		Osc 1 To Filter 2 Enable
+Map	Button 46 Latch		Osc 2 To Filter 2 Enable
+Map	Button 47 Latch		Osc 3 To Filter 2 Enable
+
+
+// --------------------------------------------------------------
+// SCENE 3 — Europa
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Europa
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Pages (v2.3.0): 1 Main | 2-4 Osc1-3 (engine pages) | 5 Mix | 6 Mod | 7 Mtrx | 8 FX
+// Page 1 (Rotary 1-16): Amp ADSR | Filter | LFO 1, Mod Effect | Master Volume, Portamento, Prev/Next
+// Pages 2-4 (Rotary 17-64): OscN Oct, Semi, Tune, Wave | Shape, Shape Amt, Mod1 / Mod2 Amt |
+//                           Filter Freq / Reso, Harm Pos / Amt | Count, Detune, Blend, Spread
+// Page 5 (Rotary 65-80): Osc levels, Amp Gain | pans | filter type / kbd / vel, Amp Velocity | voices, key mode, porta mode, bend
+// Page 6 (Rotary 81-96): Env 1-4 Rate | LFO 2 | LFO 3 | LFO 1-3 SyncRate
+// Page 7 (Rotary 97-112): Mod1-8 Dest1 Amt | Mod1-8 Dest2 Amt
+// Page 8 (Rotary 113-127): Dist | Mod Effect | Delay | Reverb (Rotary 128 is past v6.4)
+// Pushes: Button 1-16 on page 1; Button 17-32 / 33-48 / 49-64 on the Osc1 / Osc2 / Osc3 pages
+//         (SyncPhase 1, Mod1 / Mod2 On 7-8, Filter On 9, To Filter 10, Harm On 11)
+Map	Scene 3 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Attack
+Map	Rotary 2		Amp Decay
+Map	Rotary 3		Amp Sustain
+Map	Rotary 4		Amp Release
+Map	Rotary 5		Filter Freq
+Map	Rotary 6		Filter Reso
+Map	Rotary 7		Filter Mod
+Map	Rotary 8		Filter Drive
+Map	Rotary 9		LFO 1 Rate
+Map	Rotary 10		LFO 1 Delay
+Map	Rotary 11		Mod Effect Amount
+Map	Rotary 12		Mod Effect Rate
+Map	Rotary 13		Master Volume
+Map	Rotary 14		Portamento
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Osc1 Oct
+Map	Rotary 18		Osc1 Semi
+Map	Rotary 19		Osc1 Tune
+Map	Rotary 20		Osc1 Wave
+Map	Rotary 21		Osc1 Shape
+Map	Rotary 22		Osc1 Shape Amt
+Map	Rotary 23		Osc1 Mod1 Amt
+Map	Rotary 24		Osc1 Mod2 Amt
+Map	Rotary 25		Osc1 Filter Freq
+Map	Rotary 26		Osc1 Filter Reso
+Map	Rotary 27		Osc1 Harm Pos
+Map	Rotary 28		Osc1 Harm Amt
+Map	Rotary 29		Osc1 Count
+Map	Rotary 30		Osc1 Detune
+Map	Rotary 31		Osc1 Blend
+Map	Rotary 32		Osc1 Spread
+Map	Rotary 33		Osc2 Oct
+Map	Rotary 34		Osc2 Semi
+Map	Rotary 35		Osc2 Tune
+Map	Rotary 36		Osc2 Wave
+Map	Rotary 37		Osc2 Shape
+Map	Rotary 38		Osc2 Shape Amt
+Map	Rotary 39		Osc2 Mod1 Amt
+Map	Rotary 40		Osc2 Mod2 Amt
+Map	Rotary 41		Osc2 Filter Freq
+Map	Rotary 42		Osc2 Filter Reso
+Map	Rotary 43		Osc2 Harm Pos
+Map	Rotary 44		Osc2 Harm Amt
+Map	Rotary 45		Osc2 Count
+Map	Rotary 46		Osc2 Detune
+Map	Rotary 47		Osc2 Blend
+Map	Rotary 48		Osc2 Spread
+Map	Rotary 49		Osc3 Oct
+Map	Rotary 50		Osc3 Semi
+Map	Rotary 51		Osc3 Tune
+Map	Rotary 52		Osc3 Wave
+Map	Rotary 53		Osc3 Shape
+Map	Rotary 54		Osc3 Shape Amt
+Map	Rotary 55		Osc3 Mod1 Amt
+Map	Rotary 56		Osc3 Mod2 Amt
+Map	Rotary 57		Osc3 Filter Freq
+Map	Rotary 58		Osc3 Filter Reso
+Map	Rotary 59		Osc3 Harm Pos
+Map	Rotary 60		Osc3 Harm Amt
+Map	Rotary 61		Osc3 Count
+Map	Rotary 62		Osc3 Detune
+Map	Rotary 63		Osc3 Blend
+Map	Rotary 64		Osc3 Spread
+Map	Rotary 65		Osc1 Level
+Map	Rotary 66		Osc2 Level
+Map	Rotary 67		Osc3 Level
+Map	Rotary 68		Amp Gain
+Map	Rotary 69		Osc1 Pan
+Map	Rotary 70		Osc2 Pan
+Map	Rotary 71		Osc3 Pan
+Map	Rotary 72		Pan
+Map	Rotary 73		Filter Type
+Map	Rotary 74		Filter Kbd
+Map	Rotary 75		Filter Vel
+Map	Rotary 76		Amp Velocity
+Map	Rotary 77		Voices
+Map	Rotary 78		Key Mode
+Map	Rotary 79		Portamento Mode
+Map	Rotary 80		Pitch Bend Range
+Map	Rotary 81		Env 1 Rate
+Map	Rotary 82		Env 2 Rate
+Map	Rotary 83		Env 3 Rate
+Map	Rotary 84		Env 4 Rate
+Map	Rotary 85		LFO 2 Rate
+Map	Rotary 86		LFO 2 Delay
+Map	Rotary 87		LFO 2 Wave
+Map	Rotary 88		LFO 1 Wave
+Map	Rotary 89		LFO 3 Rate
+Map	Rotary 90		LFO 3 Delay
+Map	Rotary 91		LFO 3 Wave
+Map	Rotary 93		LFO 1 SyncRate
+Map	Rotary 94		LFO 2 SyncRate
+Map	Rotary 95		LFO 3 SyncRate
+Map	Rotary 97		Mod1 Dest1 Amt
+Map	Rotary 98		Mod2 Dest1 Amt
+Map	Rotary 99		Mod3 Dest1 Amt
+Map	Rotary 100		Mod4 Dest1 Amt
+Map	Rotary 101		Mod5 Dest1 Amt
+Map	Rotary 102		Mod6 Dest1 Amt
+Map	Rotary 103		Mod7 Dest1 Amt
+Map	Rotary 104		Mod8 Dest1 Amt
+Map	Rotary 105		Mod1 Dest2 Amt
+Map	Rotary 106		Mod2 Dest2 Amt
+Map	Rotary 107		Mod3 Dest2 Amt
+Map	Rotary 108		Mod4 Dest2 Amt
+Map	Rotary 109		Mod5 Dest2 Amt
+Map	Rotary 110		Mod6 Dest2 Amt
+Map	Rotary 111		Mod7 Dest2 Amt
+Map	Rotary 112		Mod8 Dest2 Amt
+Map	Rotary 113		Dist Drive
+Map	Rotary 114		Dist Tone
+Map	Rotary 115		Dist Amount
+Map	Rotary 116		Dist Type
+Map	Rotary 117		Mod Effect Type
+Map	Rotary 118		Mod Effect Depth
+Map	Rotary 119		Mod Effect Spread
+Map	Rotary 121		Delay Time
+Map	Rotary 122		Delay FB
+Map	Rotary 123		Delay Amount
+Map	Rotary 124		Delay Synced Time
+Map	Rotary 125		Reverb Amount
+Map	Rotary 126		Reverb Size
+Map	Rotary 127		Reverb Decay
+Map	Button 1		Osc1 On
+Map	Button 2		Osc2 On
+Map	Button 3		Osc3 On
+Map	Button 4		Osc1 Unison On
+Map	Button 5		Osc2 Unison On
+Map	Button 6		Osc3 Unison On
+Map	Button 7		Reverb On
+Map	Button 8		Delay On
+Map	Button 9		Dist On
+Map	Button 10		Phaser On
+Map	Button 11		LFO 1 KeySync
+Map	Button 12		LFO 1 TempoSync
+Map	Button 13		LFO 2 KeySync
+Map	Button 14		LFO 2 TempoSync
+Map	Button 15		Comp On
+Map	Button 16		Eq On
+Map	Button 17		Osc1 SyncPhase
+Map	Button 23		Osc1 Mod1 On
+Map	Button 24		Osc1 Mod2 On
+Map	Button 25		Osc1 Filter On
+Map	Button 26		Osc1 To Filter
+Map	Button 27		Osc1 Harm On
+Map	Button 33		Osc2 SyncPhase
+Map	Button 39		Osc2 Mod1 On
+Map	Button 40		Osc2 Mod2 On
+Map	Button 41		Osc2 Filter On
+Map	Button 42		Osc2 To Filter
+Map	Button 43		Osc2 Harm On
+Map	Button 49		Osc3 SyncPhase
+Map	Button 55		Osc3 Mod1 On
+Map	Button 56		Osc3 Mod2 On
+Map	Button 57		Osc3 Filter On
+Map	Button 58		Osc3 To Filter
+Map	Button 59		Osc3 Harm On
+
+
+// --------------------------------------------------------------
+// SCENE 4 — Kong Drum Designer
+// --------------------------------------------------------------
+Scope	Propellerheads	Kong Drum Designer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16):    Drum 1-16 Level         (Button 1-16 = Pad Mute, LATCH items)
+// Page 2 (Rotary 17-32):   Drum 1-16 Decay Offset  (Button 1-16 = Pad Mute)
+// Page 3 (Rotary 33-48):   Drum 1-16 DM Decay      (Button 1-16 = Pad Mute)
+// Page 4 (Rotary 49-64):   Drum 1-16 Tone          (Button 1-16 = Pad Mute)
+// Page 5 (Rotary 65-80):   Drum 1-16 DM Pitch      (Button 33-48 = Drum DM On, v2.4.0)
+// Page 6 (Rotary 81-96):   Drum 1-16 Aux 1 Send    (device 'Send 1'; Button 17-32 = Pad Solo, v2.4.0)
+// Page 7 (Rotary 97-112):  Drum 1-16 Aux 2 Send    (device 'Send 2'; Button 17-32 = Pad Solo)
+// Page 8 (Rotary 113-127): Drum 1-15 Bus FX Send   (Drum 16 unmapped: Rotary 128 is past v6.4;
+//                                                    Button 49-64 = Drum FX1 On, v2.4.0)
+// NOTE: Buttons use the LATCH items (Button N Latch), which write the
+//       state absolutely. This REQUIRES the E16's Kong scene (Scene 4)
+//       to run its encoder pushes in "Toggle" mode — that mode shows the
+//       white LED tick and sends one alternating 127/0 message per press.
+//       Other scenes keep Press & Release and map plain "Button N".
+//       Banks (v2.4.0, OXI E16 Remote pages 1-8): 1 1 1 1 3 2 2 4.
+Map	Scene 4 PC		Select Patch Delta
+Map	Title		Device Name
+Map	Rotary 1		Drum 1 Level
+Map	Rotary 2		Drum 2 Level
+Map	Rotary 3		Drum 3 Level
+Map	Rotary 4		Drum 4 Level
+Map	Rotary 5		Drum 5 Level
+Map	Rotary 6		Drum 6 Level
+Map	Rotary 7		Drum 7 Level
+Map	Rotary 8		Drum 8 Level
+Map	Rotary 9		Drum 9 Level
+Map	Rotary 10		Drum 10 Level
+Map	Rotary 11		Drum 11 Level
+Map	Rotary 12		Drum 12 Level
+Map	Rotary 13		Drum 13 Level
+Map	Rotary 14		Drum 14 Level
+Map	Rotary 15		Drum 15 Level
+Map	Rotary 16		Drum 16 Level
+Map	Rotary 17		Drum 1 Decay Offset		Bi
+Map	Rotary 18		Drum 2 Decay Offset		Bi
+Map	Rotary 19		Drum 3 Decay Offset		Bi
+Map	Rotary 20		Drum 4 Decay Offset		Bi
+Map	Rotary 21		Drum 5 Decay Offset		Bi
+Map	Rotary 22		Drum 6 Decay Offset		Bi
+Map	Rotary 23		Drum 7 Decay Offset		Bi
+Map	Rotary 24		Drum 8 Decay Offset		Bi
+Map	Rotary 25		Drum 9 Decay Offset		Bi
+Map	Rotary 26		Drum 10 Decay Offset		Bi
+Map	Rotary 27		Drum 11 Decay Offset		Bi
+Map	Rotary 28		Drum 12 Decay Offset		Bi
+Map	Rotary 29		Drum 13 Decay Offset		Bi
+Map	Rotary 30		Drum 14 Decay Offset		Bi
+Map	Rotary 31		Drum 15 Decay Offset		Bi
+Map	Rotary 32		Drum 16 Decay Offset		Bi
+Map	Rotary 33		Drum 1 DM Decay
+Map	Rotary 34		Drum 2 DM Decay
+Map	Rotary 35		Drum 3 DM Decay
+Map	Rotary 36		Drum 4 DM Decay
+Map	Rotary 37		Drum 5 DM Decay
+Map	Rotary 38		Drum 6 DM Decay
+Map	Rotary 39		Drum 7 DM Decay
+Map	Rotary 40		Drum 8 DM Decay
+Map	Rotary 41		Drum 9 DM Decay
+Map	Rotary 42		Drum 10 DM Decay
+Map	Rotary 43		Drum 11 DM Decay
+Map	Rotary 44		Drum 12 DM Decay
+Map	Rotary 45		Drum 13 DM Decay
+Map	Rotary 46		Drum 14 DM Decay
+Map	Rotary 47		Drum 15 DM Decay
+Map	Rotary 48		Drum 16 DM Decay
+Map	Rotary 49		Drum 1 Tone		Bi
+Map	Rotary 50		Drum 2 Tone		Bi
+Map	Rotary 51		Drum 3 Tone		Bi
+Map	Rotary 52		Drum 4 Tone		Bi
+Map	Rotary 53		Drum 5 Tone		Bi
+Map	Rotary 54		Drum 6 Tone		Bi
+Map	Rotary 55		Drum 7 Tone		Bi
+Map	Rotary 56		Drum 8 Tone		Bi
+Map	Rotary 57		Drum 9 Tone		Bi
+Map	Rotary 58		Drum 10 Tone		Bi
+Map	Rotary 59		Drum 11 Tone		Bi
+Map	Rotary 60		Drum 12 Tone		Bi
+Map	Rotary 61		Drum 13 Tone		Bi
+Map	Rotary 62		Drum 14 Tone		Bi
+Map	Rotary 63		Drum 15 Tone		Bi
+Map	Rotary 64		Drum 16 Tone		Bi
+Map	Rotary 65		Drum 1 DM Pitch		Bi
+Map	Rotary 66		Drum 2 DM Pitch		Bi
+Map	Rotary 67		Drum 3 DM Pitch		Bi
+Map	Rotary 68		Drum 4 DM Pitch		Bi
+Map	Rotary 69		Drum 5 DM Pitch		Bi
+Map	Rotary 70		Drum 6 DM Pitch		Bi
+Map	Rotary 71		Drum 7 DM Pitch		Bi
+Map	Rotary 72		Drum 8 DM Pitch		Bi
+Map	Rotary 73		Drum 9 DM Pitch		Bi
+Map	Rotary 74		Drum 10 DM Pitch		Bi
+Map	Rotary 75		Drum 11 DM Pitch		Bi
+Map	Rotary 76		Drum 12 DM Pitch		Bi
+Map	Rotary 77		Drum 13 DM Pitch		Bi
+Map	Rotary 78		Drum 14 DM Pitch		Bi
+Map	Rotary 79		Drum 15 DM Pitch		Bi
+Map	Rotary 80		Drum 16 DM Pitch		Bi
+Map	Rotary 81		Drum 1 Aux 1 Send
+Map	Rotary 82		Drum 2 Aux 1 Send
+Map	Rotary 83		Drum 3 Aux 1 Send
+Map	Rotary 84		Drum 4 Aux 1 Send
+Map	Rotary 85		Drum 5 Aux 1 Send
+Map	Rotary 86		Drum 6 Aux 1 Send
+Map	Rotary 87		Drum 7 Aux 1 Send
+Map	Rotary 88		Drum 8 Aux 1 Send
+Map	Rotary 89		Drum 9 Aux 1 Send
+Map	Rotary 90		Drum 10 Aux 1 Send
+Map	Rotary 91		Drum 11 Aux 1 Send
+Map	Rotary 92		Drum 12 Aux 1 Send
+Map	Rotary 93		Drum 13 Aux 1 Send
+Map	Rotary 94		Drum 14 Aux 1 Send
+Map	Rotary 95		Drum 15 Aux 1 Send
+Map	Rotary 96		Drum 16 Aux 1 Send
+Map	Rotary 97		Drum 1 Aux 2 Send
+Map	Rotary 98		Drum 2 Aux 2 Send
+Map	Rotary 99		Drum 3 Aux 2 Send
+Map	Rotary 100		Drum 4 Aux 2 Send
+Map	Rotary 101		Drum 5 Aux 2 Send
+Map	Rotary 102		Drum 6 Aux 2 Send
+Map	Rotary 103		Drum 7 Aux 2 Send
+Map	Rotary 104		Drum 8 Aux 2 Send
+Map	Rotary 105		Drum 9 Aux 2 Send
+Map	Rotary 106		Drum 10 Aux 2 Send
+Map	Rotary 107		Drum 11 Aux 2 Send
+Map	Rotary 108		Drum 12 Aux 2 Send
+Map	Rotary 109		Drum 13 Aux 2 Send
+Map	Rotary 110		Drum 14 Aux 2 Send
+Map	Rotary 111		Drum 15 Aux 2 Send
+Map	Rotary 112		Drum 16 Aux 2 Send
+Map	Rotary 113		Drum 1 Bus FX Send
+Map	Rotary 114		Drum 2 Bus FX Send
+Map	Rotary 115		Drum 3 Bus FX Send
+Map	Rotary 116		Drum 4 Bus FX Send
+Map	Rotary 117		Drum 5 Bus FX Send
+Map	Rotary 118		Drum 6 Bus FX Send
+Map	Rotary 119		Drum 7 Bus FX Send
+Map	Rotary 120		Drum 8 Bus FX Send
+Map	Rotary 121		Drum 9 Bus FX Send
+Map	Rotary 122		Drum 10 Bus FX Send
+Map	Rotary 123		Drum 11 Bus FX Send
+Map	Rotary 124		Drum 12 Bus FX Send
+Map	Rotary 125		Drum 13 Bus FX Send
+Map	Rotary 126		Drum 14 Bus FX Send
+Map	Rotary 127		Drum 15 Bus FX Send
+Map	Button 1 Latch		Pad 1 Mute
+Map	Button 2 Latch		Pad 2 Mute
+Map	Button 3 Latch		Pad 3 Mute
+Map	Button 4 Latch		Pad 4 Mute
+Map	Button 5 Latch		Pad 5 Mute
+Map	Button 6 Latch		Pad 6 Mute
+Map	Button 7 Latch		Pad 7 Mute
+Map	Button 8 Latch		Pad 8 Mute
+Map	Button 9 Latch		Pad 9 Mute
+Map	Button 10 Latch		Pad 10 Mute
+Map	Button 11 Latch		Pad 11 Mute
+Map	Button 12 Latch		Pad 12 Mute
+Map	Button 13 Latch		Pad 13 Mute
+Map	Button 14 Latch		Pad 14 Mute
+Map	Button 15 Latch		Pad 15 Mute
+Map	Button 16 Latch		Pad 16 Mute
+// v2.4.0 additions
+Map	Button 17 Latch		Pad 1 Solo
+Map	Button 18 Latch		Pad 2 Solo
+Map	Button 19 Latch		Pad 3 Solo
+Map	Button 20 Latch		Pad 4 Solo
+Map	Button 21 Latch		Pad 5 Solo
+Map	Button 22 Latch		Pad 6 Solo
+Map	Button 23 Latch		Pad 7 Solo
+Map	Button 24 Latch		Pad 8 Solo
+Map	Button 25 Latch		Pad 9 Solo
+Map	Button 26 Latch		Pad 10 Solo
+Map	Button 27 Latch		Pad 11 Solo
+Map	Button 28 Latch		Pad 12 Solo
+Map	Button 29 Latch		Pad 13 Solo
+Map	Button 30 Latch		Pad 14 Solo
+Map	Button 31 Latch		Pad 15 Solo
+Map	Button 32 Latch		Pad 16 Solo
+Map	Button 33 Latch		Drum 1 DM On
+Map	Button 34 Latch		Drum 2 DM On
+Map	Button 35 Latch		Drum 3 DM On
+Map	Button 36 Latch		Drum 4 DM On
+Map	Button 37 Latch		Drum 5 DM On
+Map	Button 38 Latch		Drum 6 DM On
+Map	Button 39 Latch		Drum 7 DM On
+Map	Button 40 Latch		Drum 8 DM On
+Map	Button 41 Latch		Drum 9 DM On
+Map	Button 42 Latch		Drum 10 DM On
+Map	Button 43 Latch		Drum 11 DM On
+Map	Button 44 Latch		Drum 12 DM On
+Map	Button 45 Latch		Drum 13 DM On
+Map	Button 46 Latch		Drum 14 DM On
+Map	Button 47 Latch		Drum 15 DM On
+Map	Button 48 Latch		Drum 16 DM On
+Map	Button 49 Latch		Drum 1 FX1 On
+Map	Button 50 Latch		Drum 2 FX1 On
+Map	Button 51 Latch		Drum 3 FX1 On
+Map	Button 52 Latch		Drum 4 FX1 On
+Map	Button 53 Latch		Drum 5 FX1 On
+Map	Button 54 Latch		Drum 6 FX1 On
+Map	Button 55 Latch		Drum 7 FX1 On
+Map	Button 56 Latch		Drum 8 FX1 On
+Map	Button 57 Latch		Drum 9 FX1 On
+Map	Button 58 Latch		Drum 10 FX1 On
+Map	Button 59 Latch		Drum 11 FX1 On
+Map	Button 60 Latch		Drum 12 FX1 On
+Map	Button 61 Latch		Drum 13 FX1 On
+Map	Button 62 Latch		Drum 14 FX1 On
+Map	Button 63 Latch		Drum 15 FX1 On
+Map	Button 64 Latch		Drum 16 FX1 On
+
+
+// --------------------------------------------------------------
+// SCENE 5 — Malstrom Graintable Synthesizer
+// --------------------------------------------------------------
+Scope	Propellerheads	Malstrom Graintable Synthesizer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Osc A Amp | Filter A | Mod A | Macro
+// Page 2 (Rotary 17-32): Osc B | Filter B | Mod B | extras
+// Page 3 (Rotary 33-48): Osc A / B Octave, Semi, Cent, Gain | Filter Env ADSR | Filter B Mode, Shaper, Polyphony
+// Page 4 (Rotary 49-64): Modulator curves / targets | velocity and mod wheel amounts (symmetric: Bi in v8)
+// Pushes: Button 1-16 on pages 1-2; Button 17-32 on page 3 (routing, filter envs)
+Map	Scene 5 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Oscillator A Attack
+Map	Rotary 2		Oscillator A Decay
+Map	Rotary 3		Oscillator A Sustain
+Map	Rotary 4		Oscillator A Release
+Map	Rotary 5		Filter A Freq
+Map	Rotary 6		Filter A Resonance
+Map	Rotary 7		Filter Env Amount
+Map	Rotary 8		Filter A Mode
+Map	Rotary 9		Modulator A Rate
+Map	Rotary 10		Modulator A To Index		Bi
+Map	Rotary 11		Oscillator A Index
+Map	Rotary 12		Oscillator A Motion		Bi
+Map	Rotary 13		Master Level
+Map	Rotary 14		Oscillator A Shift		Bi
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Oscillator B Attack
+Map	Rotary 18		Oscillator B Decay
+Map	Rotary 19		Oscillator B Sustain
+Map	Rotary 20		Oscillator B Release
+Map	Rotary 21		Filter B Freq
+Map	Rotary 22		Filter B Resonance
+Map	Rotary 23		Modulator B Rate
+Map	Rotary 24		Modulator B To Filter		Bi
+Map	Rotary 25		Oscillator B Index
+Map	Rotary 26		Oscillator B Motion		Bi
+Map	Rotary 27		Oscillator B Shift		Bi
+Map	Rotary 28		Modulator A To Pitch		Bi
+Map	Rotary 29		Modulator A To Shift		Bi
+Map	Rotary 30		Modulator B To Motion		Bi
+Map	Rotary 31		Spread Amount
+Map	Rotary 32		Portamento
+Map	Rotary 33		Oscillator A Octave
+Map	Rotary 34		Oscillator A Semi
+Map	Rotary 35		Oscillator A Cent		Bi
+Map	Rotary 36		Oscillator A Gain
+Map	Rotary 37		Oscillator B Octave
+Map	Rotary 38		Oscillator B Semi
+Map	Rotary 39		Oscillator B Cent		Bi
+Map	Rotary 40		Oscillator B Gain
+Map	Rotary 41		Filter Env Attack
+Map	Rotary 42		Filter Env Decay
+Map	Rotary 43		Filter Env Sustain
+Map	Rotary 44		Filter Env Release
+Map	Rotary 45		Filter B Mode
+Map	Rotary 46		Shaper Mode
+Map	Rotary 47		Shaper Amount
+Map	Rotary 48		Polyphony
+Map	Rotary 49		Modulator A Curve
+Map	Rotary 50		Modulator A Target
+Map	Rotary 51		Modulator B Curve
+Map	Rotary 52		Modulator B Target
+Map	Rotary 53		Modulator B To Level		Bi
+Map	Rotary 54		Modulator B To Modulator A		Bi
+Map	Rotary 55		Mod Wheel To Index		Bi
+Map	Rotary 56		Mod Wheel To Shift		Bi
+Map	Rotary 57		Velocity To Level A		Bi
+Map	Rotary 58		Velocity To Level B		Bi
+Map	Rotary 59		Velocity To Filter Env		Bi
+Map	Rotary 60		Velocity To Attack		Bi
+Map	Rotary 61		Velocity To Shift		Bi
+Map	Rotary 62		Velocity To Modulator		Bi
+Map	Rotary 63		Mod Wheel To Filter		Bi
+Map	Rotary 64		Mod Wheel To Modulator		Bi
+Map	Button 1		Oscillator A On/Off
+Map	Button 2		Oscillator B On/Off
+Map	Button 3		Filter A On/Off
+Map	Button 4		Filter B On/Off
+Map	Button 5		Shaper On/Off
+Map	Button 6		Modulator A On/Off
+Map	Button 7		Modulator B On/Off
+Map	Button 8		Modulator A Sync
+Map	Button 9		Modulator B Sync
+Map	Button 10		Modulator A One Shot
+Map	Button 11		Modulator B One Shot
+Map	Button 12		Filter A Kbd Track
+Map	Button 13		Filter B Kbd Track
+Map	Button 14		Filter Env Invert
+Map	Button 15		Route Oscillator A To Shaper
+Map	Button 16		Legato On/Off
+Map	Button 17		Route Oscillator A To Filter B
+Map	Button 21		Route Oscillator B To Filter B
+Map	Button 25		Filter A Env
+Map	Button 26		Filter B Env
+Map	Button 30		Route Filter B To Shaper
+
+
+// --------------------------------------------------------------
+// SCENE 6 — Monotone
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Monotone
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Amp ADSR | Filter | LFO | Macro
+// Page 2 (Rotary 17-32): Filter Env | Osc | FX
+// Page 3 (Rotary 33-42): Osc octaves, LFO Wave, Portamento Mode | Filter Key / Vel, Amp Velocity, Bend | Wheel amounts
+// Pushes: Button 14 (ReTrig, under Portamento) on page 1; Button 28 (Delay Pingpong, under Delay Feedback) on page 2
+Map	Scene 6 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Attack
+Map	Rotary 2		Amp Decay
+Map	Rotary 3		Amp Sustain
+Map	Rotary 4		Amp Release
+Map	Rotary 5		Filter Freq
+Map	Rotary 6		Filter Reso
+Map	Rotary 7		Filter Env Amount
+Map	Rotary 8		Filter Drive
+Map	Rotary 9		LFO Rate
+Map	Rotary 10		Pitch LFO Amt
+Map	Rotary 11		Osc Mix
+Map	Rotary 12		Osc Detune
+Map	Rotary 13		Volume
+Map	Rotary 14		Portamento
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Filter Attack
+Map	Rotary 18		Filter Decay
+Map	Rotary 19		Filter Sustain
+Map	Rotary 20		Filter Release
+Map	Rotary 21		Filter LFO Amt
+Map	Rotary 22		FM Env Amt
+Map	Rotary 23		Noise
+Map	Rotary 24		Osc2 Pitch
+Map	Rotary 25		Osc1 Wave
+Map	Rotary 26		Osc2 Wave
+Map	Rotary 27		Delay Amount
+Map	Rotary 28		Delay Feedback
+Map	Rotary 29		Delay Time
+Map	Rotary 30		Chorus Amount
+Map	Rotary 31		Chorus Rate
+Map	Rotary 32		Chorus Spread
+Map	Rotary 33		Osc1 Oct
+Map	Rotary 34		Osc2 Oct
+Map	Rotary 35		LFO Wave
+Map	Rotary 36		Portamento Mode
+Map	Rotary 37		Filter Key Amt
+Map	Rotary 38		Filter Vel
+Map	Rotary 39		Amp Velocity
+Map	Rotary 40		Bend Range
+Map	Rotary 41		Wheel Filter Amt
+Map	Rotary 42		Wheel LFO Amt
+Map	Button 14		ReTrig
+Map	Button 28		Delay Pingpong
+
+
+// --------------------------------------------------------------
+// SCENE 7 — Macro Synthesizer
+// --------------------------------------------------------------
+Scope	Presteign Sound Labs	com.presteign.Macro
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Env | Filter | Generators | Macro
+// Page 2 (Rotary 17-32): Mod + Velocity + Pitch
+Map	Scene 7 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Attack/Transient
+Map	Rotary 2		Release
+Map	Rotary 3		Velocity Amp
+Map	Rotary 4		Engine
+Map	Rotary 5		Filter
+Map	Rotary 6		Engine A
+Map	Rotary 7		Engine B
+Map	Rotary 8		Engine C
+Map	Rotary 9		Spread
+Map	Rotary 10		Mix
+Map	Rotary 11		Octave
+Map	Rotary 12		Semi
+Map	Rotary 13		Cent
+Map	Rotary 14		Volume
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Mod Wheel
+Map	Rotary 18		Mod Wheel Gen A
+Map	Rotary 19		Velocity Gen C
+Map	Rotary 20		Env Engine Gen A
+Map	Rotary 21		Env Engine Gen B
+Map	Rotary 22		Env Engine Gen C
+Map	Rotary 23		Velocity Gen B
+// Map	Button 1		[Remotable]   // encoder push mappings
+// Map	Button 2		[Remotable]   // add as needed
+// Map	Button 15		Select Previous Patch
+// Map	Button 16		Select Next Patch
+
+
+// --------------------------------------------------------------
+// SCENE 8 — Dr. Octo Rex
+// --------------------------------------------------------------
+Scope	Propellerheads	Dr.REX Loop Player
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Amp ADSR | Filter | LFO, Loop | Master Level, Prev/Next
+// Page 2 (Rotary 17-32): Filter Env ADSR | Osc Octave, Transpose, Fine Tune, Osc Env Amount |
+//                        LFO1 Wave / Dest, Polyphony, Bend Range | Vel amounts, Freq Mod Wheel (v2.4.0)
+// Page 3 (Rotary 33-38): Selected Loop Slot, Trigger Next Setting, Notes to Slot, Selected Loop
+//                        in Editor | Res / Decay Mod Wheel amounts (v2.4.0)
+// Pushes: Button 1-4 (Filter On, LFO Sync, Low Bandwidth, HQ) on pages 1-2;
+//         Button 17-27 (Select Loop 1-8, Enable / Follow Loop Playback, Run) on page 3
+// v2.4.0: names from Simon's Reason export of Dr. Octo REX (Dr_REX_Remote_Info.md)
+Map	Scene 8 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Env Attack
+Map	Rotary 2		Amp Env Decay
+Map	Rotary 3		Amp Env Sustain
+Map	Rotary 4		Amp Env Release
+Map	Rotary 5		Filter Freq
+Map	Rotary 6		Filter Res
+Map	Rotary 7		Filter Env Amount
+Map	Rotary 8		Filter Mode
+Map	Rotary 9		LFO1 Rate
+Map	Rotary 10		LFO1 Amount
+Map	Rotary 11		Loop Level
+Map	Rotary 12		Loop Transpose		Bi
+Map	Rotary 13		Master Level
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Filter Env Attack
+Map	Rotary 18		Filter Env Decay
+Map	Rotary 19		Filter Env Sustain
+Map	Rotary 20		Filter Env Release
+Map	Rotary 21		Osc Octave
+Map	Rotary 22		Transpose		Bi
+Map	Rotary 23		Osc Fine Tune		Bi
+Map	Rotary 24		Osc Env Amount		Bi
+Map	Rotary 25		LFO1 Wave
+Map	Rotary 26		LFO1 Dest
+Map	Rotary 27		Polyphony
+Map	Rotary 28		Pitch Bend Range
+Map	Rotary 29		Amp Vel Amount		Bi
+Map	Rotary 30		Filter Env Vel Amount		Bi
+Map	Rotary 31		Filter Decay Vel Amount		Bi
+Map	Rotary 32		Filter Freq Mod Wheel Amount		Bi
+Map	Rotary 33		Selected Loop Slot
+Map	Rotary 34		Trigger Next Setting
+Map	Rotary 35		Notes to Slot
+Map	Rotary 36		Selected Loop in Editor
+Map	Rotary 37		Filter Res Mod Wheel Amount		Bi
+Map	Rotary 38		Filter Decay Mod Wheel Amount		Bi
+Map	Button 1		Filter On/Off
+Map	Button 2		LFO Sync Enable
+Map	Button 3		Low Bandwidth On/Off
+Map	Button 4		High Quality Interpolation
+Map	Button 17		Select Loop 1
+Map	Button 18		Select Loop 2
+Map	Button 19		Select Loop 3
+Map	Button 20		Select Loop 4
+Map	Button 21		Select Loop 5
+Map	Button 22		Select Loop 6
+Map	Button 23		Select Loop 7
+Map	Button 24		Select Loop 8
+Map	Button 25		Enable Loop Playback
+Map	Button 26		Follow Loop Playback
+Map	Button 27		Run
+
+
+// --------------------------------------------------------------
+// SCENE 9 — NN-XT Advanced Sampler
+// --------------------------------------------------------------
+Scope	Propellerheads	NN-XT Advanced Sampler
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Amp env | Filter | Mod | Macro (all remotables)
+Map	Scene 9 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Env Attack		Bi
+Map	Rotary 2		Amp Env Decay		Bi
+Map	Rotary 3		Amp Env Release		Bi
+Map	Rotary 4		Mod Env Decay		Bi
+Map	Rotary 5		Filter Freq		Bi
+Map	Rotary 6		Filter Res		Bi
+Map	Rotary 7		Master Volume
+Map	Rotary 8		External Controller
+Map	Rotary 9		Mod Wheel
+Map	Rotary 10		External Controller Source
+Map	Rotary 11		High Quality Interpolation
+Map	Rotary 16		Select Patch Delta
+// Map	Button 1		[Remotable]   // encoder push mappings
+// Map	Button 2		[Remotable]   // add as needed
+// Map	Button 15		Select Previous Patch
+// Map	Button 16		Select Next Patch
+
+
+// --------------------------------------------------------------
+// SCENE 10 — Basimilus Iteritas Alter
+// --------------------------------------------------------------
+Scope	Noise Engineering	us.noiseengineering.BI
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Env | Timbre | Pitch | Macro (all remotables)
+Map	Scene 10 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Attack
+Map	Rotary 2		Decay
+Map	Rotary 3		Fold
+Map	Rotary 4		Morph
+Map	Rotary 5		Harmonics
+Map	Rotary 6		Spread
+Map	Rotary 7		Pitch Octave
+Map	Rotary 8		Pitch Semitone
+Map	Rotary 9		Pitch Cent
+Map	Rotary 10		Mode
+Map	Rotary 11		Volume
+Map	Rotary 12		Polyphony
+Map	Rotary 13		Mod Wheel
+Map	Rotary 16		Select Patch Delta
+// Map	Button 1		[Remotable]   // encoder push mappings
+// Map	Button 2		[Remotable]   // add as needed
+// Map	Button 15		Select Previous Patch
+// Map	Button 16		Select Next Patch
+
+
+// --------------------------------------------------------------
+// SCENE 11 — EDS06s Drum Synth
+// --------------------------------------------------------------
+Scope	Ochen K.	com.ochenk.EDS06sDrumSynth
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Ch 1: Pitch | Env | Filter | Dist | Vol | FX
+// Page 2 (Rotary 17-32): Ch 2: Pitch | Env | Filter | Dist | Vol | FX
+// Page 3 (Rotary 33-48): Ch 3: Pitch | Env | Filter | Dist | Vol | FX
+// Page 4 (Rotary 49-64): Ch 4: Pitch | Env | Filter | Dist | Vol | FX
+// Page 5 (Rotary 65-80): Ch 5: Pitch | Env | Filter | Dist | Vol | FX
+// Page 6 (Rotary 81-96): Ch 6: Pitch | Env | Filter | Dist | Vol | FX
+// Page 7 (Rotary 97-108): X1-3, a row per channel 1-3: Delay Time, Delay Feedback,
+//                         Distortion Foldback, Distortion Bit Crush (v2.4.0)
+// Page 8 (Rotary 113-124): X4-6, the same for channels 4-6 (v2.4.0)
+// Pushes (v2.4.0): Button 1-12 on page 7, Button 17-28 on page 8: each channel's
+//                  Solo / Play under its first two knobs. Pages 1-6 have no pushes.
+Map	Scene 11 PC		Select Patch Delta
+Map	Title		Device Name
+Map	Rotary 1		Ch 1 Wave
+Map	Rotary 2		Ch 1 Pitch Coarse
+Map	Rotary 3		Ch 1 Pitch Drop
+Map	Rotary 4		Ch 1 Envelope Attack
+Map	Rotary 5		Ch 1 Envelope Decay
+Map	Rotary 6		Ch 1 Filter Frequency
+Map	Rotary 7		Ch 1 Filter Resonance
+Map	Rotary 8		Ch 1 Distortion Drive
+Map	Rotary 9		Ch 1 Volume
+Map	Rotary 10		Ch 1 Pan
+Map	Rotary 11		Ch 1 LFO Rate
+Map	Rotary 12		Ch 1 LFO Scale
+Map	Rotary 13		Ch 1 Reverb Size
+Map	Rotary 14		Ch 1 Reverb Decay
+Map	Rotary 15		Ch 1 Delay Volume
+Map	Rotary 16		Ch 1 Aux Mix
+Map	Rotary 17		Ch 2 Wave
+Map	Rotary 18		Ch 2 Pitch Coarse
+Map	Rotary 19		Ch 2 Pitch Drop
+Map	Rotary 20		Ch 2 Envelope Attack
+Map	Rotary 21		Ch 2 Envelope Decay
+Map	Rotary 22		Ch 2 Filter Frequency
+Map	Rotary 23		Ch 2 Filter Resonance
+Map	Rotary 24		Ch 2 Distortion Drive
+Map	Rotary 25		Ch 2 Volume
+Map	Rotary 26		Ch 2 Pan
+Map	Rotary 27		Ch 2 LFO Rate
+Map	Rotary 28		Ch 2 LFO Scale
+Map	Rotary 29		Ch 2 Reverb Size
+Map	Rotary 30		Ch 2 Reverb Decay
+Map	Rotary 31		Ch 2 Delay Volume
+Map	Rotary 32		Ch 2 Aux Mix
+Map	Rotary 33		Ch 3 Wave
+Map	Rotary 34		Ch 3 Pitch Coarse
+Map	Rotary 35		Ch 3 Pitch Drop
+Map	Rotary 36		Ch 3 Envelope Attack
+Map	Rotary 37		Ch 3 Envelope Decay
+Map	Rotary 38		Ch 3 Filter Frequency
+Map	Rotary 39		Ch 3 Filter Resonance
+Map	Rotary 40		Ch 3 Distortion Drive
+Map	Rotary 41		Ch 3 Volume
+Map	Rotary 42		Ch 3 Pan
+Map	Rotary 43		Ch 3 LFO Rate
+Map	Rotary 44		Ch 3 LFO Scale
+Map	Rotary 45		Ch 3 Reverb Size
+Map	Rotary 46		Ch 3 Reverb Decay
+Map	Rotary 47		Ch 3 Delay Volume
+Map	Rotary 48		Ch 3 Aux Mix
+Map	Rotary 49		Ch 4 Wave
+Map	Rotary 50		Ch 4 Pitch Coarse
+Map	Rotary 51		Ch 4 Pitch Drop
+Map	Rotary 52		Ch 4 Envelope Attack
+Map	Rotary 53		Ch 4 Envelope Decay
+Map	Rotary 54		Ch 4 Filter Frequency
+Map	Rotary 55		Ch 4 Filter Resonance
+Map	Rotary 56		Ch 4 Distortion Drive
+Map	Rotary 57		Ch 4 Volume
+Map	Rotary 58		Ch 4 Pan
+Map	Rotary 59		Ch 4 LFO Rate
+Map	Rotary 60		Ch 4 LFO Scale
+Map	Rotary 61		Ch 4 Reverb Size
+Map	Rotary 62		Ch 4 Reverb Decay
+Map	Rotary 63		Ch 4 Delay Volume
+Map	Rotary 64		Ch 4 Aux Mix
+Map	Rotary 65		Ch 5 Wave
+Map	Rotary 66		Ch 5 Pitch Coarse
+Map	Rotary 67		Ch 5 Pitch Drop
+Map	Rotary 68		Ch 5 Envelope Attack
+Map	Rotary 69		Ch 5 Envelope Decay
+Map	Rotary 70		Ch 5 Filter Frequency
+Map	Rotary 71		Ch 5 Filter Resonance
+Map	Rotary 72		Ch 5 Distortion Drive
+Map	Rotary 73		Ch 5 Volume
+Map	Rotary 74		Ch 5 Pan
+Map	Rotary 75		Ch 5 LFO Rate
+Map	Rotary 76		Ch 5 LFO Scale
+Map	Rotary 77		Ch 5 Reverb Size
+Map	Rotary 78		Ch 5 Reverb Decay
+Map	Rotary 79		Ch 5 Delay Volume
+Map	Rotary 80		Ch 5 Aux Mix
+Map	Rotary 81		Ch 6 Wave
+Map	Rotary 82		Ch 6 Pitch Coarse
+Map	Rotary 83		Ch 6 Pitch Drop
+Map	Rotary 84		Ch 6 Envelope Attack
+Map	Rotary 85		Ch 6 Envelope Decay
+Map	Rotary 86		Ch 6 Filter Frequency
+Map	Rotary 87		Ch 6 Filter Resonance
+Map	Rotary 88		Ch 6 Distortion Drive
+Map	Rotary 89		Ch 6 Volume
+Map	Rotary 90		Ch 6 Pan
+Map	Rotary 91		Ch 6 LFO Rate
+Map	Rotary 92		Ch 6 LFO Scale
+Map	Rotary 93		Ch 6 Reverb Size
+Map	Rotary 94		Ch 6 Reverb Decay
+Map	Rotary 95		Ch 6 Delay Volume
+Map	Rotary 96		Ch 6 Aux Mix
+// v2.4.0 additions
+Map	Rotary 97		Ch 1 Delay Time
+Map	Rotary 98		Ch 1 Delay Feedback
+Map	Rotary 99		Ch 1 Distortion Foldback
+Map	Rotary 100		Ch 1 Distortion Bit Crush
+Map	Rotary 101		Ch 2 Delay Time
+Map	Rotary 102		Ch 2 Delay Feedback
+Map	Rotary 103		Ch 2 Distortion Foldback
+Map	Rotary 104		Ch 2 Distortion Bit Crush
+Map	Rotary 105		Ch 3 Delay Time
+Map	Rotary 106		Ch 3 Delay Feedback
+Map	Rotary 107		Ch 3 Distortion Foldback
+Map	Rotary 108		Ch 3 Distortion Bit Crush
+Map	Rotary 113		Ch 4 Delay Time
+Map	Rotary 114		Ch 4 Delay Feedback
+Map	Rotary 115		Ch 4 Distortion Foldback
+Map	Rotary 116		Ch 4 Distortion Bit Crush
+Map	Rotary 117		Ch 5 Delay Time
+Map	Rotary 118		Ch 5 Delay Feedback
+Map	Rotary 119		Ch 5 Distortion Foldback
+Map	Rotary 120		Ch 5 Distortion Bit Crush
+Map	Rotary 121		Ch 6 Delay Time
+Map	Rotary 122		Ch 6 Delay Feedback
+Map	Rotary 123		Ch 6 Distortion Foldback
+Map	Rotary 124		Ch 6 Distortion Bit Crush
+Map	Button 1		Ch 1 Solo
+Map	Button 2		Ch 1 Play
+Map	Button 5		Ch 2 Solo
+Map	Button 6		Ch 2 Play
+Map	Button 9		Ch 3 Solo
+Map	Button 10		Ch 3 Play
+Map	Button 17		Ch 4 Solo
+Map	Button 18		Ch 4 Play
+Map	Button 21		Ch 5 Solo
+Map	Button 22		Ch 5 Play
+Map	Button 25		Ch 6 Solo
+Map	Button 26		Ch 6 Play
+
+
+// --------------------------------------------------------------
+// SCENE 12 — Alligator Filter Gate
+// --------------------------------------------------------------
+Scope	Propellerheads	Alligator
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Amp ADSR | HP/BP/LP Freq+Res | Output | Prev/Next (v2.4.0)
+// Page 2 (Rotary 17-32): Filter Env | LFO | Env Amounts | FX
+// Page 3 (Rotary 33-48): Shift, Resolution, Ducking, Dry Volume | Phaser amounts, Rate |
+//                        Delay amounts, Phaser Feedback | HP/BP/LP Pan, Delay Pan (v2.4.0)
+// Pushes: Button 1-16 on every page (LFOSync on 9, DelaySync on 12, v2.4.0)
+Map	Scene 12 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Amp Env Attack
+Map	Rotary 2		Amp Env Decay
+Map	Rotary 3		Amp Env Release
+Map	Rotary 4		Pattern
+Map	Rotary 5		High Pass Frequency
+Map	Rotary 6		High Pass Resonance
+Map	Rotary 7		Band Pass Frequency
+Map	Rotary 8		Band Pass Resonance
+Map	Rotary 9		Low Pass Frequency
+Map	Rotary 10		Low Pass Resonance
+Map	Rotary 11		High Pass Volume
+Map	Rotary 12		Band Pass Volume
+Map	Rotary 13		Low Pass Volume
+Map	Rotary 14		Master Volume
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Filter Env Attack
+Map	Rotary 18		Filter Env Decay
+Map	Rotary 19		Filter Env Release
+Map	Rotary 20		LFO Freq
+Map	Rotary 21		LFO Waveform
+Map	Rotary 22		High Pass Env Amount		Bi
+Map	Rotary 23		Band Pass Env Amount		Bi
+Map	Rotary 24		Low Pass Env Amount		Bi
+Map	Rotary 25		High Pass LFO Amount		Bi
+Map	Rotary 26		Band Pass LFO Amount		Bi
+Map	Rotary 27		Low Pass LFO Amount		Bi
+Map	Rotary 28		Delay Time
+Map	Rotary 29		Delay Feedback
+Map	Rotary 30		High Pass Drive Amount
+Map	Rotary 31		Band Pass Drive Amount
+Map	Rotary 32		Low Pass Drive Amount
+Map	Rotary 33		Shift
+Map	Rotary 34		Resolution
+Map	Rotary 35		Ducking
+Map	Rotary 36		Dry Volume
+Map	Rotary 37		High Pass Phaser Amount
+Map	Rotary 38		Band Pass Phaser Amount
+Map	Rotary 39		Low Pass Phaser Amount
+Map	Rotary 40		Phaser Rate
+Map	Rotary 41		High Pass Delay Amount
+Map	Rotary 42		Band Pass Delay Amount
+Map	Rotary 43		Low Pass Delay Amount
+Map	Rotary 44		Phaser Feedback
+Map	Rotary 45		High Pass Pan		Bi
+Map	Rotary 46		Band Pass Pan		Bi
+Map	Rotary 47		Low Pass Pan		Bi
+Map	Rotary 48		Delay Pan		Bi
+Map	Button 1		Pattern Enable
+Map	Button 2		High Pass Filter On
+Map	Button 3		Band Pass Filter On
+Map	Button 4		Low Pass Filter On
+Map	Button 5		Shuffle
+Map	Button 6		Gate 1 Trig
+Map	Button 7		Gate 2 Trig
+Map	Button 8		Gate 3 Trig
+Map	Button 9		LFOSync
+Map	Button 12		DelaySync
+
+
+// --------------------------------------------------------------
+// SCENE 13 — Ripley Space Delay
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Ripley
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// (v2.2.0, Batch 4 addendum 2026-12-25, signed off 2026-12-26; names from Ripley_Remote_Info.md)
+// Page 1 Main (Rotary 1-16):  Delay Time, Synced Time, Feedback, Delay Width | Band Freq Shift, Band Offset L-R, Lo / Hi Cut | Space Amount, Decay, Size, Width | Dry-Wet, Output Gain, Prev/Next Patch
+// Page 2 Dly  (Rotary 17-32): Delay Time L / R, Synced Time L / R | Time Offset L-R, Time Multiplier, Ping Pong Pan, Wobbler Amount | Ducker Amount, Position | Noise / Dist / Digital / EQ Position
+// Page 3 FX   (Rotary 33-48): Noise Amount, Character, High End, Type | Dist Drive, Tone, Dry-Wet | Rate Crush, Bit Crush, Digital Dry-Wet | EQ Low / Mid Gain, Mid Frequency, High Gain
+// Page 4 Mod  (Rotary 49-64): LFO1 Rate, Synced Rate, Wave, Phase | the same for LFO2 | Follow Rise, Fall, Sensitivity, Source Select | Macro Knob, Matrix Mod1-3 Source
+// Page 5 Dest (Rotary 65-79): LFO1 / LFO2 / Follow / Matrix Mod1-3 Dest, a row per source
+// Page 6 Amt  (Rotary 81-95): LFO1 / LFO2 / Follow / Matrix Mod1-3 Amt, a row per source
+// Pushes (all Toggles), bank N on page N, each under its section's knob: bank 1 Delay On, Delay Tempo Sync, Feedback Limiter, Ping Pong,
+//   Filter On, Filter Type, Space On, Space Parallel, Freeze; bank 2 Dual Delay, Keep Pitch, Wobbler On, Ducker On;
+//   bank 3 Noise On, Noise Stereo, Dist On, Digital On, EQ On; bank 4 LFO1 Sync, LFO2 Sync, Macro Button
+// Left out: Enabled, EQ Mid Q, Mod Source Tab, Patch Name, the Dest2 / Amt2 / Scale / Scale Amt remotables
+Map	Scene 13 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Delay Time
+Map	Rotary 2		Synced Time
+Map	Rotary 3		Feedback
+Map	Rotary 4		Delay Width
+Map	Rotary 5		Band Freq Shift
+Map	Rotary 6		Band Offset L-R
+Map	Rotary 7		Lo Cut Freq
+Map	Rotary 8		Hi Cut Freq
+Map	Rotary 9		Space Amount
+Map	Rotary 10		Space Decay
+Map	Rotary 11		Space Size
+Map	Rotary 12		Space Width
+Map	Rotary 13		Dry-Wet
+Map	Rotary 14		Output Gain
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Delay Time L
+Map	Rotary 18		Delay Time R
+Map	Rotary 19		Synced Time L
+Map	Rotary 20		Synced Time R
+Map	Rotary 21		Time Offset L-R
+Map	Rotary 22		Time Multiplier
+Map	Rotary 23		Ping Pong Pan
+Map	Rotary 24		Wobbler Amount
+Map	Rotary 25		Ducker Amount
+Map	Rotary 26		Ducker Position
+Map	Rotary 29		Noise Position
+Map	Rotary 30		Dist Position
+Map	Rotary 31		Digital Position
+Map	Rotary 32		EQ Position
+Map	Rotary 33		Noise Amount
+Map	Rotary 34		Noise Character
+Map	Rotary 35		Noise High End
+Map	Rotary 36		Noise Type
+Map	Rotary 37		Dist Drive
+Map	Rotary 38		Dist Tone
+Map	Rotary 39		Dist Dry-Wet
+Map	Rotary 41		Rate Crush
+Map	Rotary 42		Bit Crush
+Map	Rotary 43		Digital Dry-Wet
+Map	Rotary 45		EQ Low Gain
+Map	Rotary 46		EQ Mid Gain
+Map	Rotary 47		EQ Mid Frequency
+Map	Rotary 48		EQ High Gain
+Map	Rotary 49		LFO1 Rate
+Map	Rotary 50		LFO1 Synced Rate
+Map	Rotary 51		LFO1 Wave
+Map	Rotary 52		LFO1 Phase
+Map	Rotary 53		LFO2 Rate
+Map	Rotary 54		LFO2 Synced Rate
+Map	Rotary 55		LFO2 Wave
+Map	Rotary 56		LFO2 Phase
+Map	Rotary 57		Follow Rise
+Map	Rotary 58		Follow Fall
+Map	Rotary 59		Follow Sensitivity
+Map	Rotary 60		Follow Source Select
+Map	Rotary 61		Macro Knob
+Map	Rotary 62		Matrix Mod1 Source
+Map	Rotary 63		Matrix Mod2 Source
+Map	Rotary 64		Matrix Mod3 Source
+Map	Rotary 65		LFO1 Mod1 Dest
+Map	Rotary 66		LFO1 Mod2 Dest
+Map	Rotary 67		LFO1 Mod3 Dest
+Map	Rotary 69		LFO2 Mod1 Dest
+Map	Rotary 70		LFO2 Mod2 Dest
+Map	Rotary 71		LFO2 Mod3 Dest
+Map	Rotary 73		Follow Mod1 Dest
+Map	Rotary 74		Follow Mod2 Dest
+Map	Rotary 75		Follow Mod3 Dest
+Map	Rotary 77		Matrix Mod1 Dest
+Map	Rotary 78		Matrix Mod2 Dest
+Map	Rotary 79		Matrix Mod3 Dest
+Map	Rotary 81		LFO1 Mod1 Amt
+Map	Rotary 82		LFO1 Mod2 Amt
+Map	Rotary 83		LFO1 Mod3 Amt
+Map	Rotary 85		LFO2 Mod1 Amt
+Map	Rotary 86		LFO2 Mod2 Amt
+Map	Rotary 87		LFO2 Mod3 Amt
+Map	Rotary 89		Follow Mod1 Amt
+Map	Rotary 90		Follow Mod2 Amt
+Map	Rotary 91		Follow Mod3 Amt
+Map	Rotary 93		Matrix Mod1 Amt
+Map	Rotary 94		Matrix Mod2 Amt
+Map	Rotary 95		Matrix Mod3 Amt
+Map	Button 1		Delay On
+Map	Button 2		Delay Tempo Sync
+Map	Button 3		Feedback Limiter
+Map	Button 4		Ping Pong
+Map	Button 5		Filter On
+Map	Button 6		Filter Type
+Map	Button 9		Space On
+Map	Button 10		Space Parallel
+Map	Button 13		Freeze
+Map	Button 17		Dual Delay
+Map	Button 22		Keep Pitch
+Map	Button 24		Wobbler On
+Map	Button 25		Ducker On
+Map	Button 33		Noise On
+Map	Button 36		Noise Stereo
+Map	Button 37		Dist On
+Map	Button 41		Digital On
+Map	Button 45		EQ On
+Map	Button 50		LFO1 Sync
+Map	Button 54		LFO2 Sync
+Map	Button 61		Macro Button
+
+
+// --------------------------------------------------------------
+// SCENE 14 — Combinator
+// --------------------------------------------------------------
+Scope	Propellerheads	Combinator
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16): Combi Rotary 1-16   (Button 1-16 = Combi Button 1-16)
+// Page 2 (Rotary 17-32): Combi Rotary 17-32 (Button 17-32 = Combi Button 17-32, v2.4.0)
+Map	Scene 14 PC		Select Patch Delta
+Map	Title		Device Name
+Map	Rotary 1		Rotary 1
+Map	Rotary 2		Rotary 2
+Map	Rotary 3		Rotary 3
+Map	Rotary 4		Rotary 4
+Map	Rotary 5		Rotary 5
+Map	Rotary 6		Rotary 6
+Map	Rotary 7		Rotary 7
+Map	Rotary 8		Rotary 8
+Map	Rotary 9		Rotary 9
+Map	Rotary 10		Rotary 10
+Map	Rotary 11		Rotary 11
+Map	Rotary 12		Rotary 12
+Map	Rotary 13		Rotary 13
+Map	Rotary 14		Rotary 14
+Map	Rotary 15		Rotary 15
+Map	Rotary 16		Rotary 16
+Map	Rotary 17		Rotary 17
+Map	Rotary 18		Rotary 18
+Map	Rotary 19		Rotary 19
+Map	Rotary 20		Rotary 20
+Map	Rotary 21		Rotary 21
+Map	Rotary 22		Rotary 22
+Map	Rotary 23		Rotary 23
+Map	Rotary 24		Rotary 24
+Map	Rotary 25		Rotary 25
+Map	Rotary 26		Rotary 26
+Map	Rotary 27		Rotary 27
+Map	Rotary 28		Rotary 28
+Map	Rotary 29		Rotary 29
+Map	Rotary 30		Rotary 30
+Map	Rotary 31		Rotary 31
+Map	Rotary 32		Rotary 32
+Map	Button 1		Button 1
+Map	Button 2		Button 2
+Map	Button 3		Button 3
+Map	Button 4		Button 4
+Map	Button 5		Button 5
+Map	Button 6		Button 6
+Map	Button 7		Button 7
+Map	Button 8		Button 8
+Map	Button 9		Button 9
+Map	Button 10		Button 10
+Map	Button 11		Button 11
+Map	Button 12		Button 12
+Map	Button 13		Button 13
+Map	Button 14		Button 14
+Map	Button 15		Button 15
+Map	Button 16		Button 16
+// v2.4.0 additions
+Map	Button 17		Button 17
+Map	Button 18		Button 18
+Map	Button 19		Button 19
+Map	Button 20		Button 20
+Map	Button 21		Button 21
+Map	Button 22		Button 22
+Map	Button 23		Button 23
+Map	Button 24		Button 24
+Map	Button 25		Button 25
+Map	Button 26		Button 26
+Map	Button 27		Button 27
+Map	Button 28		Button 28
+Map	Button 29		Button 29
+Map	Button 30		Button 30
+Map	Button 31		Button 31
+Map	Button 32		Button 32
+
+
+// --------------------------------------------------------------
+// SCENE 15 — Reason Main Mixer Channel — channel strip: Inpt / Dyn / EQ / Send
+// --------------------------------------------------------------
+Scope	Propellerheads	Reason Main Mixer Channel
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// (v2.1.0, OXI mixer strip kickoff 2026-12-23; names from Simon's Mix_Channel_Remote_Info.md)
+// Page 1 Inpt (Rotary 1-16):  Input Gain, HPF Freq, LPF Freq, Width | insert FX Rotary 1-4 | - | Level, Pan
+// Page 2 Dyn  (Rotary 17-32): C Threshold, Ratio, Release | G Threshold, Range, Hold, Release
+// Page 3 EQ   (Rotary 33-48): LF / LMF / HMF / HF Gain | Frequency | LMF Q, HMF Q (low to high)
+// Page 4 Send (Rotary 49-64): FX1-8 Send Level
+// Pushes: page p uses Button 16(p-1)+1..16p, each on the knob it switches; switches with
+//   no knob in row 3; Send: FX1-8 Send On (rows 1-2), FX1-8 Pre Fader (rows 3-4)
+// ID: Inserts Connected (output only, mapped nowhere else)
+Map	Scene 15 PC		Inserts Connected
+Map	Title		Channel Name
+Map	Rotary 1		Input Gain		Bi
+Map	Rotary 2		HPF Frequency
+Map	Rotary 3		LPF Frequency
+Map	Rotary 4		Width
+Map	Rotary 5		Rotary 1
+Map	Rotary 6		Rotary 2
+Map	Rotary 7		Rotary 3
+Map	Rotary 8		Rotary 4
+Map	Rotary 13		Level
+Map	Rotary 14		Pan		Bi
+Map	Rotary 17		C Threshold
+Map	Rotary 18		C Ratio
+Map	Rotary 19		C Release
+Map	Rotary 21		G Threshold
+Map	Rotary 22		G Range
+Map	Rotary 23		G Hold
+Map	Rotary 24		G Release
+Map	Rotary 33		LF Gain		Bi
+Map	Rotary 34		LMF Gain		Bi
+Map	Rotary 35		HMF Gain		Bi
+Map	Rotary 36		HF Gain		Bi
+Map	Rotary 37		LF Frequency
+Map	Rotary 38		LMF Frequency
+Map	Rotary 39		HMF Frequency
+Map	Rotary 40		HF Frequency
+Map	Rotary 42		LMF Q
+Map	Rotary 43		HMF Q
+Map	Rotary 49		FX1 Send Level
+Map	Rotary 50		FX2 Send Level
+Map	Rotary 51		FX3 Send Level
+Map	Rotary 52		FX4 Send Level
+Map	Rotary 53		FX5 Send Level
+Map	Rotary 54		FX6 Send Level
+Map	Rotary 55		FX7 Send Level
+Map	Rotary 56		FX8 Send Level
+Map	Button 1		Invert Phase
+Map	Button 2		HPF On
+Map	Button 3		LPF On
+Map	Button 5		Button 1
+Map	Button 6		Button 2
+Map	Button 7		Button 3
+Map	Button 8		Button 4
+Map	Button 9		Bypass Insert FX
+Map	Button 10		Insert Pre
+Map	Button 13		Mute
+Map	Button 14		Solo
+Map	Button 17		Comp On
+Map	Button 18		C Peak
+Map	Button 19		C Fast Atk
+Map	Button 21		Gate On
+Map	Button 22		Expander
+Map	Button 23		G Fast Atk
+Map	Button 24		Key On
+Map	Button 25		Dyn Post EQ
+Map	Button 26		Filters Dyn S/C
+Map	Button 33		LF Bell
+Map	Button 36		HF Bell
+Map	Button 41		EQ On
+Map	Button 44		EQ E Mode
+Map	Button 49		FX1 Send On
+Map	Button 50		FX2 Send On
+Map	Button 51		FX3 Send On
+Map	Button 52		FX4 Send On
+Map	Button 53		FX5 Send On
+Map	Button 54		FX6 Send On
+Map	Button 55		FX7 Send On
+Map	Button 56		FX8 Send On
+Map	Button 57		FX1 Pre Fader
+Map	Button 58		FX2 Pre Fader
+Map	Button 59		FX3 Pre Fader
+Map	Button 60		FX4 Pre Fader
+Map	Button 61		FX5 Pre Fader
+Map	Button 62		FX6 Pre Fader
+Map	Button 63		FX7 Pre Fader
+Map	Button 64		FX8 Pre Fader
+
+
+// --------------------------------------------------------------
+// SCENE 16 — BeatMap
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.BeatMap
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 (Rotary 1-16), by E16 row (v2.4.0):
+//   Row 1 (Rotary 1-4):   Kick / Snare / Hat / Perc  Density
+//   Row 2 (Rotary 5-8):   X Position | Y Position | Beat Map | Reset Step
+//   Row 3 (Rotary 9-10):  Rate | Shuffle
+//   Row 4 (Rotary 15-16): Prev/Next Patch
+// Page 2 (Rotary 17-32): a row per voice (Kick, Snare, Hat, Perc): Note, Mirror Note, Mirror Velocity
+// Pushes: Button 1-2 (On, Run) on page 1; Button 17-30 on page 2, each voice's
+//         Trigger / Mirror Trigger under its first two knobs
+Map	Scene 16 PC		Patch Name
+Map	Title		Device Name
+Map	Rotary 1		Kick Density
+Map	Rotary 2		Snare Density
+Map	Rotary 3		Hat Density
+Map	Rotary 4		Perc Density
+Map	Rotary 5		X Position
+Map	Rotary 6		Y Position
+Map	Rotary 7		Beat Map
+Map	Rotary 8		Reset Step
+Map	Rotary 9		Rate
+Map	Rotary 10		Shuffle
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Kick Note
+Map	Rotary 18		Kick Mirror Note
+Map	Rotary 19		Kick Mirror Velocity
+Map	Rotary 21		Snare Note
+Map	Rotary 22		Snare Mirror Note
+Map	Rotary 23		Snare Mirror Velocity
+Map	Rotary 25		Hat Note
+Map	Rotary 26		Hat Mirror Note
+Map	Rotary 27		Hat Mirror Velocity
+Map	Rotary 29		Perc Note
+Map	Rotary 30		Perc Mirror Note
+Map	Rotary 31		Perc Mirror Velocity
+Map	Button 1		On
+Map	Button 2		Run
+Map	Button 17		Kick Trigger
+Map	Button 18		Kick Mirror Trigger
+Map	Button 21		Snare Trigger
+Map	Button 22		Snare Mirror Trigger
+Map	Button 25		Hat Trigger
+Map	Button 26		Hat Mirror Trigger
+Map	Button 29		Perc Trigger
+Map	Button 30		Perc Mirror Trigger
+
+
+// ==== v8 only: devices beyond v6.4's 16 (tools/remotemap_check.py checks this block on its own) ====
+// New scopes only, in the order they were added. Each
+// scope has one Device line whose mode names its row in the codec's SCOPES (DEVICE_MODES),
+// no Scene N PC and no Latch items, and Button N only on Toggle or Trig remotables. Never
+// in v6.4's OXI_E16.remotemap: keep this block when the map above is re-derived from it.
+// v9.1: a scope whose info has Select Patch Delta maps Patch Name on its Device line and
+// Select Patch Delta on Rotary 16, and no previous / next patch; up to Rotary 191,
+// Button 192 and 12 pages (the head stays at v6.4's 127 / 64 / 8).
+
+
+// --------------------------------------------------------------
+// Grain (Device mode Grain; pilot, 2026-12-23; v9.4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Grain
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Pages 1-4 as before (page 3's Dest1 amounts moved into the matrix rows); M1-4 / M5-8: a row per mod slot (v9.4)
+// Page 1 Main (Rotary 1-16): Amp Attack, Amp Decay, Amp Sustain, Amp Release | Filter Freq, Filter Reso, Filter Env2, Filter Type | LFO 1 Rate, LFO 1 Delay, Position, Speed | Master Volume, Portamento, -, Select Patch Delta
+// Page 2 Grn  (Rotary 17-32): Algorithm, Motion, End Pos, Jitter | Grain Length, Rate-Spacing, XFade, Pan Spread | Oct, Semi, Tune, Pitch Jitter | Formant, Harm Snap, Harm Filter, Sample Level
+// Page 3 Mod  (Rotary 33-48): LFO 2 Rate, LFO 3 Rate, LFO 2 Delay, LFO 3 Delay | LFO 1 Wave, LFO 2 Wave, LFO 3 Wave, Curve Amt | LFO 1 SyncRate, LFO 2 SyncRate, LFO 3 SyncRate, - | Osc Level, Osc Mod, Osc Wave, Osc Oct
+// Page 4 FX   (Rotary 49-64): Dist Drive, Dist Amount, Dist Tone, Mod Effect Amount | Mod Effect Rate, Mod Effect Depth, Delay Amount, Delay FB | Delay Time, Reverb Amount, Reverb Decay, Reverb Size | Comp Threshold, Comp Ratio, EQ Gain, EQ Freq
+// Page 5 Voic (Rotary 65-80): Env 1 Rate, Env 2 Rate, Env 3 Rate, Env 4 Rate | Env 1 Syncrate, Env 2 Syncrate, Env 3 Syncrate, Env 4 Syncrate | Voices, Key Mode, Portamento Mode, Pitch Bend Range | Amp Gain, Amp Velocity, Pan, Filter Vel
+// Page 6 Xtra (Rotary 81-96): Dist Type, Mod Effect Type, Mod Effect Spread, Effect Order | Delay Synced Time, Delay Pan, EQ Q, Reverb Damp | Comp Attack, Comp Release, FFT Size, - | Pitch Kbd, Formant Kbd, Formant Tune, Filter Kbd
+// Page 7 M1-4 (Rotary 97-112): Mod1 Source, Mod1 Dest1, Mod1 Dest1 Amt, Mod1 Dest2 Amt | Mod2 Source, Mod2 Dest1, Mod2 Dest1 Amt, Mod2 Dest2 Amt | Mod3 Source, Mod3 Dest1, Mod3 Dest1 Amt, Mod3 Dest2 Amt | Mod4 Source, Mod4 Dest1, Mod4 Dest1 Amt, Mod4 Dest2 Amt
+// Page 8 M5-8 (Rotary 113-128): Mod5 Source, Mod5 Dest1, Mod5 Dest1 Amt, Mod5 Dest2 Amt | Mod6 Source, Mod6 Dest1, Mod6 Dest1 Amt, Mod6 Dest2 Amt | Mod7 Source, Mod7 Dest1, Mod7 Dest1 Amt, Mod7 Dest2 Amt | Mod8 Source, Mod8 Dest1, Mod8 Dest1 Amt, Mod8 Dest2 Amt
+// Bank 1 (pages 1, 2, 4, 5; Toggles / Trigs): Osc On, Osc To Filter, Sample To Filter, Global Position | LFO 1 KeySync, LFO 1 TempoSync, LFO 2 KeySync, LFO 2 TempoSync | Effect On, Dist On, Phaser On, Comp On | Eq On, Delay On, Reverb On, Curve On
+// Bank 2 (page 3; Toggles / Trigs): LFO 2 Global, LFO 3 Global, LFO 3 KeySync, LFO 3 TempoSync | LFO 1 Global, -, -, -
+// Bank 3 (page 6; Toggles / Trigs): - | Delay Sync, Delay PingPong, -, -
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Grain
+Map	Title		Device Name
+Map	Rotary 1		Amp Attack
+Map	Rotary 2		Amp Decay
+Map	Rotary 3		Amp Sustain
+Map	Rotary 4		Amp Release
+Map	Rotary 5		Filter Freq
+Map	Rotary 6		Filter Reso
+Map	Rotary 7		Filter Env2
+Map	Rotary 8		Filter Type
+Map	Rotary 9		LFO 1 Rate
+Map	Rotary 10		LFO 1 Delay
+Map	Rotary 11		Position
+Map	Rotary 12		Speed
+Map	Rotary 13		Master Volume
+Map	Rotary 14		Portamento
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Algorithm
+Map	Rotary 18		Motion
+Map	Rotary 19		End Pos
+Map	Rotary 20		Jitter
+Map	Rotary 21		Grain Length
+Map	Rotary 22		Rate-Spacing
+Map	Rotary 23		XFade
+Map	Rotary 24		Pan Spread
+Map	Rotary 25		Oct
+Map	Rotary 26		Semi
+Map	Rotary 27		Tune
+Map	Rotary 28		Pitch Jitter
+Map	Rotary 29		Formant
+Map	Rotary 30		Harm Snap
+Map	Rotary 31		Harm Filter
+Map	Rotary 32		Sample Level
+Map	Rotary 33		LFO 2 Rate
+Map	Rotary 34		LFO 3 Rate
+Map	Rotary 35		LFO 2 Delay
+Map	Rotary 36		LFO 3 Delay
+Map	Rotary 37		LFO 1 Wave
+Map	Rotary 38		LFO 2 Wave
+Map	Rotary 39		LFO 3 Wave
+Map	Rotary 40		Curve Amt
+Map	Rotary 41		LFO 1 SyncRate
+Map	Rotary 42		LFO 2 SyncRate
+Map	Rotary 43		LFO 3 SyncRate
+Map	Rotary 45		Osc Level
+Map	Rotary 46		Osc Mod
+Map	Rotary 47		Osc Wave
+Map	Rotary 48		Osc Oct
+Map	Rotary 49		Dist Drive
+Map	Rotary 50		Dist Amount
+Map	Rotary 51		Dist Tone
+Map	Rotary 52		Mod Effect Amount
+Map	Rotary 53		Mod Effect Rate
+Map	Rotary 54		Mod Effect Depth
+Map	Rotary 55		Delay Amount
+Map	Rotary 56		Delay FB
+Map	Rotary 57		Delay Time
+Map	Rotary 58		Reverb Amount
+Map	Rotary 59		Reverb Decay
+Map	Rotary 60		Reverb Size
+Map	Rotary 61		Comp Threshold
+Map	Rotary 62		Comp Ratio
+Map	Rotary 63		EQ Gain
+Map	Rotary 64		EQ Freq
+Map	Rotary 65		Env 1 Rate
+Map	Rotary 66		Env 2 Rate
+Map	Rotary 67		Env 3 Rate
+Map	Rotary 68		Env 4 Rate
+Map	Rotary 69		Env 1 Syncrate
+Map	Rotary 70		Env 2 Syncrate
+Map	Rotary 71		Env 3 Syncrate
+Map	Rotary 72		Env 4 Syncrate
+Map	Rotary 73		Voices
+Map	Rotary 74		Key Mode
+Map	Rotary 75		Portamento Mode
+Map	Rotary 76		Pitch Bend Range
+Map	Rotary 77		Amp Gain
+Map	Rotary 78		Amp Velocity
+Map	Rotary 79		Pan
+Map	Rotary 80		Filter Vel
+Map	Rotary 81		Dist Type
+Map	Rotary 82		Mod Effect Type
+Map	Rotary 83		Mod Effect Spread
+Map	Rotary 84		Effect Order
+Map	Rotary 85		Delay Synced Time
+Map	Rotary 86		Delay Pan
+Map	Rotary 87		EQ Q
+Map	Rotary 88		Reverb Damp
+Map	Rotary 89		Comp Attack
+Map	Rotary 90		Comp Release
+Map	Rotary 91		FFT Size
+Map	Rotary 93		Pitch Kbd
+Map	Rotary 94		Formant Kbd
+Map	Rotary 95		Formant Tune
+Map	Rotary 96		Filter Kbd
+Map	Rotary 97		Mod1 Source
+Map	Rotary 98		Mod1 Dest1
+Map	Rotary 99		Mod1 Dest1 Amt
+Map	Rotary 100		Mod1 Dest2 Amt
+Map	Rotary 101		Mod2 Source
+Map	Rotary 102		Mod2 Dest1
+Map	Rotary 103		Mod2 Dest1 Amt
+Map	Rotary 104		Mod2 Dest2 Amt
+Map	Rotary 105		Mod3 Source
+Map	Rotary 106		Mod3 Dest1
+Map	Rotary 107		Mod3 Dest1 Amt
+Map	Rotary 108		Mod3 Dest2 Amt
+Map	Rotary 109		Mod4 Source
+Map	Rotary 110		Mod4 Dest1
+Map	Rotary 111		Mod4 Dest1 Amt
+Map	Rotary 112		Mod4 Dest2 Amt
+Map	Rotary 113		Mod5 Source
+Map	Rotary 114		Mod5 Dest1
+Map	Rotary 115		Mod5 Dest1 Amt
+Map	Rotary 116		Mod5 Dest2 Amt
+Map	Rotary 117		Mod6 Source
+Map	Rotary 118		Mod6 Dest1
+Map	Rotary 119		Mod6 Dest1 Amt
+Map	Rotary 120		Mod6 Dest2 Amt
+Map	Rotary 121		Mod7 Source
+Map	Rotary 122		Mod7 Dest1
+Map	Rotary 123		Mod7 Dest1 Amt
+Map	Rotary 124		Mod7 Dest2 Amt
+Map	Rotary 125		Mod8 Source
+Map	Rotary 126		Mod8 Dest1
+Map	Rotary 127		Mod8 Dest1 Amt
+Map	Rotary 128		Mod8 Dest2 Amt
+Map	Button 1		Osc On
+Map	Button 2		Osc To Filter
+Map	Button 3		Sample To Filter
+Map	Button 4		Global Position
+Map	Button 5		LFO 1 KeySync
+Map	Button 6		LFO 1 TempoSync
+Map	Button 7		LFO 2 KeySync
+Map	Button 8		LFO 2 TempoSync
+Map	Button 9		Effect On
+Map	Button 10		Dist On
+Map	Button 11		Phaser On
+Map	Button 12		Comp On
+Map	Button 13		Eq On
+Map	Button 14		Delay On
+Map	Button 15		Reverb On
+Map	Button 16		Curve On
+Map	Button 17		LFO 2 Global
+Map	Button 18		LFO 3 Global
+Map	Button 19		LFO 3 KeySync
+Map	Button 20		LFO 3 TempoSync
+Map	Button 21		LFO 1 Global
+Map	Button 37		Delay Sync
+Map	Button 38		Delay PingPong
+
+
+// --------------------------------------------------------------
+// Polytone (Device mode Polytone; pilot, 2026-12-23)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Polytone
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// No Device Name in its remote info: no Title line (the codec's FIXED_NAMES["Polytone"]).
+// No Select Patch Delta: the Device line uses Reverb Type (0-2, rarely moves, no knob maps it).
+// A and B are Polytone's two layers; the envelopes and the LFO exist once.
+// Page 1 Main (Rotary 1-16):  Amp Env A | Filter A | Global LFO Rate, Level, Osc Mix A, Voice Spread A | Reverb, Chorus, Prev/Next Patch
+// Page 2 OscA (Rotary 17-32): Osc 1 A | Osc 2 A | FM Amt, FM Mod, Osc Level, Noise Level A | Filter Env A
+// Page 3 OscB (Rotary 33-48): Osc 1 B | Osc 2 B | Osc Level, Osc Mix, Filter Freq, Filter Reso B | Mod Env A, Filter Env Vel A, Reverb Decay
+// Pushes, bank 1 on every page, under their knobs on page 1: 1 Osc Sync A, 2 Osc Sync B, 9 Global LFO Sync, 10 Global LFO OneShot
+Map	Device		Reverb Type		Polytone
+Map	Rotary 1		Amp Env Attack A
+Map	Rotary 2		Amp Env Decay A
+Map	Rotary 3		Amp Env Sustain A
+Map	Rotary 4		Amp Env Release A
+Map	Rotary 5		Filter Freq A
+Map	Rotary 6		Filter Reso A
+Map	Rotary 7		Filter Env Amt A
+Map	Rotary 8		Filter Type A
+Map	Rotary 9		Global LFO Rate
+Map	Rotary 10		Global LFO Level
+Map	Rotary 11		Osc Mix A
+Map	Rotary 12		Voice Spread A
+Map	Rotary 13		Reverb Amount
+Map	Rotary 14		Chorus Amount
+Map	Rotary 15		Select Previous Patch
+Map	Rotary 16		Select Next Patch
+Map	Rotary 17		Osc 1 Pitch A
+Map	Rotary 18		Osc 1 Tune A
+Map	Rotary 19		Osc 1 Shape A
+Map	Rotary 20		Osc 1 Wave A
+Map	Rotary 21		Osc 2 Pitch A
+Map	Rotary 22		Osc 2 Tune A
+Map	Rotary 23		Osc 2 Shape A
+Map	Rotary 24		Osc 2 Wave A
+Map	Rotary 25		FM Amt A
+Map	Rotary 26		FM Mod A
+Map	Rotary 27		Osc Level A
+Map	Rotary 28		Noise Level A
+Map	Rotary 29		Filter Env Attack A
+Map	Rotary 30		Filter Env Decay A
+Map	Rotary 31		Filter Env Sustain A
+Map	Rotary 32		Filter Env Release A
+Map	Rotary 33		Osc 1 Pitch B
+Map	Rotary 34		Osc 1 Tune B
+Map	Rotary 35		Osc 1 Shape B
+Map	Rotary 36		Osc 1 Wave B
+Map	Rotary 37		Osc 2 Pitch B
+Map	Rotary 38		Osc 2 Tune B
+Map	Rotary 39		Osc 2 Shape B
+Map	Rotary 40		Osc 2 Wave B
+Map	Rotary 41		Osc Level B
+Map	Rotary 42		Osc Mix B
+Map	Rotary 43		Filter Freq B
+Map	Rotary 44		Filter Reso B
+Map	Rotary 45		Mod Env Attack A
+Map	Rotary 46		Mod Env Release A
+Map	Rotary 47		Filter Env Vel A
+Map	Rotary 48		Reverb Decay
+Map	Button 1		Osc Sync A
+Map	Button 2		Osc Sync B
+Map	Button 9		Global LFO Sync
+Map	Button 10		Global LFO OneShot
+
+
+// --------------------------------------------------------------
+// ID8 (Device mode ID8; Batch 1, 2026-12-24)
+// --------------------------------------------------------------
+Scope	Propellerheads	ID8 Instrument Device
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// No Select Patch Delta: the Device line uses Sample Loading Progress (output only, no knob maps it).
+// Page 1 Main (Rotary 1-16): Parameter 1-2, Mod Wheel | Category, Sound, Preset | Prev/Next Category, Prev/Next Sound | Volume, Prev/Next Preset
+// Pushes, bank 1: 1-4 Sound A-D (Trig)
+Map	Device		Sample Loading Progress		ID8
+Map	Title		Device Name
+Map	Rotary 1		Parameter 1
+Map	Rotary 2		Parameter 2
+Map	Rotary 3		Mod Wheel
+Map	Rotary 5		Category
+Map	Rotary 6		Sound
+Map	Rotary 7		Preset
+Map	Rotary 9		Select Previous Category
+Map	Rotary 10		Select Next Category
+Map	Rotary 11		Select Previous Sound
+Map	Rotary 12		Select Next Sound
+Map	Rotary 13		Volume
+Map	Rotary 15		Select Previous Preset
+Map	Rotary 16		Select Next Preset
+Map	Button 1		Sound A
+Map	Button 2		Sound B
+Map	Button 3		Sound C
+Map	Button 4		Sound D
+
+
+// --------------------------------------------------------------
+// Objekt (Device mode Objekt; Batch 1, 2026-12-24; v9.4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Objekt
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Pages 1-6 as before; M1-4 / M5-8: a row per mod slot; page 12 has no knob 16 (Rotary 192 doesn't exist) (v9.4)
+// Page 1 Main (Rotary 1-16): Env Attack, Env Decay, Env Sustain, Env Release | Impact Hardness, Impact Level, Noise Level, Exciter Mix Level | LFO 1 Rate, LFO 2 Rate, Macro 1, Macro 2 | Master Volume, Portamento Rate, -, Select Patch Delta
+// Page 2 Exc  (Rotary 17-32): Impact Click, Impact Freq, Impact Vel, Impact Hardness Vel | Impact Diffuse Time, Impact Diffuse Shape, Noise Rate, Noise Vel | Exciter EQ Freq, Exciter EQ Gain, Exciter EQ Reso, Noise Type | Env Delay, LFO 1 Delay, LFO 2 Delay, External Input Gain
+// Page 3 Obj1 (Rotary 33-48): Obj 1 Pitch, Obj 1 Tuning, Obj 1 Decay, Obj 1 Mix Level | Obj 1 Damping Lo Freq, Obj 1 Damping Hi Freq, Obj 1 Damping Hi Slope, Obj 1 Damping Mid Gain | Obj 1 Disp Freq, Obj 1 Disp Filter, Obj 1 Disp Mod, Obj 1 TrigPos | Obj 1 Collision Amount, Obj 1 Collision Bounce, Obj 1 Width, Obj 1 Pan
+// Page 4 Obj2 (Rotary 49-64): Obj 2 Pitch, Obj 2 Tuning, Obj 2 Decay, Obj 2 Mix Level | Obj 2 Damping Lo Freq, Obj 2 Damping Hi Freq, Obj 2 Damping Hi Slope, Obj 2 Damping Mid Gain | Obj 2 Disp Freq, Obj 2 Disp Filter, Obj 2 Disp Mod, Obj 2 TrigPos | Obj 2 Collision Amount, Obj 2 Collision Bounce, Obj 2 Width, Obj 2 Pan
+// Page 5 Modl (Rotary 65-80): Modal Pitch, Modal Decay, Modal Mix Level, Modal Pan | Modal Pickup Drive, Modal Pickup Symmetry, Modal Release Mute, Modal Poles | Modal Gain 1, Modal Gain 2, Modal Gain 3, Modal Gain 4 | Modal Gain 5, Modal Gain 6, Modal Gain 7, Modal Gain 8
+// Page 6 FX   (Rotary 81-96): Dist Drive, Dist Amount, Dist Tone, Delay Amount | Delay Time, Delay Feedback, Reverb Level, Reverb Decay | Reverb Hi Damp, Comp Threshold, Comp Ratio, EQ Freq | EQ Gain, EQ Q, EQ Lo Gain, EQ Hi Gain
+// Page 7 M1-4 (Rotary 97-112): Mod1 Source, Mod1 Dest, Mod1 Amt, Mod1 Amt2 | Mod2 Source, Mod2 Dest, Mod2 Amt, Mod2 Amt2 | Mod3 Source, Mod3 Dest, Mod3 Amt, Mod3 Amt2 | Mod4 Source, Mod4 Dest, Mod4 Amt, Mod4 Amt2
+// Page 8 M5-8 (Rotary 113-128): Mod5 Source, Mod5 Dest, Mod5 Amt, Mod5 Amt2 | Mod6 Source, Mod6 Dest, Mod6 Amt, Mod6 Amt2 | Mod7 Source, Mod7 Dest, Mod7 Amt, Mod7 Amt2 | Mod8 Source, Mod8 Dest, Mod8 Amt, Mod8 Amt2
+// Page 9 O1+  (Rotary 129-140): Obj 1 Input Mix, Obj 1 Mix Lo Cut, Obj 1 PitchMod Amt, Obj 1 PitchMod Filter | Obj 1 Poles, Obj 1 Release Mute, Obj 1 Coupling X-over Freq, Obj 1 Coupling Mode | Obj 1 Keyboard Track, Obj 1 Key Track+, Obj 1 TrigPos Rnd, Obj 1 Damping Mid Freq
+// Page 10 O2+  (Rotary 145-156): Obj 2 Input Mix, Obj 2 Mix Lo Cut, Obj 2 PitchMod Amt, Obj 2 PitchMod Lp | Obj 2 Poles, Obj 2 Release Mute, Obj 2 Coupling X-over Freq, Obj 2 Coupling Mode | Obj 2 Kbd, Obj 2 Key Track+, Obj 2 TrigPos Rnd, Obj 2 Damping Mid Freq
+// Page 11 LFO  (Rotary 161-172): LFO 1 Wave, LFO 2 Wave, LFO 1 Sync Rate, LFO 2 Sync Rate | Curve Length, Curve Rate, Curve Sync Rate, - | Polyphony, Portamento Mode, Pitch Bend Range, Modal Kbd
+// Page 12 FX2  (Rotary 177-184): Dist Type, Reverb Type, Reverb Early Reflections, Effect Order | Delay Synced Time, Delay Pan, Comp Attack, Comp Release
+// Bank 1 (pages 1, 2, 3, 4, 5, 6, 9, 10; Toggles / Trigs): Obj 1 On, Obj 2 On, Modal On, Modal Pickup On | Impact Diffuse On, Extern Input On, LFO 1 Beat Sync, LFO 2 Beat Sync | LFO 1 Key Sync, LFO 2 Key Sync, Curve Beat Sync, EQ On | Dist On, Delay On, Reverb On, Comp On
+// Bank 2 (page 11; Toggles / Trigs): LFO 1 Global, LFO 2 Global, -, - | Curve Key Sync, Curve Global, Curve Stepped, Curve OneShot | Curve Bipolar, Macro 1 Bipolar, Macro 2 Bipolar, -
+// Bank 3 (page 12; Toggles / Trigs): - | Delay Sync, Delay PingPong, -, -
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Objekt
+Map	Title		Device Name
+Map	Rotary 1		Env Attack
+Map	Rotary 2		Env Decay
+Map	Rotary 3		Env Sustain
+Map	Rotary 4		Env Release
+Map	Rotary 5		Impact Hardness
+Map	Rotary 6		Impact Level
+Map	Rotary 7		Noise Level
+Map	Rotary 8		Exciter Mix Level
+Map	Rotary 9		LFO 1 Rate
+Map	Rotary 10		LFO 2 Rate
+Map	Rotary 11		Macro 1
+Map	Rotary 12		Macro 2
+Map	Rotary 13		Master Volume
+Map	Rotary 14		Portamento Rate
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Impact Click
+Map	Rotary 18		Impact Freq
+Map	Rotary 19		Impact Vel
+Map	Rotary 20		Impact Hardness Vel
+Map	Rotary 21		Impact Diffuse Time
+Map	Rotary 22		Impact Diffuse Shape
+Map	Rotary 23		Noise Rate
+Map	Rotary 24		Noise Vel
+Map	Rotary 25		Exciter EQ Freq
+Map	Rotary 26		Exciter EQ Gain
+Map	Rotary 27		Exciter EQ Reso
+Map	Rotary 28		Noise Type
+Map	Rotary 29		Env Delay
+Map	Rotary 30		LFO 1 Delay
+Map	Rotary 31		LFO 2 Delay
+Map	Rotary 32		External Input Gain
+Map	Rotary 33		Obj 1 Pitch
+Map	Rotary 34		Obj 1 Tuning
+Map	Rotary 35		Obj 1 Decay
+Map	Rotary 36		Obj 1 Mix Level
+Map	Rotary 37		Obj 1 Damping Lo Freq
+Map	Rotary 38		Obj 1 Damping Hi Freq
+Map	Rotary 39		Obj 1 Damping Hi Slope
+Map	Rotary 40		Obj 1 Damping Mid Gain
+Map	Rotary 41		Obj 1 Disp Freq
+Map	Rotary 42		Obj 1 Disp Filter
+Map	Rotary 43		Obj 1 Disp Mod
+Map	Rotary 44		Obj 1 TrigPos
+Map	Rotary 45		Obj 1 Collision Amount
+Map	Rotary 46		Obj 1 Collision Bounce
+Map	Rotary 47		Obj 1 Width
+Map	Rotary 48		Obj 1 Pan
+Map	Rotary 49		Obj 2 Pitch
+Map	Rotary 50		Obj 2 Tuning
+Map	Rotary 51		Obj 2 Decay
+Map	Rotary 52		Obj 2 Mix Level
+Map	Rotary 53		Obj 2 Damping Lo Freq
+Map	Rotary 54		Obj 2 Damping Hi Freq
+Map	Rotary 55		Obj 2 Damping Hi Slope
+Map	Rotary 56		Obj 2 Damping Mid Gain
+Map	Rotary 57		Obj 2 Disp Freq
+Map	Rotary 58		Obj 2 Disp Filter
+Map	Rotary 59		Obj 2 Disp Mod
+Map	Rotary 60		Obj 2 TrigPos
+Map	Rotary 61		Obj 2 Collision Amount
+Map	Rotary 62		Obj 2 Collision Bounce
+Map	Rotary 63		Obj 2 Width
+Map	Rotary 64		Obj 2 Pan
+Map	Rotary 65		Modal Pitch
+Map	Rotary 66		Modal Decay
+Map	Rotary 67		Modal Mix Level
+Map	Rotary 68		Modal Pan
+Map	Rotary 69		Modal Pickup Drive
+Map	Rotary 70		Modal Pickup Symmetry
+Map	Rotary 71		Modal Release Mute
+Map	Rotary 72		Modal Poles
+Map	Rotary 73		Modal Gain 1
+Map	Rotary 74		Modal Gain 2
+Map	Rotary 75		Modal Gain 3
+Map	Rotary 76		Modal Gain 4
+Map	Rotary 77		Modal Gain 5
+Map	Rotary 78		Modal Gain 6
+Map	Rotary 79		Modal Gain 7
+Map	Rotary 80		Modal Gain 8
+Map	Rotary 81		Dist Drive
+Map	Rotary 82		Dist Amount
+Map	Rotary 83		Dist Tone
+Map	Rotary 84		Delay Amount
+Map	Rotary 85		Delay Time
+Map	Rotary 86		Delay Feedback
+Map	Rotary 87		Reverb Level
+Map	Rotary 88		Reverb Decay
+Map	Rotary 89		Reverb Hi Damp
+Map	Rotary 90		Comp Threshold
+Map	Rotary 91		Comp Ratio
+Map	Rotary 92		EQ Freq
+Map	Rotary 93		EQ Gain
+Map	Rotary 94		EQ Q
+Map	Rotary 95		EQ Lo Gain
+Map	Rotary 96		EQ Hi Gain
+Map	Rotary 97		Mod1 Source
+Map	Rotary 98		Mod1 Dest
+Map	Rotary 99		Mod1 Amt
+Map	Rotary 100		Mod1 Amt2
+Map	Rotary 101		Mod2 Source
+Map	Rotary 102		Mod2 Dest
+Map	Rotary 103		Mod2 Amt
+Map	Rotary 104		Mod2 Amt2
+Map	Rotary 105		Mod3 Source
+Map	Rotary 106		Mod3 Dest
+Map	Rotary 107		Mod3 Amt
+Map	Rotary 108		Mod3 Amt2
+Map	Rotary 109		Mod4 Source
+Map	Rotary 110		Mod4 Dest
+Map	Rotary 111		Mod4 Amt
+Map	Rotary 112		Mod4 Amt2
+Map	Rotary 113		Mod5 Source
+Map	Rotary 114		Mod5 Dest
+Map	Rotary 115		Mod5 Amt
+Map	Rotary 116		Mod5 Amt2
+Map	Rotary 117		Mod6 Source
+Map	Rotary 118		Mod6 Dest
+Map	Rotary 119		Mod6 Amt
+Map	Rotary 120		Mod6 Amt2
+Map	Rotary 121		Mod7 Source
+Map	Rotary 122		Mod7 Dest
+Map	Rotary 123		Mod7 Amt
+Map	Rotary 124		Mod7 Amt2
+Map	Rotary 125		Mod8 Source
+Map	Rotary 126		Mod8 Dest
+Map	Rotary 127		Mod8 Amt
+Map	Rotary 128		Mod8 Amt2
+Map	Rotary 129		Obj 1 Input Mix
+Map	Rotary 130		Obj 1 Mix Lo Cut
+Map	Rotary 131		Obj 1 PitchMod Amt
+Map	Rotary 132		Obj 1 PitchMod Filter
+Map	Rotary 133		Obj 1 Poles
+Map	Rotary 134		Obj 1 Release Mute
+Map	Rotary 135		Obj 1 Coupling X-over Freq
+Map	Rotary 136		Obj 1 Coupling Mode
+Map	Rotary 137		Obj 1 Keyboard Track
+Map	Rotary 138		Obj 1 Key Track+
+Map	Rotary 139		Obj 1 TrigPos Rnd
+Map	Rotary 140		Obj 1 Damping Mid Freq
+Map	Rotary 145		Obj 2 Input Mix
+Map	Rotary 146		Obj 2 Mix Lo Cut
+Map	Rotary 147		Obj 2 PitchMod Amt
+Map	Rotary 148		Obj 2 PitchMod Lp
+Map	Rotary 149		Obj 2 Poles
+Map	Rotary 150		Obj 2 Release Mute
+Map	Rotary 151		Obj 2 Coupling X-over Freq
+Map	Rotary 152		Obj 2 Coupling Mode
+Map	Rotary 153		Obj 2 Kbd
+Map	Rotary 154		Obj 2 Key Track+
+Map	Rotary 155		Obj 2 TrigPos Rnd
+Map	Rotary 156		Obj 2 Damping Mid Freq
+Map	Rotary 161		LFO 1 Wave
+Map	Rotary 162		LFO 2 Wave
+Map	Rotary 163		LFO 1 Sync Rate
+Map	Rotary 164		LFO 2 Sync Rate
+Map	Rotary 165		Curve Length
+Map	Rotary 166		Curve Rate
+Map	Rotary 167		Curve Sync Rate
+Map	Rotary 169		Polyphony
+Map	Rotary 170		Portamento Mode
+Map	Rotary 171		Pitch Bend Range
+Map	Rotary 172		Modal Kbd
+Map	Rotary 177		Dist Type
+Map	Rotary 178		Reverb Type
+Map	Rotary 179		Reverb Early Reflections
+Map	Rotary 180		Effect Order
+Map	Rotary 181		Delay Synced Time
+Map	Rotary 182		Delay Pan
+Map	Rotary 183		Comp Attack
+Map	Rotary 184		Comp Release
+Map	Button 1		Obj 1 On
+Map	Button 2		Obj 2 On
+Map	Button 3		Modal On
+Map	Button 4		Modal Pickup On
+Map	Button 5		Impact Diffuse On
+Map	Button 6		Extern Input On
+Map	Button 7		LFO 1 Beat Sync
+Map	Button 8		LFO 2 Beat Sync
+Map	Button 9		LFO 1 Key Sync
+Map	Button 10		LFO 2 Key Sync
+Map	Button 11		Curve Beat Sync
+Map	Button 12		EQ On
+Map	Button 13		Dist On
+Map	Button 14		Delay On
+Map	Button 15		Reverb On
+Map	Button 16		Comp On
+Map	Button 17		LFO 1 Global
+Map	Button 18		LFO 2 Global
+Map	Button 21		Curve Key Sync
+Map	Button 22		Curve Global
+Map	Button 23		Curve Stepped
+Map	Button 24		Curve OneShot
+Map	Button 25		Curve Bipolar
+Map	Button 26		Macro 1 Bipolar
+Map	Button 27		Macro 2 Bipolar
+Map	Button 37		Delay Sync
+Map	Button 38		Delay PingPong
+
+
+// --------------------------------------------------------------
+// Mimic (Device mode Mimic; Batch 1, 2026-12-24; v9.4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Mimic
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// A page per slot (S1-S8, the same 16 knobs, each slot's pushes on its own bank); Main and S1+ edit slot 1 (v9.4)
+// Page 1 Main (Rotary 1-16): Stretch Speed 1, Grain Len 1, Voice Formant 1, Squeeze 1 | LFO Rate 1, LFO Delay 1, Pitch LFOAmt 1, Portamento Rate 1 | Effect Mix 1, Effect Mod 1, Lo Cut 1, Hi Cut 1 | Master Volume, Algorithm, -, Select Patch Delta
+// Page 2 S1   (Rotary 17-32): Amp Attack 1, Amp Decay 1, Amp Sustain 1, Amp Release 1 | Filter Freq 1, Filter Reso 1, Filter Env 1, Filter Type 1 | Pitch Semi 1, Tune 1, Start Pos 1, End Pos 1 | Amp Gain 1, Pan 1, Send1 1, Send2 1
+// Page 3 S2   (Rotary 33-48): Amp Attack 2, Amp Decay 2, Amp Sustain 2, Amp Release 2 | Filter Freq 2, Filter Reso 2, Filter Env 2, Filter Type 2 | Pitch Semi 2, Tune 2, Start Pos 2, End Pos 2 | Amp Gain 2, Pan 2, Send1 2, Send2 2
+// Page 4 S3   (Rotary 49-64): Amp Attack 3, Amp Decay 3, Amp Sustain 3, Amp Release 3 | Filter Freq 3, Filter Reso 3, Filter Env 3, Filter Type 3 | Pitch Semi 3, Tune 3, Start Pos 3, End Pos 3 | Amp Gain 3, Pan 3, Send1 3, Send2 3
+// Page 5 S4   (Rotary 65-80): Amp Attack 4, Amp Decay 4, Amp Sustain 4, Amp Release 4 | Filter Freq 4, Filter Reso 4, Filter Env 4, Filter Type 4 | Pitch Semi 4, Tune 4, Start Pos 4, End Pos 4 | Amp Gain 4, Pan 4, Send1 4, Send2 4
+// Page 6 S5   (Rotary 81-96): Amp Attack 5, Amp Decay 5, Amp Sustain 5, Amp Release 5 | Filter Freq 5, Filter Reso 5, Filter Env 5, Filter Type 5 | Pitch Semi 5, Tune 5, Start Pos 5, End Pos 5 | Amp Gain 5, Pan 5, Send1 5, Send2 5
+// Page 7 S6   (Rotary 97-112): Amp Attack 6, Amp Decay 6, Amp Sustain 6, Amp Release 6 | Filter Freq 6, Filter Reso 6, Filter Env 6, Filter Type 6 | Pitch Semi 6, Tune 6, Start Pos 6, End Pos 6 | Amp Gain 6, Pan 6, Send1 6, Send2 6
+// Page 8 S7   (Rotary 113-128): Amp Attack 7, Amp Decay 7, Amp Sustain 7, Amp Release 7 | Filter Freq 7, Filter Reso 7, Filter Env 7, Filter Type 7 | Pitch Semi 7, Tune 7, Start Pos 7, End Pos 7 | Amp Gain 7, Pan 7, Send1 7, Send2 7
+// Page 9 S8   (Rotary 129-144): Amp Attack 8, Amp Decay 8, Amp Sustain 8, Amp Release 8 | Filter Freq 8, Filter Reso 8, Filter Env 8, Filter Type 8 | Pitch Semi 8, Tune 8, Start Pos 8, End Pos 8 | Amp Gain 8, Pan 8, Send1 8, Send2 8
+// Page 10 S1+  (Rotary 145-160): Filter Attack 1, Filter Decay 1, Filter Sustain 1, Filter Release 1 | Filter Drive 1, Filter Kbd 1, Filter Vel 1, Amp Velocity 1 | LFO Wave 1, LFO Synced Rate 1, Stretch Mode 1, Play Mode | Loop Length 1, Loop Xfade 1, Grain Overlap 1, Grain Jitter 1
+// Bank 1 (page 2; Toggles / Trigs): Transients On 1, Play Thru 1, Snap Slices 1, Global Pos 1 | -, -, LFO Beat Sync 1, LFO Key Sync 1 | Pitch Kbd 1, Voice Fixed 1, Reverse 1, Loop On 1
+// Bank 2 (page 3; Toggles / Trigs): Transients On 2, Play Thru 2, Snap Slices 2, Global Pos 2 | -, -, LFO Beat Sync 2, LFO Key Sync 2 | Pitch Kbd 2, Voice Fixed 2, Reverse 2, Loop On 2
+// Bank 3 (page 4; Toggles / Trigs): Transients On 3, Play Thru 3, Snap Slices 3, Global Pos 3 | -, -, LFO Beat Sync 3, LFO Key Sync 3 | Pitch Kbd 3, Voice Fixed 3, Reverse 3, Loop On 3
+// Bank 4 (page 5; Toggles / Trigs): Transients On 4, Play Thru 4, Snap Slices 4, Global Pos 4 | -, -, LFO Beat Sync 4, LFO Key Sync 4 | Pitch Kbd 4, Voice Fixed 4, Reverse 4, Loop On 4
+// Bank 5 (page 6; Toggles / Trigs): Transients On 5, Play Thru 5, Snap Slices 5, Global Pos 5 | -, -, LFO Beat Sync 5, LFO Key Sync 5 | Pitch Kbd 5, Voice Fixed 5, Reverse 5, Loop On 5
+// Bank 6 (page 7; Toggles / Trigs): Transients On 6, Play Thru 6, Snap Slices 6, Global Pos 6 | -, -, LFO Beat Sync 6, LFO Key Sync 6 | Pitch Kbd 6, Voice Fixed 6, Reverse 6, Loop On 6
+// Bank 7 (page 8; Toggles / Trigs): Transients On 7, Play Thru 7, Snap Slices 7, Global Pos 7 | -, -, LFO Beat Sync 7, LFO Key Sync 7 | Pitch Kbd 7, Voice Fixed 7, Reverse 7, Loop On 7
+// Bank 8 (page 9; Toggles / Trigs): Transients On 8, Play Thru 8, Snap Slices 8, Global Pos 8 | -, -, LFO Beat Sync 8, LFO Key Sync 8 | Pitch Kbd 8, Voice Fixed 8, Reverse 8, Loop On 8
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Mimic
+Map	Title		Device Name
+Map	Rotary 1		Stretch Speed 1
+Map	Rotary 2		Grain Len 1
+Map	Rotary 3		Voice Formant 1
+Map	Rotary 4		Squeeze 1
+Map	Rotary 5		LFO Rate 1
+Map	Rotary 6		LFO Delay 1
+Map	Rotary 7		Pitch LFOAmt 1
+Map	Rotary 8		Portamento Rate 1
+Map	Rotary 9		Effect Mix 1
+Map	Rotary 10		Effect Mod 1
+Map	Rotary 11		Lo Cut 1
+Map	Rotary 12		Hi Cut 1
+Map	Rotary 13		Master Volume
+Map	Rotary 14		Algorithm
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Amp Attack 1
+Map	Rotary 18		Amp Decay 1
+Map	Rotary 19		Amp Sustain 1
+Map	Rotary 20		Amp Release 1
+Map	Rotary 21		Filter Freq 1
+Map	Rotary 22		Filter Reso 1
+Map	Rotary 23		Filter Env 1
+Map	Rotary 24		Filter Type 1
+Map	Rotary 25		Pitch Semi 1
+Map	Rotary 26		Tune 1
+Map	Rotary 27		Start Pos 1
+Map	Rotary 28		End Pos 1
+Map	Rotary 29		Amp Gain 1
+Map	Rotary 30		Pan 1
+Map	Rotary 31		Send1 1
+Map	Rotary 32		Send2 1
+Map	Rotary 33		Amp Attack 2
+Map	Rotary 34		Amp Decay 2
+Map	Rotary 35		Amp Sustain 2
+Map	Rotary 36		Amp Release 2
+Map	Rotary 37		Filter Freq 2
+Map	Rotary 38		Filter Reso 2
+Map	Rotary 39		Filter Env 2
+Map	Rotary 40		Filter Type 2
+Map	Rotary 41		Pitch Semi 2
+Map	Rotary 42		Tune 2
+Map	Rotary 43		Start Pos 2
+Map	Rotary 44		End Pos 2
+Map	Rotary 45		Amp Gain 2
+Map	Rotary 46		Pan 2
+Map	Rotary 47		Send1 2
+Map	Rotary 48		Send2 2
+Map	Rotary 49		Amp Attack 3
+Map	Rotary 50		Amp Decay 3
+Map	Rotary 51		Amp Sustain 3
+Map	Rotary 52		Amp Release 3
+Map	Rotary 53		Filter Freq 3
+Map	Rotary 54		Filter Reso 3
+Map	Rotary 55		Filter Env 3
+Map	Rotary 56		Filter Type 3
+Map	Rotary 57		Pitch Semi 3
+Map	Rotary 58		Tune 3
+Map	Rotary 59		Start Pos 3
+Map	Rotary 60		End Pos 3
+Map	Rotary 61		Amp Gain 3
+Map	Rotary 62		Pan 3
+Map	Rotary 63		Send1 3
+Map	Rotary 64		Send2 3
+Map	Rotary 65		Amp Attack 4
+Map	Rotary 66		Amp Decay 4
+Map	Rotary 67		Amp Sustain 4
+Map	Rotary 68		Amp Release 4
+Map	Rotary 69		Filter Freq 4
+Map	Rotary 70		Filter Reso 4
+Map	Rotary 71		Filter Env 4
+Map	Rotary 72		Filter Type 4
+Map	Rotary 73		Pitch Semi 4
+Map	Rotary 74		Tune 4
+Map	Rotary 75		Start Pos 4
+Map	Rotary 76		End Pos 4
+Map	Rotary 77		Amp Gain 4
+Map	Rotary 78		Pan 4
+Map	Rotary 79		Send1 4
+Map	Rotary 80		Send2 4
+Map	Rotary 81		Amp Attack 5
+Map	Rotary 82		Amp Decay 5
+Map	Rotary 83		Amp Sustain 5
+Map	Rotary 84		Amp Release 5
+Map	Rotary 85		Filter Freq 5
+Map	Rotary 86		Filter Reso 5
+Map	Rotary 87		Filter Env 5
+Map	Rotary 88		Filter Type 5
+Map	Rotary 89		Pitch Semi 5
+Map	Rotary 90		Tune 5
+Map	Rotary 91		Start Pos 5
+Map	Rotary 92		End Pos 5
+Map	Rotary 93		Amp Gain 5
+Map	Rotary 94		Pan 5
+Map	Rotary 95		Send1 5
+Map	Rotary 96		Send2 5
+Map	Rotary 97		Amp Attack 6
+Map	Rotary 98		Amp Decay 6
+Map	Rotary 99		Amp Sustain 6
+Map	Rotary 100		Amp Release 6
+Map	Rotary 101		Filter Freq 6
+Map	Rotary 102		Filter Reso 6
+Map	Rotary 103		Filter Env 6
+Map	Rotary 104		Filter Type 6
+Map	Rotary 105		Pitch Semi 6
+Map	Rotary 106		Tune 6
+Map	Rotary 107		Start Pos 6
+Map	Rotary 108		End Pos 6
+Map	Rotary 109		Amp Gain 6
+Map	Rotary 110		Pan 6
+Map	Rotary 111		Send1 6
+Map	Rotary 112		Send2 6
+Map	Rotary 113		Amp Attack 7
+Map	Rotary 114		Amp Decay 7
+Map	Rotary 115		Amp Sustain 7
+Map	Rotary 116		Amp Release 7
+Map	Rotary 117		Filter Freq 7
+Map	Rotary 118		Filter Reso 7
+Map	Rotary 119		Filter Env 7
+Map	Rotary 120		Filter Type 7
+Map	Rotary 121		Pitch Semi 7
+Map	Rotary 122		Tune 7
+Map	Rotary 123		Start Pos 7
+Map	Rotary 124		End Pos 7
+Map	Rotary 125		Amp Gain 7
+Map	Rotary 126		Pan 7
+Map	Rotary 127		Send1 7
+Map	Rotary 128		Send2 7
+Map	Rotary 129		Amp Attack 8
+Map	Rotary 130		Amp Decay 8
+Map	Rotary 131		Amp Sustain 8
+Map	Rotary 132		Amp Release 8
+Map	Rotary 133		Filter Freq 8
+Map	Rotary 134		Filter Reso 8
+Map	Rotary 135		Filter Env 8
+Map	Rotary 136		Filter Type 8
+Map	Rotary 137		Pitch Semi 8
+Map	Rotary 138		Tune 8
+Map	Rotary 139		Start Pos 8
+Map	Rotary 140		End Pos 8
+Map	Rotary 141		Amp Gain 8
+Map	Rotary 142		Pan 8
+Map	Rotary 143		Send1 8
+Map	Rotary 144		Send2 8
+Map	Rotary 145		Filter Attack 1
+Map	Rotary 146		Filter Decay 1
+Map	Rotary 147		Filter Sustain 1
+Map	Rotary 148		Filter Release 1
+Map	Rotary 149		Filter Drive 1
+Map	Rotary 150		Filter Kbd 1
+Map	Rotary 151		Filter Vel 1
+Map	Rotary 152		Amp Velocity 1
+Map	Rotary 153		LFO Wave 1
+Map	Rotary 154		LFO Synced Rate 1
+Map	Rotary 155		Stretch Mode 1
+Map	Rotary 156		Play Mode
+Map	Rotary 157		Loop Length 1
+Map	Rotary 158		Loop Xfade 1
+Map	Rotary 159		Grain Overlap 1
+Map	Rotary 160		Grain Jitter 1
+Map	Button 1		Transients On 1
+Map	Button 2		Play Thru 1
+Map	Button 3		Snap Slices 1
+Map	Button 4		Global Pos 1
+Map	Button 7		LFO Beat Sync 1
+Map	Button 8		LFO Key Sync 1
+Map	Button 9		Pitch Kbd 1
+Map	Button 10		Voice Fixed 1
+Map	Button 11		Reverse 1
+Map	Button 12		Loop On 1
+Map	Button 17		Transients On 2
+Map	Button 18		Play Thru 2
+Map	Button 19		Snap Slices 2
+Map	Button 20		Global Pos 2
+Map	Button 23		LFO Beat Sync 2
+Map	Button 24		LFO Key Sync 2
+Map	Button 25		Pitch Kbd 2
+Map	Button 26		Voice Fixed 2
+Map	Button 27		Reverse 2
+Map	Button 28		Loop On 2
+Map	Button 33		Transients On 3
+Map	Button 34		Play Thru 3
+Map	Button 35		Snap Slices 3
+Map	Button 36		Global Pos 3
+Map	Button 39		LFO Beat Sync 3
+Map	Button 40		LFO Key Sync 3
+Map	Button 41		Pitch Kbd 3
+Map	Button 42		Voice Fixed 3
+Map	Button 43		Reverse 3
+Map	Button 44		Loop On 3
+Map	Button 49		Transients On 4
+Map	Button 50		Play Thru 4
+Map	Button 51		Snap Slices 4
+Map	Button 52		Global Pos 4
+Map	Button 55		LFO Beat Sync 4
+Map	Button 56		LFO Key Sync 4
+Map	Button 57		Pitch Kbd 4
+Map	Button 58		Voice Fixed 4
+Map	Button 59		Reverse 4
+Map	Button 60		Loop On 4
+Map	Button 65		Transients On 5
+Map	Button 66		Play Thru 5
+Map	Button 67		Snap Slices 5
+Map	Button 68		Global Pos 5
+Map	Button 71		LFO Beat Sync 5
+Map	Button 72		LFO Key Sync 5
+Map	Button 73		Pitch Kbd 5
+Map	Button 74		Voice Fixed 5
+Map	Button 75		Reverse 5
+Map	Button 76		Loop On 5
+Map	Button 81		Transients On 6
+Map	Button 82		Play Thru 6
+Map	Button 83		Snap Slices 6
+Map	Button 84		Global Pos 6
+Map	Button 87		LFO Beat Sync 6
+Map	Button 88		LFO Key Sync 6
+Map	Button 89		Pitch Kbd 6
+Map	Button 90		Voice Fixed 6
+Map	Button 91		Reverse 6
+Map	Button 92		Loop On 6
+Map	Button 97		Transients On 7
+Map	Button 98		Play Thru 7
+Map	Button 99		Snap Slices 7
+Map	Button 100		Global Pos 7
+Map	Button 103		LFO Beat Sync 7
+Map	Button 104		LFO Key Sync 7
+Map	Button 105		Pitch Kbd 7
+Map	Button 106		Voice Fixed 7
+Map	Button 107		Reverse 7
+Map	Button 108		Loop On 7
+Map	Button 113		Transients On 8
+Map	Button 114		Play Thru 8
+Map	Button 115		Snap Slices 8
+Map	Button 116		Global Pos 8
+Map	Button 119		LFO Beat Sync 8
+Map	Button 120		LFO Key Sync 8
+Map	Button 121		Pitch Kbd 8
+Map	Button 122		Voice Fixed 8
+Map	Button 123		Reverse 8
+Map	Button 124		Loop On 8
+
+
+// --------------------------------------------------------------
+// Redrum (Device mode Redrum; Batch 1, 2026-12-24; v9.4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerheads	Redrum Drum Computer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Main: the 10 levels with their mutes; Step: the selected drum's 16 steps; then 2 drums a page, a row pair per drum (v9.4)
+// Page 1 Main (Rotary 1-16): Drum 1 Level, Drum 2 Level, Drum 3 Level, Drum 4 Level | Drum 5 Level, Drum 6 Level, Drum 7 Level, Drum 8 Level | Drum 9 Level, Drum 10 Level, Master Level, Flam Amount | Steps, Resolution, -, Select Patch Delta
+// Page 2 Ptn  (Rotary 17-22): Bank Select, Pattern Select in Bank, Selected Drum, Remote Start Step | Edit Steps, Edit Accent, -, -
+// Page 3 Step (Rotary 33-48): Selected Drum Step 1, Selected Drum Step 2, Selected Drum Step 3, Selected Drum Step 4 | Selected Drum Step 5, Selected Drum Step 6, Selected Drum Step 7, Selected Drum Step 8 | Selected Drum Step 9, Selected Drum Step 10, Selected Drum Step 11, Selected Drum Step 12 | Selected Drum Step 13, Selected Drum Step 14, Selected Drum Step 15, Selected Drum Step 16
+// Page 4 1-2  (Rotary 49-64): Drum 1 Pan, Drum 1 Pitch, Drum 1 Length, Drum 1 Tone | Drum 1 Vel to Level, Drum 1 Vel to Tone, Drum 1 Send 1 Amount, Drum 1 Send 2 Amount | Drum 2 Pan, Drum 2 Pitch, Drum 2 Length, Drum 2 Tone | Drum 2 Vel to Level, Drum 2 Vel to Tone, Drum 2 Send 1 Amount, Drum 2 Send 2 Amount
+// Page 5 3-4  (Rotary 65-80): Drum 3 Pan, Drum 3 Pitch, Drum 3 Length, Drum 3 Sample Start | Drum 3 Vel to Level, Drum 3 Vel to Sample Start, Drum 3 Send 1 Amount, Drum 3 Send 2 Amount | Drum 4 Pan, Drum 4 Pitch, Drum 4 Length, Drum 4 Sample Start | Drum 4 Vel to Level, Drum 4 Vel to Sample Start, Drum 4 Send 1 Amount, Drum 4 Send 2 Amount
+// Page 6 5-6  (Rotary 81-96): Drum 5 Pan, Drum 5 Pitch, Drum 5 Length, Drum 5 Sample Start | Drum 5 Vel to Level, Drum 5 Vel to Sample Start, Drum 5 Send 1 Amount, Drum 5 Send 2 Amount | Drum 6 Pan, Drum 6 Pitch, Drum 6 Length, Drum 6 Pitch Bend Amount | Drum 6 Vel to Level, Drum 6 Vel to Pitch Bend, Drum 6 Send 1 Amount, Drum 6 Send 2 Amount
+// Page 7 7-8  (Rotary 97-112): Drum 7 Pan, Drum 7 Pitch, Drum 7 Length, Drum 7 Pitch Bend Amount | Drum 7 Vel to Level, Drum 7 Vel to Pitch Bend, Drum 7 Send 1 Amount, Drum 7 Send 2 Amount | Drum 8 Pan, Drum 8 Pitch, Drum 8 Length, Drum 8 Sample Start | Drum 8 Vel to Level, Drum 8 Vel to Sample Start, Drum 8 Send 1 Amount, Drum 8 Send 2 Amount
+// Page 8 9-10 (Rotary 113-128): Drum 9 Pan, Drum 9 Pitch, Drum 9 Length, Drum 9 Sample Start | Drum 9 Vel to Level, Drum 9 Vel to Sample Start, Drum 9 Send 1 Amount, Drum 9 Send 2 Amount | Drum 10 Pan, Drum 10 Pitch, Drum 10 Length, Drum 10 Tone | Drum 10 Vel to Level, Drum 10 Vel to Tone, Drum 10 Send 1 Amount, Drum 10 Send 2 Amount
+// Bank 1 (page 1; Toggles / Trigs): Drum 1 Mute, Drum 2 Mute, Drum 3 Mute, Drum 4 Mute | Drum 5 Mute, Drum 6 Mute, Drum 7 Mute, Drum 8 Mute | Drum 9 Mute, Drum 10 Mute, Run, Shuffle | Edit Flam, -, -, -
+// Bank 2 (page 2; Toggles / Trigs): Pattern Enable, Enable Pattern Section Playback, Previous Remote Start Step, Next Remote Start Step | Bank A, Bank B, Bank C, Bank D | Pattern 1, Pattern 2, Pattern 3, Pattern 4 | Pattern 5, Pattern 6, Pattern 7, Pattern 8
+// Bank 3 (page 3; Toggles / Trigs): Selected Drum Toggle Step 1, Selected Drum Toggle Step 2, Selected Drum Toggle Step 3, Selected Drum Toggle Step 4 | Selected Drum Toggle Step 5, Selected Drum Toggle Step 6, Selected Drum Toggle Step 7, Selected Drum Toggle Step 8 | Selected Drum Toggle Step 9, Selected Drum Toggle Step 10, Selected Drum Toggle Step 11, Selected Drum Toggle Step 12 | Selected Drum Toggle Step 13, Selected Drum Toggle Step 14, Selected Drum Toggle Step 15, Selected Drum Toggle Step 16
+// Bank 4 (page 4; Toggles / Trigs): Drum 1 Solo, Select Drum 1, Drum 1 Decay/Gate Mode, Channel 1 Play | - | Drum 2 Solo, Select Drum 2, Drum 2 Decay/Gate Mode, Channel 2 Play
+// Bank 5 (page 5; Toggles / Trigs): Drum 3 Solo, Select Drum 3, Drum 3 Decay/Gate Mode, Channel 3 Play | - | Drum 4 Solo, Select Drum 4, Drum 4 Decay/Gate Mode, Channel 4 Play
+// Bank 6 (page 6; Toggles / Trigs): Drum 5 Solo, Select Drum 5, Drum 5 Decay/Gate Mode, Channel 5 Play | - | Drum 6 Solo, Select Drum 6, Drum 6 Decay/Gate Mode, Channel 6 Play
+// Bank 7 (page 7; Toggles / Trigs): Drum 7 Solo, Select Drum 7, Drum 7 Decay/Gate Mode, Channel 7 Play | - | Drum 8 Solo, Select Drum 8, Drum 8 Decay/Gate Mode, Channel 8 Play
+// Bank 8 (page 8; Toggles / Trigs): Drum 9 Solo, Select Drum 9, Drum 9 Decay/Gate Mode, Channel 9 Play | - | Drum 10 Solo, Select Drum 10, Drum 10 Decay/Gate Mode, Channel 10 Play
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Redrum
+Map	Title		Device Name
+Map	Rotary 1		Drum 1 Level
+Map	Rotary 2		Drum 2 Level
+Map	Rotary 3		Drum 3 Level
+Map	Rotary 4		Drum 4 Level
+Map	Rotary 5		Drum 5 Level
+Map	Rotary 6		Drum 6 Level
+Map	Rotary 7		Drum 7 Level
+Map	Rotary 8		Drum 8 Level
+Map	Rotary 9		Drum 9 Level
+Map	Rotary 10		Drum 10 Level
+Map	Rotary 11		Master Level
+Map	Rotary 12		Flam Amount
+Map	Rotary 13		Steps
+Map	Rotary 14		Resolution
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Bank Select
+Map	Rotary 18		Pattern Select in Bank
+Map	Rotary 19		Selected Drum
+Map	Rotary 20		Remote Start Step
+Map	Rotary 21		Edit Steps
+Map	Rotary 22		Edit Accent
+Map	Rotary 33		Selected Drum Step 1
+Map	Rotary 34		Selected Drum Step 2
+Map	Rotary 35		Selected Drum Step 3
+Map	Rotary 36		Selected Drum Step 4
+Map	Rotary 37		Selected Drum Step 5
+Map	Rotary 38		Selected Drum Step 6
+Map	Rotary 39		Selected Drum Step 7
+Map	Rotary 40		Selected Drum Step 8
+Map	Rotary 41		Selected Drum Step 9
+Map	Rotary 42		Selected Drum Step 10
+Map	Rotary 43		Selected Drum Step 11
+Map	Rotary 44		Selected Drum Step 12
+Map	Rotary 45		Selected Drum Step 13
+Map	Rotary 46		Selected Drum Step 14
+Map	Rotary 47		Selected Drum Step 15
+Map	Rotary 48		Selected Drum Step 16
+Map	Rotary 49		Drum 1 Pan		Bi
+Map	Rotary 50		Drum 1 Pitch		Bi
+Map	Rotary 51		Drum 1 Length
+Map	Rotary 52		Drum 1 Tone		Bi
+Map	Rotary 53		Drum 1 Vel to Level		Bi
+Map	Rotary 54		Drum 1 Vel to Tone		Bi
+Map	Rotary 55		Drum 1 Send 1 Amount
+Map	Rotary 56		Drum 1 Send 2 Amount
+Map	Rotary 57		Drum 2 Pan		Bi
+Map	Rotary 58		Drum 2 Pitch		Bi
+Map	Rotary 59		Drum 2 Length
+Map	Rotary 60		Drum 2 Tone		Bi
+Map	Rotary 61		Drum 2 Vel to Level		Bi
+Map	Rotary 62		Drum 2 Vel to Tone		Bi
+Map	Rotary 63		Drum 2 Send 1 Amount
+Map	Rotary 64		Drum 2 Send 2 Amount
+Map	Rotary 65		Drum 3 Pan		Bi
+Map	Rotary 66		Drum 3 Pitch		Bi
+Map	Rotary 67		Drum 3 Length
+Map	Rotary 68		Drum 3 Sample Start
+Map	Rotary 69		Drum 3 Vel to Level		Bi
+Map	Rotary 70		Drum 3 Vel to Sample Start		Bi
+Map	Rotary 71		Drum 3 Send 1 Amount
+Map	Rotary 72		Drum 3 Send 2 Amount
+Map	Rotary 73		Drum 4 Pan		Bi
+Map	Rotary 74		Drum 4 Pitch		Bi
+Map	Rotary 75		Drum 4 Length
+Map	Rotary 76		Drum 4 Sample Start
+Map	Rotary 77		Drum 4 Vel to Level		Bi
+Map	Rotary 78		Drum 4 Vel to Sample Start		Bi
+Map	Rotary 79		Drum 4 Send 1 Amount
+Map	Rotary 80		Drum 4 Send 2 Amount
+Map	Rotary 81		Drum 5 Pan		Bi
+Map	Rotary 82		Drum 5 Pitch		Bi
+Map	Rotary 83		Drum 5 Length
+Map	Rotary 84		Drum 5 Sample Start
+Map	Rotary 85		Drum 5 Vel to Level		Bi
+Map	Rotary 86		Drum 5 Vel to Sample Start		Bi
+Map	Rotary 87		Drum 5 Send 1 Amount
+Map	Rotary 88		Drum 5 Send 2 Amount
+Map	Rotary 89		Drum 6 Pan		Bi
+Map	Rotary 90		Drum 6 Pitch		Bi
+Map	Rotary 91		Drum 6 Length
+Map	Rotary 92		Drum 6 Pitch Bend Amount		Bi
+Map	Rotary 93		Drum 6 Vel to Level		Bi
+Map	Rotary 94		Drum 6 Vel to Pitch Bend		Bi
+Map	Rotary 95		Drum 6 Send 1 Amount
+Map	Rotary 96		Drum 6 Send 2 Amount
+Map	Rotary 97		Drum 7 Pan		Bi
+Map	Rotary 98		Drum 7 Pitch		Bi
+Map	Rotary 99		Drum 7 Length
+Map	Rotary 100		Drum 7 Pitch Bend Amount		Bi
+Map	Rotary 101		Drum 7 Vel to Level		Bi
+Map	Rotary 102		Drum 7 Vel to Pitch Bend		Bi
+Map	Rotary 103		Drum 7 Send 1 Amount
+Map	Rotary 104		Drum 7 Send 2 Amount
+Map	Rotary 105		Drum 8 Pan		Bi
+Map	Rotary 106		Drum 8 Pitch		Bi
+Map	Rotary 107		Drum 8 Length
+Map	Rotary 108		Drum 8 Sample Start
+Map	Rotary 109		Drum 8 Vel to Level		Bi
+Map	Rotary 110		Drum 8 Vel to Sample Start		Bi
+Map	Rotary 111		Drum 8 Send 1 Amount
+Map	Rotary 112		Drum 8 Send 2 Amount
+Map	Rotary 113		Drum 9 Pan		Bi
+Map	Rotary 114		Drum 9 Pitch		Bi
+Map	Rotary 115		Drum 9 Length
+Map	Rotary 116		Drum 9 Sample Start
+Map	Rotary 117		Drum 9 Vel to Level		Bi
+Map	Rotary 118		Drum 9 Vel to Sample Start		Bi
+Map	Rotary 119		Drum 9 Send 1 Amount
+Map	Rotary 120		Drum 9 Send 2 Amount
+Map	Rotary 121		Drum 10 Pan		Bi
+Map	Rotary 122		Drum 10 Pitch		Bi
+Map	Rotary 123		Drum 10 Length
+Map	Rotary 124		Drum 10 Tone		Bi
+Map	Rotary 125		Drum 10 Vel to Level		Bi
+Map	Rotary 126		Drum 10 Vel to Tone		Bi
+Map	Rotary 127		Drum 10 Send 1 Amount
+Map	Rotary 128		Drum 10 Send 2 Amount
+Map	Button 1		Drum 1 Mute
+Map	Button 2		Drum 2 Mute
+Map	Button 3		Drum 3 Mute
+Map	Button 4		Drum 4 Mute
+Map	Button 5		Drum 5 Mute
+Map	Button 6		Drum 6 Mute
+Map	Button 7		Drum 7 Mute
+Map	Button 8		Drum 8 Mute
+Map	Button 9		Drum 9 Mute
+Map	Button 10		Drum 10 Mute
+Map	Button 11		Run
+Map	Button 12		Shuffle
+Map	Button 13		Edit Flam
+Map	Button 17		Pattern Enable
+Map	Button 18		Enable Pattern Section Playback
+Map	Button 19		Previous Remote Start Step
+Map	Button 20		Next Remote Start Step
+Map	Button 21		Bank A
+Map	Button 22		Bank B
+Map	Button 23		Bank C
+Map	Button 24		Bank D
+Map	Button 25		Pattern 1
+Map	Button 26		Pattern 2
+Map	Button 27		Pattern 3
+Map	Button 28		Pattern 4
+Map	Button 29		Pattern 5
+Map	Button 30		Pattern 6
+Map	Button 31		Pattern 7
+Map	Button 32		Pattern 8
+Map	Button 33		Selected Drum Toggle Step 1
+Map	Button 34		Selected Drum Toggle Step 2
+Map	Button 35		Selected Drum Toggle Step 3
+Map	Button 36		Selected Drum Toggle Step 4
+Map	Button 37		Selected Drum Toggle Step 5
+Map	Button 38		Selected Drum Toggle Step 6
+Map	Button 39		Selected Drum Toggle Step 7
+Map	Button 40		Selected Drum Toggle Step 8
+Map	Button 41		Selected Drum Toggle Step 9
+Map	Button 42		Selected Drum Toggle Step 10
+Map	Button 43		Selected Drum Toggle Step 11
+Map	Button 44		Selected Drum Toggle Step 12
+Map	Button 45		Selected Drum Toggle Step 13
+Map	Button 46		Selected Drum Toggle Step 14
+Map	Button 47		Selected Drum Toggle Step 15
+Map	Button 48		Selected Drum Toggle Step 16
+Map	Button 49		Drum 1 Solo
+Map	Button 50		Select Drum 1
+Map	Button 51		Drum 1 Decay/Gate Mode
+Map	Button 52		Channel 1 Play
+Map	Button 57		Drum 2 Solo
+Map	Button 58		Select Drum 2
+Map	Button 59		Drum 2 Decay/Gate Mode
+Map	Button 60		Channel 2 Play
+Map	Button 65		Drum 3 Solo
+Map	Button 66		Select Drum 3
+Map	Button 67		Drum 3 Decay/Gate Mode
+Map	Button 68		Channel 3 Play
+Map	Button 73		Drum 4 Solo
+Map	Button 74		Select Drum 4
+Map	Button 75		Drum 4 Decay/Gate Mode
+Map	Button 76		Channel 4 Play
+Map	Button 81		Drum 5 Solo
+Map	Button 82		Select Drum 5
+Map	Button 83		Drum 5 Decay/Gate Mode
+Map	Button 84		Channel 5 Play
+Map	Button 89		Drum 6 Solo
+Map	Button 90		Select Drum 6
+Map	Button 91		Drum 6 Decay/Gate Mode
+Map	Button 92		Channel 6 Play
+Map	Button 97		Drum 7 Solo
+Map	Button 98		Select Drum 7
+Map	Button 99		Drum 7 Decay/Gate Mode
+Map	Button 100		Channel 7 Play
+Map	Button 105		Drum 8 Solo
+Map	Button 106		Select Drum 8
+Map	Button 107		Drum 8 Decay/Gate Mode
+Map	Button 108		Channel 8 Play
+Map	Button 113		Drum 9 Solo
+Map	Button 114		Select Drum 9
+Map	Button 115		Drum 9 Decay/Gate Mode
+Map	Button 116		Channel 9 Play
+Map	Button 121		Drum 10 Solo
+Map	Button 122		Select Drum 10
+Map	Button 123		Drum 10 Decay/Gate Mode
+Map	Button 124		Channel 10 Play
+
+
+// --------------------------------------------------------------
+// NN19 (Device mode NN19; Batch 2, 2026-12-24)
+// --------------------------------------------------------------
+Scope	Propellerheads	NN19 Digital Sampler
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Amp Env ADSR | Filter Freq, Res, Env Amount, Mode | LFO Rate, Amount, Sample Start, Osc Env Amount (Bi) | Master Level, Portamento, -, Patch
+// Page 2 Osc  (Rotary 17-32): Filter Env ADSR | Filter Kbd Track, Osc Octave, Semitone, Fine Tune (Bi) | LFO Wave, Dest, Stereo Spread, Spread Mode | Polyphony, Bend Range, Mod Wheel, Ext Mod Select
+// Page 3 Mod  (Rotary 33-45): velocity, mod wheel and ext mod amounts (all Bi)
+// Pushes, bank 1 on pages 1-3 (all Toggles): Filter On/Off, Filter Env Invert, Osc Kbd Track, Key Mode | LFO Sync, Solo Sample, Low Bandwidth, High Quality Interpolation
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		NN19
+Map	Title		Device Name
+Map	Rotary 1		Amp Env Attack
+Map	Rotary 2		Amp Env Decay
+Map	Rotary 3		Amp Env Sustain
+Map	Rotary 4		Amp Env Release
+Map	Rotary 5		Filter Freq
+Map	Rotary 6		Filter Res
+Map	Rotary 7		Filter Env Amount
+Map	Rotary 8		Filter Mode
+Map	Rotary 9		LFO Rate
+Map	Rotary 10		LFO Amount
+Map	Rotary 11		Sample Start
+Map	Rotary 12		Osc Env Amount		Bi
+Map	Rotary 13		Master Level
+Map	Rotary 14		Portamento
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Filter Env Attack
+Map	Rotary 18		Filter Env Decay
+Map	Rotary 19		Filter Env Sustain
+Map	Rotary 20		Filter Env Release
+Map	Rotary 21		Filter Kbd Track
+Map	Rotary 22		Osc Octave
+Map	Rotary 23		Osc Semitone
+Map	Rotary 24		Osc Fine Tune		Bi
+Map	Rotary 25		LFO Wave
+Map	Rotary 26		LFO Dest
+Map	Rotary 27		Stereo Spread
+Map	Rotary 28		Spread Mode
+Map	Rotary 29		Polyphony
+Map	Rotary 30		Pitch Bend Range
+Map	Rotary 31		Mod Wheel
+Map	Rotary 32		Ext Mod Select
+Map	Rotary 33		Amp Vel Amount		Bi
+Map	Rotary 34		Filter Env Vel Amount		Bi
+Map	Rotary 35		Filter Decay Vel Amount		Bi
+Map	Rotary 36		Amp Attack Vel Amount		Bi
+Map	Rotary 37		Sample Start Vel Amount		Bi
+Map	Rotary 38		Filter Freq Mod Wheel Amount		Bi
+Map	Rotary 39		Filter Res Mod Wheel Amount		Bi
+Map	Rotary 40		Filter Decay Mod Wheel Amount		Bi
+Map	Rotary 41		Amp Mod Wheel Amount		Bi
+Map	Rotary 42		LFO Mod Wheel Amount		Bi
+Map	Rotary 43		Filter Freq Ext Mod		Bi
+Map	Rotary 44		LFO Ext Mod		Bi
+Map	Rotary 45		Amp Ext Mod		Bi
+Map	Button 1		Filter On/Off
+Map	Button 2		Filter Env Invert
+Map	Button 3		Osc Kbd Track
+Map	Button 4		Key Mode
+Map	Button 5		LFO Sync Enable
+Map	Button 6		Solo Sample
+Map	Button 7		Low Bandwidth On/Off
+Map	Button 8		High Quality Interpolation
+
+
+// --------------------------------------------------------------
+// Ring5 (Device mode Ring5; Batch 2, 2026-12-24; v9.1, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Opposite Day	com.simontho.Ring5
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Freq, Structure, Brightness, Damping | Position, Model, Polyphony, - | Env Attack, Decay, Depth, Dest | Volume, -, -, Patch
+// Page 2 Mod  (Rotary 17-27): LFO Rate, Depth, Wave, Dest | Bend Range | MW Amount, MW Dest, Mod Wheel
+// Simon's order (v9.1 feedback item 6; his "delay" is Env Decay: Ring5 has no envelope delay)
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+// Pushes, bank 1 on page 2 only (all Toggles): LFO Sync, LFO Retrig under LFO Rate, Depth
+Map	Device		Patch Name		Ring5
+Map	Title		Device Name
+Map	Rotary 1		Freq
+Map	Rotary 2		Structure
+Map	Rotary 3		Brightness
+Map	Rotary 4		Damping
+Map	Rotary 5		Position
+Map	Rotary 6		Model
+Map	Rotary 7		Polyphony
+Map	Rotary 9		Env Attack
+Map	Rotary 10		Env Decay
+Map	Rotary 11		Env Depth
+Map	Rotary 12		Env Dest
+Map	Rotary 13		Volume
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		LFO Rate
+Map	Rotary 18		LFO Depth
+Map	Rotary 19		LFO Wave
+Map	Rotary 20		LFO Dest
+Map	Rotary 21		Bend Range
+Map	Rotary 25		MW Amount
+Map	Rotary 26		MW Dest
+Map	Rotary 27		Mod Wheel
+Map	Button 1		LFO Sync
+Map	Button 2		LFO Retrig
+
+
+// --------------------------------------------------------------
+// Multiplex (Device mode Multiplex; Batch 2, 2026-12-24)
+// --------------------------------------------------------------
+Scope	Simon Ho	com.simontho.Multiplex
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Steps, Rate, Shift, Pattern Select | Density, Spread, Arp, Vary | Scale, Root Note, Length, Velocity | Shuffle, Nudge, -, Patch
+// Page 2 Gate (Rotary 17-22): Gate Source, Threshold, Env Low, Env High | Env Attack, Env Release
+// Pushes, bank 1 on pages 1-2: On/Off, Run, Pattern Enable, Transpose, Velocity Source
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Multiplex
+Map	Title		Device Name
+Map	Rotary 1		Steps
+Map	Rotary 2		Rate
+Map	Rotary 3		Shift
+Map	Rotary 4		Pattern Select
+Map	Rotary 5		Density
+Map	Rotary 6		Spread
+Map	Rotary 7		Arp
+Map	Rotary 8		Vary
+Map	Rotary 9		Scale
+Map	Rotary 10		Root Note
+Map	Rotary 11		Length
+Map	Rotary 12		Velocity
+Map	Rotary 13		Shuffle
+Map	Rotary 14		Nudge
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Gate Source
+Map	Rotary 18		Threshold
+Map	Rotary 19		Env Low
+Map	Rotary 20		Env High
+Map	Rotary 21		Env Attack
+Map	Rotary 22		Env Release
+Map	Button 1		On/Off
+Map	Button 2		Run
+Map	Button 3		Pattern Enable
+Map	Button 4		Transpose
+Map	Button 5		Velocity Source
+
+
+// --------------------------------------------------------------
+// Bassline (Device mode Bassline; Batch 2, 2026-12-24; v9.1, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Bassline
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// One page per pattern (v9.1 feedback items 2 and 8). Page 1 Main: Pattern Select, Playback Mode, Octave, - | Pattern 1-8 Note Range | -, -, -, Patch
+// Pages 2-9 P1-P8 (Rotary 17-144), pattern n: X OnBeat Source, Y OffBeat Source (the diamond), Root Note, Minorness | Steps, Rate, Shuffle, Shift
+//   | OnBeat Velocity, Note Length, Variator Amount, Shape | OffBeat Velocity, Note Length, Variator Amount, Shape
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+// Pushes (all Toggles): bank 1 (Main) On, Run, MIDI Pitch, MIDI Velocity; bank n + 1 (page Pn) Pattern n OnBeat Bank, OffBeat Bank under X, Y
+Map	Device		Patch Name		Bassline
+Map	Title		Device Name
+Map	Rotary 1		Pattern Select
+Map	Rotary 2		Playback Mode
+Map	Rotary 3		Octave
+Map	Rotary 5		Pattern 1 Note Range
+Map	Rotary 6		Pattern 2 Note Range
+Map	Rotary 7		Pattern 3 Note Range
+Map	Rotary 8		Pattern 4 Note Range
+Map	Rotary 9		Pattern 5 Note Range
+Map	Rotary 10		Pattern 6 Note Range
+Map	Rotary 11		Pattern 7 Note Range
+Map	Rotary 12		Pattern 8 Note Range
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Pattern 1 OnBeat Source
+Map	Rotary 18		Pattern 1 OffBeat Source
+Map	Rotary 19		Pattern 1 Root Note
+Map	Rotary 20		Pattern 1 Minorness
+Map	Rotary 21		Pattern 1 Steps
+Map	Rotary 22		Pattern 1 Rate
+Map	Rotary 23		Pattern 1 Shuffle
+Map	Rotary 24		Pattern 1 Shift
+Map	Rotary 25		Pattern 1 OnBeat Velocity
+Map	Rotary 26		Pattern 1 OnBeat Note Length
+Map	Rotary 27		Pattern 1 OnBeat Variator Amount
+Map	Rotary 28		Pattern 1 OnBeat Variator Shape
+Map	Rotary 29		Pattern 1 OffBeat Velocity
+Map	Rotary 30		Pattern 1 OffBeat Note Length
+Map	Rotary 31		Pattern 1 OffBeat Variator Amount
+Map	Rotary 32		Pattern 1 OffBeat Variator Shape
+Map	Rotary 33		Pattern 2 OnBeat Source
+Map	Rotary 34		Pattern 2 OffBeat Source
+Map	Rotary 35		Pattern 2 Root Note
+Map	Rotary 36		Pattern 2 Minorness
+Map	Rotary 37		Pattern 2 Steps
+Map	Rotary 38		Pattern 2 Rate
+Map	Rotary 39		Pattern 2 Shuffle
+Map	Rotary 40		Pattern 2 Shift
+Map	Rotary 41		Pattern 2 OnBeat Velocity
+Map	Rotary 42		Pattern 2 OnBeat Note Length
+Map	Rotary 43		Pattern 2 OnBeat Variator Amount
+Map	Rotary 44		Pattern 2 OnBeat Variator Shape
+Map	Rotary 45		Pattern 2 OffBeat Velocity
+Map	Rotary 46		Pattern 2 OffBeat Note Length
+Map	Rotary 47		Pattern 2 OffBeat Variator Amount
+Map	Rotary 48		Pattern 2 OffBeat Variator Shape
+Map	Rotary 49		Pattern 3 OnBeat Source
+Map	Rotary 50		Pattern 3 OffBeat Source
+Map	Rotary 51		Pattern 3 Root Note
+Map	Rotary 52		Pattern 3 Minorness
+Map	Rotary 53		Pattern 3 Steps
+Map	Rotary 54		Pattern 3 Rate
+Map	Rotary 55		Pattern 3 Shuffle
+Map	Rotary 56		Pattern 3 Shift
+Map	Rotary 57		Pattern 3 OnBeat Velocity
+Map	Rotary 58		Pattern 3 OnBeat Note Length
+Map	Rotary 59		Pattern 3 OnBeat Variator Amount
+Map	Rotary 60		Pattern 3 OnBeat Variator Shape
+Map	Rotary 61		Pattern 3 OffBeat Velocity
+Map	Rotary 62		Pattern 3 OffBeat Note Length
+Map	Rotary 63		Pattern 3 OffBeat Variator Amount
+Map	Rotary 64		Pattern 3 OffBeat Variator Shape
+Map	Rotary 65		Pattern 4 OnBeat Source
+Map	Rotary 66		Pattern 4 OffBeat Source
+Map	Rotary 67		Pattern 4 Root Note
+Map	Rotary 68		Pattern 4 Minorness
+Map	Rotary 69		Pattern 4 Steps
+Map	Rotary 70		Pattern 4 Rate
+Map	Rotary 71		Pattern 4 Shuffle
+Map	Rotary 72		Pattern 4 Shift
+Map	Rotary 73		Pattern 4 OnBeat Velocity
+Map	Rotary 74		Pattern 4 OnBeat Note Length
+Map	Rotary 75		Pattern 4 OnBeat Variator Amount
+Map	Rotary 76		Pattern 4 OnBeat Variator Shape
+Map	Rotary 77		Pattern 4 OffBeat Velocity
+Map	Rotary 78		Pattern 4 OffBeat Note Length
+Map	Rotary 79		Pattern 4 OffBeat Variator Amount
+Map	Rotary 80		Pattern 4 OffBeat Variator Shape
+Map	Rotary 81		Pattern 5 OnBeat Source
+Map	Rotary 82		Pattern 5 OffBeat Source
+Map	Rotary 83		Pattern 5 Root Note
+Map	Rotary 84		Pattern 5 Minorness
+Map	Rotary 85		Pattern 5 Steps
+Map	Rotary 86		Pattern 5 Rate
+Map	Rotary 87		Pattern 5 Shuffle
+Map	Rotary 88		Pattern 5 Shift
+Map	Rotary 89		Pattern 5 OnBeat Velocity
+Map	Rotary 90		Pattern 5 OnBeat Note Length
+Map	Rotary 91		Pattern 5 OnBeat Variator Amount
+Map	Rotary 92		Pattern 5 OnBeat Variator Shape
+Map	Rotary 93		Pattern 5 OffBeat Velocity
+Map	Rotary 94		Pattern 5 OffBeat Note Length
+Map	Rotary 95		Pattern 5 OffBeat Variator Amount
+Map	Rotary 96		Pattern 5 OffBeat Variator Shape
+Map	Rotary 97		Pattern 6 OnBeat Source
+Map	Rotary 98		Pattern 6 OffBeat Source
+Map	Rotary 99		Pattern 6 Root Note
+Map	Rotary 100		Pattern 6 Minorness
+Map	Rotary 101		Pattern 6 Steps
+Map	Rotary 102		Pattern 6 Rate
+Map	Rotary 103		Pattern 6 Shuffle
+Map	Rotary 104		Pattern 6 Shift
+Map	Rotary 105		Pattern 6 OnBeat Velocity
+Map	Rotary 106		Pattern 6 OnBeat Note Length
+Map	Rotary 107		Pattern 6 OnBeat Variator Amount
+Map	Rotary 108		Pattern 6 OnBeat Variator Shape
+Map	Rotary 109		Pattern 6 OffBeat Velocity
+Map	Rotary 110		Pattern 6 OffBeat Note Length
+Map	Rotary 111		Pattern 6 OffBeat Variator Amount
+Map	Rotary 112		Pattern 6 OffBeat Variator Shape
+Map	Rotary 113		Pattern 7 OnBeat Source
+Map	Rotary 114		Pattern 7 OffBeat Source
+Map	Rotary 115		Pattern 7 Root Note
+Map	Rotary 116		Pattern 7 Minorness
+Map	Rotary 117		Pattern 7 Steps
+Map	Rotary 118		Pattern 7 Rate
+Map	Rotary 119		Pattern 7 Shuffle
+Map	Rotary 120		Pattern 7 Shift
+Map	Rotary 121		Pattern 7 OnBeat Velocity
+Map	Rotary 122		Pattern 7 OnBeat Note Length
+Map	Rotary 123		Pattern 7 OnBeat Variator Amount
+Map	Rotary 124		Pattern 7 OnBeat Variator Shape
+Map	Rotary 125		Pattern 7 OffBeat Velocity
+Map	Rotary 126		Pattern 7 OffBeat Note Length
+Map	Rotary 127		Pattern 7 OffBeat Variator Amount
+Map	Rotary 128		Pattern 7 OffBeat Variator Shape
+Map	Rotary 129		Pattern 8 OnBeat Source
+Map	Rotary 130		Pattern 8 OffBeat Source
+Map	Rotary 131		Pattern 8 Root Note
+Map	Rotary 132		Pattern 8 Minorness
+Map	Rotary 133		Pattern 8 Steps
+Map	Rotary 134		Pattern 8 Rate
+Map	Rotary 135		Pattern 8 Shuffle
+Map	Rotary 136		Pattern 8 Shift
+Map	Rotary 137		Pattern 8 OnBeat Velocity
+Map	Rotary 138		Pattern 8 OnBeat Note Length
+Map	Rotary 139		Pattern 8 OnBeat Variator Amount
+Map	Rotary 140		Pattern 8 OnBeat Variator Shape
+Map	Rotary 141		Pattern 8 OffBeat Velocity
+Map	Rotary 142		Pattern 8 OffBeat Note Length
+Map	Rotary 143		Pattern 8 OffBeat Variator Amount
+Map	Rotary 144		Pattern 8 OffBeat Variator Shape
+Map	Button 1		On
+Map	Button 2		Run
+Map	Button 3		MIDI Pitch
+Map	Button 4		MIDI Velocity
+Map	Button 17		Pattern 1 OnBeat Bank
+Map	Button 18		Pattern 1 OffBeat Bank
+Map	Button 33		Pattern 2 OnBeat Bank
+Map	Button 34		Pattern 2 OffBeat Bank
+Map	Button 49		Pattern 3 OnBeat Bank
+Map	Button 50		Pattern 3 OffBeat Bank
+Map	Button 65		Pattern 4 OnBeat Bank
+Map	Button 66		Pattern 4 OffBeat Bank
+Map	Button 81		Pattern 5 OnBeat Bank
+Map	Button 82		Pattern 5 OffBeat Bank
+Map	Button 97		Pattern 6 OnBeat Bank
+Map	Button 98		Pattern 6 OffBeat Bank
+Map	Button 113		Pattern 7 OnBeat Bank
+Map	Button 114		Pattern 7 OffBeat Bank
+Map	Button 129		Pattern 8 OnBeat Bank
+Map	Button 130		Pattern 8 OffBeat Bank
+
+
+// --------------------------------------------------------------
+// ChordSeq (Device mode ChordSeq; Batch 3, 2026-12-24; v9.1, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.ChordSequencer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// One row per pattern (v9.1 feedback item 2). Page 1 Main: Pattern Select, Octave Shift | -, -, -, Patch
+// Page 2 P1-4 (Rotary 17-32), page 3 P5-8 (Rotary 33-48), row = pattern: Velocity Adjust, Humanize Velocity, Humanize Timing, Remove Bass Below Note
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+// Pushes (all Toggles): bank 1 (Main) On, Run; banks 2-3 Pn Add Root Above, Add Root Below under the row's first two knobs
+Map	Device		Patch Name		ChordSeq
+Map	Title		Device Name
+Map	Rotary 1		Pattern Select
+Map	Rotary 2		Octave Shift
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		P1 Velocity Adjust
+Map	Rotary 18		P1 Humanize Velocity
+Map	Rotary 19		P1 Humanize Timing
+Map	Rotary 20		P1 Remove Bass Below Note
+Map	Rotary 21		P2 Velocity Adjust
+Map	Rotary 22		P2 Humanize Velocity
+Map	Rotary 23		P2 Humanize Timing
+Map	Rotary 24		P2 Remove Bass Below Note
+Map	Rotary 25		P3 Velocity Adjust
+Map	Rotary 26		P3 Humanize Velocity
+Map	Rotary 27		P3 Humanize Timing
+Map	Rotary 28		P3 Remove Bass Below Note
+Map	Rotary 29		P4 Velocity Adjust
+Map	Rotary 30		P4 Humanize Velocity
+Map	Rotary 31		P4 Humanize Timing
+Map	Rotary 32		P4 Remove Bass Below Note
+Map	Rotary 33		P5 Velocity Adjust
+Map	Rotary 34		P5 Humanize Velocity
+Map	Rotary 35		P5 Humanize Timing
+Map	Rotary 36		P5 Remove Bass Below Note
+Map	Rotary 37		P6 Velocity Adjust
+Map	Rotary 38		P6 Humanize Velocity
+Map	Rotary 39		P6 Humanize Timing
+Map	Rotary 40		P6 Remove Bass Below Note
+Map	Rotary 41		P7 Velocity Adjust
+Map	Rotary 42		P7 Humanize Velocity
+Map	Rotary 43		P7 Humanize Timing
+Map	Rotary 44		P7 Remove Bass Below Note
+Map	Rotary 45		P8 Velocity Adjust
+Map	Rotary 46		P8 Humanize Velocity
+Map	Rotary 47		P8 Humanize Timing
+Map	Rotary 48		P8 Remove Bass Below Note
+Map	Button 1		On
+Map	Button 2		Run
+Map	Button 17		P1 Add Root Above
+Map	Button 18		P1 Add Root Below
+Map	Button 21		P2 Add Root Above
+Map	Button 22		P2 Add Root Below
+Map	Button 25		P3 Add Root Above
+Map	Button 26		P3 Add Root Below
+Map	Button 29		P4 Add Root Above
+Map	Button 30		P4 Add Root Below
+Map	Button 33		P5 Add Root Above
+Map	Button 34		P5 Add Root Below
+Map	Button 37		P6 Add Root Above
+Map	Button 38		P6 Add Root Below
+Map	Button 41		P7 Add Root Above
+Map	Button 42		P7 Add Root Below
+Map	Button 45		P8 Add Root Above
+Map	Button 46		P8 Add Root Below
+
+
+// --------------------------------------------------------------
+// DualArp (Device mode DualArp; Batch 3, 2026-12-24)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.Arpeggio
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Rate, Octaves, Direction, Gate Length 1 | the same for arp 2 | Arp Steps 1, Shift Step 1, Arp Steps 2, Shift Step 2 | Pattern Select, -, -, Patch
+// Page 2 Keys (Rotary 17-23): Low Key, High Key, Transpose 1, - | Low Key, High Key, Transpose 2
+// Pushes, bank 1 on pages 1-2 (all Toggles): Arpeggio On, Repeat, Velocity On 1, - | the same for arp 2 | Arp Steps On 1, Pattern On 1, Arp Steps On 2, Pattern On 2 | On, Hold
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		DualArp
+Map	Title		Device Name
+Map	Rotary 1		Rate 1
+Map	Rotary 2		Octaves 1
+Map	Rotary 3		Direction 1
+Map	Rotary 4		Gate Length 1
+Map	Rotary 5		Rate 2
+Map	Rotary 6		Octaves 2
+Map	Rotary 7		Direction 2
+Map	Rotary 8		Gate Length 2
+Map	Rotary 9		Arp Steps 1
+Map	Rotary 10		Shift Step 1
+Map	Rotary 11		Arp Steps 2
+Map	Rotary 12		Shift Step 2
+Map	Rotary 13		Pattern Select
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Low Key 1
+Map	Rotary 18		High Key 1
+Map	Rotary 19		Transpose 1
+Map	Rotary 21		Low Key 2
+Map	Rotary 22		High Key 2
+Map	Rotary 23		Transpose 2
+Map	Button 1		Arpeggio On 1
+Map	Button 2		Repeat 1
+Map	Button 3		Velocity On 1
+Map	Button 5		Arpeggio On 2
+Map	Button 6		Repeat 2
+Map	Button 7		Velocity On 2
+Map	Button 9		Arp Steps On 1
+Map	Button 10		Pattern On 1
+Map	Button 11		Arp Steps On 2
+Map	Button 12		Pattern On 2
+Map	Button 13		On
+Map	Button 14		Hold
+
+
+// --------------------------------------------------------------
+// Euclid (Device mode Euclid; Batch 3, 2026-12-24)
+// --------------------------------------------------------------
+Scope	Robotic Bean	com.roboticbean.EuclidPlayer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Steps, Density, Offset, Rate | Shuffle, Slide, Note Length, Velocity | Low Key, High Key, -, - | -, -, -, Patch
+// Page 2 Hit1 (Rotary 17-32): Hit 01-16, output only: the ring lights on a hit; turning does nothing
+// Page 3 Vel1 (Rotary 33-48): Velocity 01-16
+// Page 4 Vel2 (Rotary 49-64): Velocity 17-32
+// Left out: Hit / Forced Hit 17-32 (past Button 64), Current Step (changes every step), Note On
+// Pushes (all Toggles): bank 1 (page 1) On, Hold, Retrig, Reset, 8 Velocity Mode; bank 2 Forced Hit 01-16; bank 3 Mute 01-16; bank 4 Mute 17-32
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Euclid
+Map	Title		Device Name
+Map	Rotary 1		Steps
+Map	Rotary 2		Density
+Map	Rotary 3		Offset
+Map	Rotary 4		Rate
+Map	Rotary 5		Shuffle
+Map	Rotary 6		Slide
+Map	Rotary 7		Note Length
+Map	Rotary 8		Velocity
+Map	Rotary 9		Low Key
+Map	Rotary 10		High Key
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Hit 01
+Map	Rotary 18		Hit 02
+Map	Rotary 19		Hit 03
+Map	Rotary 20		Hit 04
+Map	Rotary 21		Hit 05
+Map	Rotary 22		Hit 06
+Map	Rotary 23		Hit 07
+Map	Rotary 24		Hit 08
+Map	Rotary 25		Hit 09
+Map	Rotary 26		Hit 10
+Map	Rotary 27		Hit 11
+Map	Rotary 28		Hit 12
+Map	Rotary 29		Hit 13
+Map	Rotary 30		Hit 14
+Map	Rotary 31		Hit 15
+Map	Rotary 32		Hit 16
+Map	Rotary 33		Velocity 01
+Map	Rotary 34		Velocity 02
+Map	Rotary 35		Velocity 03
+Map	Rotary 36		Velocity 04
+Map	Rotary 37		Velocity 05
+Map	Rotary 38		Velocity 06
+Map	Rotary 39		Velocity 07
+Map	Rotary 40		Velocity 08
+Map	Rotary 41		Velocity 09
+Map	Rotary 42		Velocity 10
+Map	Rotary 43		Velocity 11
+Map	Rotary 44		Velocity 12
+Map	Rotary 45		Velocity 13
+Map	Rotary 46		Velocity 14
+Map	Rotary 47		Velocity 15
+Map	Rotary 48		Velocity 16
+Map	Rotary 49		Velocity 17
+Map	Rotary 50		Velocity 18
+Map	Rotary 51		Velocity 19
+Map	Rotary 52		Velocity 20
+Map	Rotary 53		Velocity 21
+Map	Rotary 54		Velocity 22
+Map	Rotary 55		Velocity 23
+Map	Rotary 56		Velocity 24
+Map	Rotary 57		Velocity 25
+Map	Rotary 58		Velocity 26
+Map	Rotary 59		Velocity 27
+Map	Rotary 60		Velocity 28
+Map	Rotary 61		Velocity 29
+Map	Rotary 62		Velocity 30
+Map	Rotary 63		Velocity 31
+Map	Rotary 64		Velocity 32
+Map	Button 1		On
+Map	Button 2		Hold
+Map	Button 3		Retrig
+Map	Button 4		Reset
+Map	Button 8		Velocity Mode
+Map	Button 17		Forced Hit 01
+Map	Button 18		Forced Hit 02
+Map	Button 19		Forced Hit 03
+Map	Button 20		Forced Hit 04
+Map	Button 21		Forced Hit 05
+Map	Button 22		Forced Hit 06
+Map	Button 23		Forced Hit 07
+Map	Button 24		Forced Hit 08
+Map	Button 25		Forced Hit 09
+Map	Button 26		Forced Hit 10
+Map	Button 27		Forced Hit 11
+Map	Button 28		Forced Hit 12
+Map	Button 29		Forced Hit 13
+Map	Button 30		Forced Hit 14
+Map	Button 31		Forced Hit 15
+Map	Button 32		Forced Hit 16
+Map	Button 33		Mute 01
+Map	Button 34		Mute 02
+Map	Button 35		Mute 03
+Map	Button 36		Mute 04
+Map	Button 37		Mute 05
+Map	Button 38		Mute 06
+Map	Button 39		Mute 07
+Map	Button 40		Mute 08
+Map	Button 41		Mute 09
+Map	Button 42		Mute 10
+Map	Button 43		Mute 11
+Map	Button 44		Mute 12
+Map	Button 45		Mute 13
+Map	Button 46		Mute 14
+Map	Button 47		Mute 15
+Map	Button 48		Mute 16
+Map	Button 49		Mute 17
+Map	Button 50		Mute 18
+Map	Button 51		Mute 19
+Map	Button 52		Mute 20
+Map	Button 53		Mute 21
+Map	Button 54		Mute 22
+Map	Button 55		Mute 23
+Map	Button 56		Mute 24
+Map	Button 57		Mute 25
+Map	Button 58		Mute 26
+Map	Button 59		Mute 27
+Map	Button 60		Mute 28
+Map	Button 61		Mute 29
+Map	Button 62		Mute 30
+Map	Button 63		Mute 31
+Map	Button 64		Mute 32
+
+
+// --------------------------------------------------------------
+// DrumSeq (Device mode DrumSeq; Batch 3, 2026-12-24)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.DrumSeq
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Pattern Select, -, -, - | Key1-Key8 | -, -, -, Patch
+// Page 2 Grv  (Rotary 17-32): Shuffle 1-8 | Reset 1-8
+// Left out: Record (too easy to hit)
+// Pushes (all Toggles): bank 1 (page 1) On, Play; bank 2 (page 2) Mute1-Mute8, Solo1-Solo8
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		DrumSeq
+Map	Title		Device Name
+Map	Rotary 1		Pattern Select
+Map	Rotary 5		Key1
+Map	Rotary 6		Key2
+Map	Rotary 7		Key3
+Map	Rotary 8		Key4
+Map	Rotary 9		Key5
+Map	Rotary 10		Key6
+Map	Rotary 11		Key7
+Map	Rotary 12		Key8
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Shuffle 1
+Map	Rotary 18		Shuffle 2
+Map	Rotary 19		Shuffle 3
+Map	Rotary 20		Shuffle 4
+Map	Rotary 21		Shuffle 5
+Map	Rotary 22		Shuffle 6
+Map	Rotary 23		Shuffle 7
+Map	Rotary 24		Shuffle 8
+Map	Rotary 25		Reset 1
+Map	Rotary 26		Reset 2
+Map	Rotary 27		Reset 3
+Map	Rotary 28		Reset 4
+Map	Rotary 29		Reset 5
+Map	Rotary 30		Reset 6
+Map	Rotary 31		Reset 7
+Map	Rotary 32		Reset 8
+Map	Button 1		On
+Map	Button 2		Play
+Map	Button 17		Mute1
+Map	Button 18		Mute2
+Map	Button 19		Mute3
+Map	Button 20		Mute4
+Map	Button 21		Mute5
+Map	Button 22		Mute6
+Map	Button 23		Mute7
+Map	Button 24		Mute8
+Map	Button 25		Solo1
+Map	Button 26		Solo2
+Map	Button 27		Solo3
+Map	Button 28		Solo4
+Map	Button 29		Solo5
+Map	Button 30		Solo6
+Map	Button 31		Solo7
+Map	Button 32		Solo8
+
+
+// --------------------------------------------------------------
+// Matrix (Device mode Matrix; Batch 4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerheads	Matrix Pattern Sequencer
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-5): Pattern Select, Resolution, -, - | Bank Select
+// ID: Pattern Select in Bank (Matrix has no patch remotables; mapped nowhere else in this scope)
+// Pushes, bank 1 (Pattern Enable, Run: Toggles; the rest Trigs): Pattern Enable, Run | Bank A-D | Pattern 1-8 (rows 3-4)
+Map	Device		Pattern Select in Bank		Matrix
+Map	Title		Device Name
+Map	Rotary 1		Pattern Select
+Map	Rotary 2		Resolution
+Map	Rotary 5		Bank Select
+Map	Button 1		Pattern Enable
+Map	Button 2		Run
+Map	Button 5		Bank A
+Map	Button 6		Bank B
+Map	Button 7		Bank C
+Map	Button 8		Bank D
+Map	Button 9		Pattern 1
+Map	Button 10		Pattern 2
+Map	Button 11		Pattern 3
+Map	Button 12		Pattern 4
+Map	Button 13		Pattern 5
+Map	Button 14		Pattern 6
+Map	Button 15		Pattern 7
+Map	Button 16		Pattern 8
+
+
+// --------------------------------------------------------------
+// Sidechain (Device mode Sidechain; Batch 4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Propellerhead Software	se.propellerheads.SidechainTool
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16):  Attack / Hold / Release Time, Ducking Amount | Attack Shape, Slide, Release Shape, Effect Mode | Rate, Trig Threshold, Trig MIDI Note, - | Master Volume, -, -, Patch
+// Page 2 SC   (Rotary 17-25): Sidechain Gain, Lo Cut, Hi Cut, - | Sidechain Threshold, Attack, Release, Ratio | X-Over Frequency
+// Left out: Enabled, Curve Position (output only, audio rate), p3
+// Pushes (all Toggles): bank 1 (Main) Trigger Mode, Trig, Trig All Notes, Learn Mode, Send Mode; bank 2 (SC) Sidechain Solo, Band Mode, Band Select
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Sidechain
+Map	Title		Device Name
+Map	Rotary 1		Attack Time
+Map	Rotary 2		Hold Time
+Map	Rotary 3		Release Time
+Map	Rotary 4		Ducking Amount
+Map	Rotary 5		Attack Shape
+Map	Rotary 6		Slide
+Map	Rotary 7		Release Shape
+Map	Rotary 8		Effect Mode
+Map	Rotary 9		Rate
+Map	Rotary 10		Trig Threshold
+Map	Rotary 11		Trig MIDI Note
+Map	Rotary 13		Master Volume
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Sidechain Gain
+Map	Rotary 18		Sidechain Lo Cut
+Map	Rotary 19		Sidechain Hi Cut
+Map	Rotary 21		Sidechain Threshold
+Map	Rotary 22		Sidechain Attack
+Map	Rotary 23		Sidechain Release
+Map	Rotary 24		Ratio
+Map	Rotary 25		X-Over Frequency
+Map	Button 9		Trigger Mode
+Map	Button 10		Trig
+Map	Button 11		Trig All Notes
+Map	Button 12		Learn Mode
+Map	Button 13		Send Mode
+Map	Button 17		Sidechain Solo
+Map	Button 25		Band Mode
+Map	Button 26		Band Select
+
+
+// --------------------------------------------------------------
+// Bead5 (Device mode Bead5; Batch 4, 2026-12-26)
+// --------------------------------------------------------------
+Scope	Opposite Day	com.simontho.Bead5
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main (Rotary 1-16): Time, Size, Shape, Pitch | Density, Feedback, Reverb, Dry/Wet | Quality, Sync Division, Synth Bank, - | Input Gain, Level, -, Patch
+// Page 2 Amt  (Rotary 17-20): Time / Size / Shape / Pitch Amount
+// Left out: Enabled
+// Pushes, bank 1 on Main (all Toggles): Freeze | Seed, Seed Latch | Mono Grains, Sync, Synth Mode | Auto Input Gain
+// ID: Patch Name; knob 16 = Select Patch Delta, one patch a detent (v9.1)
+Map	Device		Patch Name		Bead5
+Map	Title		Device Name
+Map	Rotary 1		Time
+Map	Rotary 2		Size
+Map	Rotary 3		Shape
+Map	Rotary 4		Pitch
+Map	Rotary 5		Density
+Map	Rotary 6		Feedback
+Map	Rotary 7		Reverb
+Map	Rotary 8		Dry/Wet
+Map	Rotary 9		Quality
+Map	Rotary 10		Sync Division
+Map	Rotary 11		Synth Bank
+Map	Rotary 13		Input Gain
+Map	Rotary 14		Level
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Time Amount
+Map	Rotary 18		Size Amount
+Map	Rotary 19		Shape Amount
+Map	Rotary 20		Pitch Amount
+Map	Button 1		Freeze
+Map	Button 5		Seed
+Map	Button 6		Seed Latch
+Map	Button 9		Mono Grains
+Map	Button 10		Sync
+Map	Button 11		Synth Mode
+Map	Button 13		Auto Input Gain
+
+// --------------------------------------------------------------
+// Screenprint (Device mode Screenprint)
+// --------------------------------------------------------------
+Scope	Simon Ho	com.simontho.Screenprint
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+// Page 1 Main: Density, Feel, Dynamics, Nudge | Pattern, Fill, Fill Amount, Gate Amount | Mutate, Morph X, Morph Y, Kit | -, -, -, Patch
+// Page 2 Mrph: Morph <lane> Density x8 | Morph Spread (Morph X / Y are on Main only: Reason maps a
+// remotable once a scope)
+// Pages 3-10 P1-P8 (Rotary 33-160), pattern n: <lane> Density n x8 | Spread n, Shuffle n, Bars n, Rotate n | Tempo n
+// Pushes: bank 1 (Main) On under Density, Morph under Morph X; bank 2 (Mrph, P1-P8) the 8 lane toggles under their density knobs
+// Not mapped: Record Sample, Select Previous / Next Patch
+Map	Device		Patch Name		Screenprint
+Map	Title		Device Name
+Map	Rotary 1		Density
+Map	Rotary 2		Feel
+Map	Rotary 3		Dynamics
+Map	Rotary 4		Nudge
+Map	Rotary 5		Pattern
+Map	Rotary 6		Fill
+Map	Rotary 7		Fill Amount
+Map	Rotary 8		Gate Amount
+Map	Rotary 9		Mutate
+Map	Rotary 10		Morph X
+Map	Rotary 11		Morph Y
+Map	Rotary 12		Kit
+Map	Rotary 16		Select Patch Delta
+Map	Rotary 17		Morph Kick Density
+Map	Rotary 18		Morph Snare Density
+Map	Rotary 19		Morph Closed Hat Density
+Map	Rotary 20		Morph Open Hat Density
+Map	Rotary 21		Morph Perc Density
+Map	Rotary 22		Morph Clap Density
+Map	Rotary 23		Morph Cymbal Density
+Map	Rotary 24		Morph Low Perc Density
+Map	Rotary 25		Morph Spread
+Map	Rotary 33		Kick Density 1
+Map	Rotary 34		Snare Density 1
+Map	Rotary 35		Closed Hat Density 1
+Map	Rotary 36		Open Hat Density 1
+Map	Rotary 37		Perc Density 1
+Map	Rotary 38		Clap Density 1
+Map	Rotary 39		Cymbal Density 1
+Map	Rotary 40		Low Perc Density 1
+Map	Rotary 41		Spread 1
+Map	Rotary 42		Shuffle 1
+Map	Rotary 43		Bars 1
+Map	Rotary 44		Rotate 1
+Map	Rotary 45		Tempo 1
+Map	Rotary 49		Kick Density 2
+Map	Rotary 50		Snare Density 2
+Map	Rotary 51		Closed Hat Density 2
+Map	Rotary 52		Open Hat Density 2
+Map	Rotary 53		Perc Density 2
+Map	Rotary 54		Clap Density 2
+Map	Rotary 55		Cymbal Density 2
+Map	Rotary 56		Low Perc Density 2
+Map	Rotary 57		Spread 2
+Map	Rotary 58		Shuffle 2
+Map	Rotary 59		Bars 2
+Map	Rotary 60		Rotate 2
+Map	Rotary 61		Tempo 2
+Map	Rotary 65		Kick Density 3
+Map	Rotary 66		Snare Density 3
+Map	Rotary 67		Closed Hat Density 3
+Map	Rotary 68		Open Hat Density 3
+Map	Rotary 69		Perc Density 3
+Map	Rotary 70		Clap Density 3
+Map	Rotary 71		Cymbal Density 3
+Map	Rotary 72		Low Perc Density 3
+Map	Rotary 73		Spread 3
+Map	Rotary 74		Shuffle 3
+Map	Rotary 75		Bars 3
+Map	Rotary 76		Rotate 3
+Map	Rotary 77		Tempo 3
+Map	Rotary 81		Kick Density 4
+Map	Rotary 82		Snare Density 4
+Map	Rotary 83		Closed Hat Density 4
+Map	Rotary 84		Open Hat Density 4
+Map	Rotary 85		Perc Density 4
+Map	Rotary 86		Clap Density 4
+Map	Rotary 87		Cymbal Density 4
+Map	Rotary 88		Low Perc Density 4
+Map	Rotary 89		Spread 4
+Map	Rotary 90		Shuffle 4
+Map	Rotary 91		Bars 4
+Map	Rotary 92		Rotate 4
+Map	Rotary 93		Tempo 4
+Map	Rotary 97		Kick Density 5
+Map	Rotary 98		Snare Density 5
+Map	Rotary 99		Closed Hat Density 5
+Map	Rotary 100		Open Hat Density 5
+Map	Rotary 101		Perc Density 5
+Map	Rotary 102		Clap Density 5
+Map	Rotary 103		Cymbal Density 5
+Map	Rotary 104		Low Perc Density 5
+Map	Rotary 105		Spread 5
+Map	Rotary 106		Shuffle 5
+Map	Rotary 107		Bars 5
+Map	Rotary 108		Rotate 5
+Map	Rotary 109		Tempo 5
+Map	Rotary 113		Kick Density 6
+Map	Rotary 114		Snare Density 6
+Map	Rotary 115		Closed Hat Density 6
+Map	Rotary 116		Open Hat Density 6
+Map	Rotary 117		Perc Density 6
+Map	Rotary 118		Clap Density 6
+Map	Rotary 119		Cymbal Density 6
+Map	Rotary 120		Low Perc Density 6
+Map	Rotary 121		Spread 6
+Map	Rotary 122		Shuffle 6
+Map	Rotary 123		Bars 6
+Map	Rotary 124		Rotate 6
+Map	Rotary 125		Tempo 6
+Map	Rotary 129		Kick Density 7
+Map	Rotary 130		Snare Density 7
+Map	Rotary 131		Closed Hat Density 7
+Map	Rotary 132		Open Hat Density 7
+Map	Rotary 133		Perc Density 7
+Map	Rotary 134		Clap Density 7
+Map	Rotary 135		Cymbal Density 7
+Map	Rotary 136		Low Perc Density 7
+Map	Rotary 137		Spread 7
+Map	Rotary 138		Shuffle 7
+Map	Rotary 139		Bars 7
+Map	Rotary 140		Rotate 7
+Map	Rotary 141		Tempo 7
+Map	Rotary 145		Kick Density 8
+Map	Rotary 146		Snare Density 8
+Map	Rotary 147		Closed Hat Density 8
+Map	Rotary 148		Open Hat Density 8
+Map	Rotary 149		Perc Density 8
+Map	Rotary 150		Clap Density 8
+Map	Rotary 151		Cymbal Density 8
+Map	Rotary 152		Low Perc Density 8
+Map	Rotary 153		Spread 8
+Map	Rotary 154		Shuffle 8
+Map	Rotary 155		Bars 8
+Map	Rotary 156		Rotate 8
+Map	Rotary 157		Tempo 8
+Map	Button 1		On
+Map	Button 10		Morph
+Map	Button 17		Kick
+Map	Button 18		Snare
+Map	Button 19		Closed Hat
+Map	Button 20		Open Hat
+Map	Button 21		Perc
+Map	Button 22		Clap
+Map	Button 23		Cymbal
+Map	Button 24		Low Perc
+
+// ==== v8 only: the Reason Document scope (the Song page) ====
+// Reason's transport. The Document scope is
+// always active, under any device scope, so it maps only the Transport Rotary / Button
+// items, which no device scope uses: a device page never sees them, and the Song page
+// never sees device items. No Title, Device, Scene or Latch lines, no Bi. Names from
+// device-remote-info/Reason_Document_Remote_Info.md ("Remotable items in Reason" 2.44).
+// Page 1 Main (Transport 1-16):  Play / Stop, -, Record, Loop | Rewind, FF, Goto L / R |
+//                                Tempo BPM, Decimal, Click Level, Pre Count | Bar, Beat, Click, Precount
+// Page 2 Edit (Transport 17-32): Undo, Redo, Overdub, Alt Take | Auto-quantize, Reset Override,
+//                                Mute, Solo | Loop L / R Bar, Beat | Target Track, Select Patch
+// Push 1 is Play / Stop: the codec sends Play while stopped and presses Stop (Transport
+// Button 32, never shown) while playing.
+Scope	Propellerheads	Reason Document
+// Control Surface Item	Key	Remotable Item	Scale	Mode
+Map	Transport Rotary 9		Tempo BPM
+Map	Transport Rotary 10		Tempo Decimal
+Map	Transport Rotary 11		Click Level
+Map	Transport Rotary 12		Pre Count Bars
+Map	Transport Rotary 13		Bar Position
+Map	Transport Rotary 14		Beat Position
+Map	Transport Rotary 25		Left Loop Bar
+Map	Transport Rotary 26		Right Loop Bar
+Map	Transport Rotary 27		Left Loop Beat
+Map	Transport Rotary 28		Right Loop Beat
+Map	Transport Rotary 29		Target Track (Delta)
+Map	Transport Rotary 30		Select Patch for Target Device (Delta)
+Map	Transport Button 1		Play
+Map	Transport Button 3		Record
+Map	Transport Button 4		Loop On/Off
+Map	Transport Button 5		Rewind
+Map	Transport Button 6		Fast Forward
+Map	Transport Button 7		Goto Left Locator
+Map	Transport Button 8		Goto Right Locator
+Map	Transport Button 9		Tap Tempo
+Map	Transport Button 13		Return To Zero
+Map	Transport Button 15		Click On/Off
+Map	Transport Button 16		Precount On/Off
+Map	Transport Button 17		Undo
+Map	Transport Button 18		Redo
+Map	Transport Button 19		New Overdub
+Map	Transport Button 20		New Alternative Take
+Map	Transport Button 21		Auto-quantize
+Map	Transport Button 22		Reset Automation Override
+Map	Transport Button 23		Target Track Mute
+Map	Transport Button 24		Target Track Solo
+Map	Transport Button 25		Move Loop Left
+Map	Transport Button 26		Move Loop Right
+Map	Transport Button 32		Stop

@@ -1,0 +1,27 @@
+-- OXI_E16_Remote.luacodec: OXI E16 Remote 1.0, a Reason Remote surface for the OXI E16.
+-- Unofficial: not made or supported by OXI Instruments.
+-- Copyright (c) 2026 Simon Ho. MIT licence (see LICENSE).
+-- https://github.com/simontho/oxi-e16-reason-remote
+--
+-- Install: this file, OXI_E16_Remote.lua and OXI_E16_Remote.png into
+--   Remote/Codecs/Lua Codecs/OXI Instruments/
+-- and OXI_E16_Remote.remotemap into Remote/Maps/OXI Instruments/
+-- (Remote = ~/Library/Application Support/Propellerhead Software/Remote on a Mac,
+-- %APPDATA%\Propellerhead Software\Remote on Windows). Then in Reason's preferences,
+-- Control Surfaces: Add manually, OXI Instruments, OXI E16 Remote.
+
+function remote_supported_control_surfaces()
+  return {
+    {
+      manufacturer          = "OXI Instruments",
+      model                 = "OXI E16 Remote",
+      source                = "OXI_E16_Remote.lua",
+      picture               = "OXI_E16_Remote.png",
+      in_ports              = { { description = "MIDI In (OXI E16 Port 1)" } },
+      out_ports             = { { description = "MIDI Out (OXI E16 Port 2)" } },
+      has_keyboard          = false,
+      setup_info_text       = "OXI E16 Remote 1.0 (unofficial). Puts the E16 in Remote mode: its screen shows the device, the page and a 4-letter label for each knob, and the rings show the values in the colour of each knob's function. 34 devices have their own pages; knob 16 on page 1 steps through patches. With no known device in focus, the E16 shows the Song page (Reason's transport; push 1 = Play / Stop). Set In = OXI E16 Port 1 and Out = OXI E16 Port 2. Hold Shift to see the pages: Shift + push 1-12 changes page, Shift + push 15 shows the Song page (again: back), Shift + push 16 leaves Remote mode.",
+      setup_user_action_text = "If another surface uses the OXI E16, turn its Use with Reason off.",
+    },
+  }
+end
