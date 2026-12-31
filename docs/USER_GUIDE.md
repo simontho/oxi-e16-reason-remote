@@ -21,6 +21,11 @@ The E16 has a **Remote mode** in which a computer takes over its screen and knob
 
 Reason gives a device the E16's focus when you **click the device** in the rack or **select its track** in the sequencer. The E16 follows whatever has focus. Reason's surface locking (Options → Surface Locking…) keeps the E16 on one device while you work elsewhere.
 
+**Effects, utilities and players: a sequencer track, or lock the surface to them.** Reason creates a track for every instrument, but not for an effect, a utility or a player. A device inside a Combinator, or in a mixer channel's insert area, follows the same rule. There are two ways to control one:
+
+- **Give it a sequencer track.** Right-click the device in the rack and choose Create Track once; after that, select its track and the E16 follows the selection. With the Combinator's track selected, the E16 shows the Combinator.
+- **Lock the surface to it.** Lock the OXI E16 Remote to it from the device's right-click menu. The E16 stays on that device until you unlock it, wherever you click; no track needed.
+
 While the surface is active, the E16's own scenes and scripts don't run. See [Leaving Remote mode](#leaving-remote-mode).
 
 ## The screen
@@ -29,16 +34,25 @@ While the surface is active, the E16's own scenes and scripts don't run. See [Le
 ┌──────────────────────────────┐
 │ SubTract Main 1              │  header: device, page name, page number
 ├──────────────────────────────┤
-│ Atta │ ADec │ Sust │ Rele │  knobs 1–4
-│ Freq │ Reso │ Env  │ FDec │  knobs 5–8
-│ Rate │ LFO1 │ Mix  │ Tune │  knobs 9–12
-│ Mast │ Port │      │Patch │  knobs 13–16
+│╭─────────────────────╮╭─────╮│
+││ Freq   Reso   Trac  ││ Env ││  knobs 1–4    Filter 1 (1–3)
+│╰─────────────────────╯│     ││
+│╭──────────────────────╯     ││
+││ FAtt   FDec   FSus   FRel  ││  knobs 5–8    Filter Envelope (4–8)
+│╰────────────────────────────╯│
+│╭────────────────────────────╮│
+││ Atta   Deca   Sust   Rele  ││  knobs 9–12   Amp Envelope
+│╰────────────────────────────╯│
+│╭─────────────╮               │
+││ Frq2   Res2 │ Mast   Patch  │  knobs 13–16  Filter 2 (13–14)
+│╰─────────────╯               │
 └──────────────────────────────┘
 ```
 
 - **Header:** the device's name as Reason shows it in the rack (a device you rename shows its new name), the page name and its number.
-- **Cells:** one per knob, laid out like the knobs. Each shows a 4-character label for the knob's parameter, usually the first four letters of its key word: `Freq` for Filter Freq, `Sust` for Amp Env Sustain. Where two knobs on a page would read the same, the label takes a letter or number from what tells them apart: `ADec` (Amp Env Decay) beside `FDec` (Filter Env Decay), `M2D1` for Mod 2's first destination. An empty cell is an unused knob.
-- **The highlighted cell** (black on white) is the last knob you turned or pushed. Turn two knobs at once and both stay highlighted.
+- **Cells:** one per knob, laid out like the knobs. Each shows a 4-character label for the knob's parameter, usually the first four letters of its key word: `Freq` for Filter Freq, `Sust` for Amp Env Sustain. Where two knobs on a page would read the same, the label takes a letter or number from what tells them apart: `Deca` (Amp Env Decay) beside `FDec` (Filter Env Decay), `M2D1` for Mod 2's first destination. An empty cell is an unused knob.
+- **Outlines** show the sections of the device's front panel. A thin line runs round every set of two or more touching knobs of one section: on SubTractor's Main page, Filter 1 (knobs 1–3), the Filter Envelope with its Amount above it (4–8), the Amp Envelope (9–12) and Filter 2 (13–14). A knob alone in its section and the patch knob get no outline, and neither does a page that is all one section (Kong's pad pages, Thor's step pages). The Song page and the Shift overlay have none. The ring colors are separate: they show what a knob does (see [The rings](#the-rings)).
+- **The highlighted cell** (black on white) is the last knob you turned or pushed. Turn two knobs at once and both stay highlighted. The highlight covers its part of an outline.
 - **The value:** for one second after you turn a knob or press a push, the header shows the parameter's short name and its value (`ON` / `OFF` for a push). The labels stay put, so two envelopes' `Sust` knobs are told apart by their row and by the header as you turn them.
 
 ## The rings
@@ -56,7 +70,7 @@ Each knob's ring shows the parameter's value, in a color that tells you what kin
 | Orange | Effects | Delay, Reverb, Chorus |
 | Pink | Sequence | Steps, Patterns, Gate, Swing |
 
-Knob 16 (the patch knob) lights in the device's own color. A parameter that doesn't fit any group shows the device color, dimmed. Parameters that go from negative to positive (pan, bipolar amounts, fine tune) draw their ring from the center.
+Knob 16 (the patch knob) lights in the device's own color. The devices added in 1.1 share one color per family: lilac for instruments, orange for effects, periwinkle for players, light blue-gray for utilities and mixers. The header tells you which device it is. A parameter that doesn't fit any group shows the device color, dimmed. Parameters that go from negative to positive (pan, bipolar amounts, fine tune) draw their ring from the center.
 
 The rings are kept deliberately dim so the colors stay distinct in a dark room. To make them brighter, see [Ring brightness](#ring-brightness).
 
@@ -72,6 +86,7 @@ Most devices have several pages (up to 12). Hold **Shift** to see them:
 - Knobs 1–n show the page names. The current one is highlighted and its ring is full; the other pages' rings show in the color of that page's main function, dimmed.
 - The header shows `PG 3/8` (page 3 of 8).
 - **Shift + push 1–12** goes to that page.
+- **Shift + push 14** pins the [Song page](#pinning-the-song-page) (shown as `Pin` on knob 14).
 - **Shift + push 15** brings up the [Song page](#the-song-page) (shown as `Song` on knob 15).
 - **Shift + push 16** (`EXIT`) leaves Remote mode. See below.
 
@@ -87,74 +102,95 @@ The E16 can't leave Remote mode on its own. To use your E16 scenes again:
 
 ## Browsing patches
 
-On page 1 of most instruments, **knob 16** is the patch knob (`Patch`). Each detent loads the next or previous patch, one at a time however fast you turn, and the header shows the patch's name. A few devices (Kong, EDS06s, the Combinator) use page 1 for their own controls instead.
+On page 1 of most instruments, **knob 16** is the patch knob (`Patch`). Each detent loads the next or previous patch, one at a time however fast you turn, and the header shows the patch's name. A few devices (Kong, the Combinator) use page 1 for their own controls instead.
 
 ## The Song page
 
-The Song page controls Reason's transport and song. It shows on its own when no device has focus, or when the focused device isn't one the map knows. **Shift + push 15** brings it up over any device; press it again (or select another device) to go back.
+The Song page controls Reason's transport and song. It shows on its own when no device has focus, or when the focused device isn't one the map knows. **Shift + push 15** brings it up over any device; press it again (or select another device) to go back. To keep it up while you click around in Reason, [pin it](#pinning-the-song-page).
 
 The Song page keeps its rings dark until you use something, so a lit ring always means something: **Play** is green while the song plays, **Record** red while recording, and switches like Loop and Click white while on. A knob's ring lights white while you turn it.
 
 ### Page 1, Main
 
+The controls you use most: the transport, undo, the loop's ends and the selected track.
+
 | | Knob | Push |
 |---|---|---|
 | 1 | | **Play / Stop** (starts the song; press again to stop) |
-| 2 | | |
+| 2 | | New alternative take |
 | 3 | | Record |
 | 4 | | Loop on / off |
 | 5 | | Rewind |
 | 6 | | Fast forward |
-| 7 | | Go to left locator |
-| 8 | | Go to right locator |
+| 7 | | Undo |
+| 8 | | Redo |
 | 9 | Tempo (BPM) | Tap tempo |
-| 10 | Tempo (decimal) | |
-| 11 | Click level | |
-| 12 | Pre-count bars | |
+| 10 | Select track | |
+| 11 | Left loop beat | |
+| 12 | Right loop beat | |
 | 13 | Bar position | Return to zero |
-| 14 | Beat position | |
+| 14 | Select patch for the selected track's device | |
 | 15 | | Click on / off |
-| 16 | | Pre-count on / off |
+| 16 | | |
 
 ### Page 2, Edit
 
 | | Knob | Push |
 |---|---|---|
-| 1 | | Undo |
-| 2 | | Redo |
+| 1 | | Go to left locator |
+| 2 | | Go to right locator |
 | 3 | | New overdub |
-| 4 | | New alternative take |
+| 4 | | |
 | 5 | | Auto-quantize |
 | 6 | | Reset automation override |
 | 7 | | Mute the selected track |
 | 8 | | Solo the selected track |
 | 9 | Left loop bar | Move loop left |
 | 10 | Right loop bar | Move loop right |
-| 11 | Left loop beat | |
-| 12 | Right loop beat | |
-| 13 | Select track | |
-| 14 | Select patch for the selected track's device | |
+| 11 | Click level (`CVol`) | |
+| 12 | Pre-count bars (`PreB`) | |
+| 13 | Tempo (decimal) | |
+| 14 | Beat position | |
+| 15 | | Pre-count on / off |
+| 16 | | |
+
+### Pinning the Song page
+
+Normally, selecting a device takes the E16 off the Song page. **Shift + push 14** (`Pin`) pins it:
+
+- The Song page comes up if it isn't showing, and the header reads `Song Pin Main 1`.
+- While it's pinned, the E16 stays on the Song page whatever you click or select in Reason. It still keeps track of the device in focus behind it.
+- **Shift + push 14** again, or **Shift + push 15**, unpins it and goes back to the device now in focus: its page 1 if you selected another device while pinned, otherwise the page you left. With no mapped device in focus, the Song page stays.
+- In the Shift overlay, `Pin` is highlighted and its ring is full while pinned, dimmed otherwise.
+- The pin isn't saved: Reason starts unpinned.
+
+Pin is not Reason's surface locking: locking keeps the E16 on one device, and Pin keeps it on the Song page.
 
 ## Devices
 
-34 devices are mapped. [DEVICES.md](DEVICES.md) shows every page of every device, knob by knob and push by push.
+77 devices are mapped. [DEVICES.md](DEVICES.md) shows every page of every device, knob by knob and push by push.
 
 | Group | Devices |
 |---|---|
-| Synths | SubTractor, Thor, Europa, Malström, Monotone, Polytone, Grain, Objekt, ID8 |
+| Synths and instruments | SubTractor, Thor, Europa, Malström, Monotone, Polytone, Grain, Objekt, ID8, Klang, MIDI Out Device, BI*, Macro* |
 | Samplers and loops | NN-XT, NN-19, Mimic, Dr. Octo Rex |
-| Drums | Kong, Redrum, BeatMap, EDS06s Drum Synth* |
-| Players and sequencers | Matrix, Bassline Generator, Chord Sequencer, Dual Arpeggio, Drum Sequencer, Euclidean Rhythms*, Multiplex*, Screenprint* |
-| Effects and utilities | Alligator, Ripley, Sidechain Tool, Ring5*, Bead5*, BI*, Macro* |
-| Mixer and containers | Mixer channel strip, Combinator |
+| Drums | Kong, Redrum, Rytmik, BeatMap, EDS06s Drum Synth* |
+| Players and sequencers | Matrix, RPG-8, Bassline Generator, Chord Sequencer, Dual Arpeggio, Drum Sequencer, PolyStep Sequencer, Note Echo, Note Tool, Random Tool, Scales & Chords, Euclidean Rhythms*, Multiplex*, Screenprint* |
+| Effects | RV7000, Scream 4, The Echo, Pulveriser, Alligator, Ripley, BV512 Vocoder, Neptune, Audiomatic, Quartet, Sweeper, Synchronous, Softube Guitar Amp and Bass Amp, Channel EQ, Channel Dynamics, Master Bus Compressor, Stereo Tool, Sidechain Tool, Ring5*, Bead5* |
+| MClass and half-rack effects | MClass Equalizer, Stereo Imager, Compressor and Maximizer; RV-7, DDL-1, D-11, ECF-42, CF-101, PH-90, UN-16, COMP-01, PEQ-2 |
+| Utilities | Gain Tool, Pulsar |
+| Mixers and containers | Mixer channel strip, Master Section, Mixer 14:2, Line Mixer 6:2, Combinator |
 
 \* Rack Extensions. If you don't own one, its map is simply never used.
 
+Not mapped: Pangea, Humana, Radical Piano, the Spider mergers and splitters, and the ReGroove mixer. On those the E16 shows the Song page.
+
 Notes:
 
+- **Effects, utilities and players** need a sequencer track, or the surface locked to them, before the E16 shows them (see [How it works](#how-it-works)).
 - **Mixer channel strip:** the E16 follows the strip when you select the channel's track in the sequencer (if the channel has no track, right-click its Mix Channel device in the rack and choose Create Track). Clicking the strip in the Main Mixer doesn't move the E16. On page 1, knobs 5–8 and pushes 5–8 are meant for the insert FX's controls, but Reason currently leaves them blank.
 - **Combinator:** page 1 is the Combinator's own knobs and buttons.
-- **Kong:** its pages are per function (level, decay, tone, pitch…), with each pad's switches on the pushes.
+- **Kong:** its pages are per function (level, decay, tone, pitch…), with each pad's switches on the pushes. The pads run from the bottom row up, as on its panel: pad 1 is knob 13 and pad 13 is knob 1.
 
 ## Customizing
 
@@ -196,4 +232,6 @@ A new device needs a scope in the map and an entry in the codec (a new name at t
 | Labels or pages look wrong after an update | Remove the surface, quit Reason, then add it again. Reason caches a surface's controls. |
 | The E16 doesn't follow the mixer channel | Select the channel's sequencer track (see [Devices](#devices)). |
 | The E16 is stuck in Remote mode, or OXI App uploads fail | Turn the surface off in Reason, then power-cycle the E16. |
+| An effect, a utility or a player isn't followed | Give it a sequencer track (right-click it in the rack, choose Create Track, then select the track), or lock the OXI E16 Remote to it from the device's right-click menu (see [How it works](#how-it-works)). This also applies to a device inside a Combinator or in a channel's inserts. |
+| The E16 leaves the Song page when you click a device | Pin it: Shift + push 14 (see [Pinning the Song page](#pinning-the-song-page)). |
 | A device isn't followed | It isn't mapped: the E16 shows the Song page. See [Adding a device](#adding-a-device). |

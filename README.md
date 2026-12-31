@@ -8,13 +8,14 @@ Click a device in Reason and the E16 follows it: the screen shows the device's n
 
 ## Features
 
-- **34 devices mapped**, most on several pages (up to 12): Reason's synths, samplers, drum machines, players and effects, the mixer channel strip, and a few Rack Extensions. Full list: [docs/DEVICES.md](docs/DEVICES.md).
+- **77 devices mapped**, on up to 12 pages each: Reason's synths, samplers, drum machines, players, effects, utilities and mixers, and a few Rack Extensions. Full list: [docs/DEVICES.md](docs/DEVICES.md).
+- **Laid out like the front panel.** Knobs sit where the device's panel has them, a switch is the push under its knob, and thin outlines show the panel's sections.
 - **Its own screen layout.** The device and page name in the header, a 4-character label in each knob's cell (`Freq`, `Reso`, `Sust`), the knob you're using highlighted, and the parameter's value in the header while you turn.
 - **Rings colored by function.** Envelope rose, filter blue, pitch green, tone cyan, modulation purple, level white, effects orange, sequencing pink.
 - **Pages on Shift.** Hold Shift to see the device's pages and press a push to jump to one.
 - **Pushes do things too.** Each page has its own set of switches on the pushes (filter on, sync, mute, pattern select…).
 - **Patch browsing on knob 16.** One patch per detent, however fast you turn, with the patch name in the header.
-- **Song page.** Play / Stop, Record, Loop, tempo, click, locators, undo / redo, loop points, and track select. It shows whenever no mapped device is selected, and Shift + push 15 brings it up over any device.
+- **Song page.** Play / Stop, Record, Loop, tempo, click, locators, undo / redo, loop points, and track select. It shows whenever no mapped device is selected, and Shift + push 15 brings it up over any device. Pin it (Shift + push 14) to keep it up while you click around in Reason.
 
 ## Requirements
 
@@ -137,10 +138,12 @@ Reason remembers a surface's controls, so remove and re-add the surface when you
 | Do this | To |
 |---|---|
 | Select a device in Reason (click it, or select its track) | Control it from the E16 |
+| Select an effect, utility or player | Give it a sequencer track first (right-click it, **Create Track**), or lock the surface to it: see [How it works](docs/USER_GUIDE.md#how-it-works) |
 | Turn a knob | Change the parameter; the header shows its name and value |
 | Press a push | Toggle the switch under that knob on the current page |
 | Hold **Shift** | See the device's pages |
 | **Shift** + push 1–12 | Go to that page |
+| **Shift** + push 14 | Pin the Song page, so selecting a device doesn't take the E16 off it (again: unpin) |
 | **Shift** + push 15 | Song page over the current device (again: back) |
 | **Shift** + push 16 | Leave Remote mode and use your E16 scenes until you select another device |
 | Knob 16 on page 1 | Browse patches |
@@ -175,7 +178,7 @@ The map is a plain-text Reason `.remotemap` file: you can change which parameter
 
 ## Older version
 
-Before 1.0, this repo held a different, simpler codec (v1.4, surface "OXI Instruments / OXI E16"): it switched the E16's own scenes by Program Change and needed a matching E16 scene for each device. It is kept in [legacy/v1.4](legacy/v1.4) and under the `v1.4` tag. You don't need it for 1.0. If both are installed, only one may have "Use with Reason" on.
+Before 1.0, this repo held a different, simpler codec (v1.4, surface "OXI Instruments / OXI E16"): it switched the E16's own scenes by Program Change and needed a matching E16 scene for each device. It is kept in [legacy/v1.4](legacy/v1.4) and under the `v1.4` tag. You don't need it for this surface. If both are installed, only one may have "Use with Reason" on.
 
 ## Credits and license
 
