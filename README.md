@@ -4,6 +4,8 @@ A Reason Remote control surface for the [OXI E16](https://oxiinstruments.com/) t
 
 Click a device in Reason and the E16 follows it: the screen shows the device's name, the page, and a label for each of the 16 knobs, and each knob's ring lights in a color that tells you what it does (envelope, filter, pitch, modulation…). Turn a knob and the header shows the parameter and its value. With no device selected, the E16 becomes a transport and song controller.
 
+**New here?** The [QuickStart guide (PDF)](docs/QUICKSTART.pdf) shows how it works in six pages of pictures.
+
 > Unofficial. Not made or supported by OXI Instruments or Reason Studios.
 
 ## Features
@@ -167,6 +169,7 @@ Remote/Codecs/Lua Codecs/OXI Instruments/
   OXI_E16_Remote.png          the controller picture Reason shows
 Remote/Maps/OXI Instruments/
   OXI_E16_Remote.remotemap    which knob and push drives which parameter, per device
+docs/QUICKSTART.pdf           the picture guide for first-time users
 docs/USER_GUIDE.md            how it works, the Song page, customizing, troubleshooting
 docs/DEVICES.md               every device's pages, knob by knob
 CHANGELOG.md, LICENSE
