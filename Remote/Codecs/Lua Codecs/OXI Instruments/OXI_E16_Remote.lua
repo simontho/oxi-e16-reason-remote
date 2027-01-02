@@ -1,5 +1,5 @@
 -- ==============================================================
--- OXI E16 Remote 1.1 for Reason
+-- OXI E16 Remote 1.3 for Reason
 --
 -- A Reason Remote control surface for the OXI E16 (OXI Instruments /
 -- OXI E16 Remote). It drives the E16's host-control Remote mode over
@@ -37,16 +37,45 @@
 --           ring at full, the others and EXIT dimmed), each page knob in its
 --           page's main group color (v9.5: page_ring; none: the device's
 --           color), EXIT on 16, header "<device> PG p/n";
---           Song on 15 (filled while the Song page shows); Pin on 14 whenever
---           the map has the Reason Document block (mint: full and filled while
---           pinned, dimmed otherwise); on the Song page the header is VERSION_HEADER
+--           Song on 15 (filled while the Song page shows); on 14 Loop over a
+--           device (green while loops run, red while Rec is on, else the device's
+--           color: full and filled while the Loop page shows, dimmed otherwise) and
+--           Pin on the Song page (mint: full and filled while pinned, dimmed
+--           otherwise); on the Song page the header is VERSION_HEADER;
+--           Mrph on 13 whenever a mapped device is in focus (the device's color:
+--           full and filled while the Morph page shows, dimmed otherwise)
+--
+-- The Morph page (1.2): Shift + push 13 over a mapped device, or from the Song
+-- page (this unpins). It stores up to four states of the device's knobs, the
+-- points A-D, on one path, and knob 1 goes along it, stopping at each. Push 1
+-- goes to the next point. Pushes 5-8 store an empty point or go to a stored one,
+-- knobs 5-8 set how long that takes (Glide; Off = at once). Push 2, 3 or 4 held
+-- while a point is pushed: fill it with a variation of the sound (Random; knob
+-- 2 = how far), store over it, clear it (4 and push 1: all). Cells 9-16 show the
+-- first 8 knobs that differ, moving. Shift + 13 again or Shift + 1-12 goes to a
+-- device page, Shift + 15 / 14 to the Song page (its way back is the device
+-- page); a focus change leaves it. A glide goes on over all of these but a focus
+-- change. One morph per device (its scope and name), kept until the surface is
+-- switched off or Reason quits. How it counts: see "Morph" below.
+--
+-- The Loop page (1.3): Shift + push 14 over a mapped device. It records knob turns and
+-- plays them back in a loop, in step with Reason's song. Push 1 is Rec, and goes back to the
+-- device page: a knob's first turn starts its take, which lasts one round of the length
+-- knob 3 sets (1 beat to 16 bars) and then plays. Push 2 starts and stops the device's loops;
+-- knobs 5-16 are the looped knobs, their pushes mute them (push 4 held: clear them, push 1
+-- then all). A filled cell is on. Stopped, muted or cleared, a knob goes back to where it was
+-- before the loop; turned by hand with Rec off, it drops out and stays. On the device pages
+-- and the Song page the space before the page name reads * (Rec) or > (loops run), and a knob
+-- being recorded has a red ring. Loops run on all pages, only for the device in focus, and
+-- are kept with its morph. Shift + 14 again or Shift + 1-12 goes to a device page. How it
+-- works: see "Loop" below.
 --
 -- The Song page: Reason's transport
 -- from the map's Reason Document block, on the Transport Rotary / Button
 -- items (no device scope maps them). It shows whenever no device scope
 -- matches (no device in focus, or one the map doesn't know), and Shift +
 -- push 15 brings it over any device (again: back to the device's page).
--- Shift + push 14 pins it (1.1 f1): while pinned, a focus change keeps
+-- On it, Shift + push 14 pins it (1.1 f1): while pinned, a focus change keeps
 -- the Song page (the codec still follows focus behind it), and Shift + 14
 -- or Shift + 15 unpins: back to the device now in focus, its page 1 if
 -- focus changed while pinned, otherwise the page you left (with no mapped
@@ -101,6 +130,8 @@
 --   338-401 Rotary 128-191 (as Rotary 1-127), 402-529 Button 65-192 (as
 --       Button 1-64, no Latch twins): v9.1's capacity step, for the map's
 --       tail only (up to 12 pages and 12 push banks; v6.4 has neither)
+--   530 Transport Position, 531 Transport Tempo (output only, 1.3): Song Position and
+--       Tempo, the loops' clock; mapped only in the Reason Document scope, never shown
 --
 -- The patch knob (v9.1): a scope maps Select Patch Delta on knob 16 and
 -- Patch Name on its ID line. A turn sends at most one step a message (the
@@ -114,7 +145,8 @@
 --   on the Song page: knob n on page p drives Transport Rotary 16*(p-1)+n,
 --     push n Transport Button 16*(p-1)+n (no banks, no Latch)
 --   Shift + push 1-n: page    Shift + push 15: the Song page / back (and unpin)
---   Shift + push 14: Pin the Song page / unpin (with the Reason Document block)
+--   Shift + push 14: the Loop page / back (1.3); on the Song page: Pin it / unpin
+--   Shift + push 13: the Morph page / back (1.2)
 --   Shift + push 16: leave Remote mode
 --   (back to the E16's scenes until the next device focus change)
 --
@@ -122,7 +154,7 @@
 -- <const>; string functions called as string.x(s).
 -- ==============================================================
 
-VERSION_HEADER = "E16 Remote 1.1"
+VERSION_HEADER = "E16 Remote 1.3"
 ROTARIES     = 127
 BUTTON_BASE  = 128
 SCENE_BASE   = 192
@@ -133,9 +165,14 @@ TROT_BASE    = 274      -- Transport Rotary 1-32 (the Song page's knobs)
 TBUT_BASE    = 306      -- Transport Button 1-32 (its pushes)
 SONG_PAGES   = 2        -- Transport items 1-32
 SONG_KNOB    = 15       -- Shift + push 15: the Song page
-PIN_KNOB     = 14       -- Shift + push 14: Pin the Song page (1.1 f1)
+PIN_KNOB     = 14       -- Shift + push 14 on the Song page: Pin it (1.1 f1)
+LOOP_KNOB    = 14       -- Shift + push 14 on a device's pages: the Loop page (1.3)
+MORPH_KNOB   = 13       -- Shift + push 13: the Morph page (1.2)
 ROT2_BASE    = 338      -- Rotary 128-191 (v9.1: the tail's pages 9-12)
 BUT2_BASE    = 402      -- Button 65-192 (v9.1: the tail's banks 5-12)
+POS_ITEM     = 530      -- Transport Position (1.3): Song Position, SONG_TICKS a beat
+TEMPO_ITEM   = 531      -- Transport Tempo: Tempo, in 1/1000 BPM
+PLAY_ITEM    = TBUT_BASE   -- Play (the map check holds it to Transport Button 1)
 MAX_PAGES    = 12       -- the overlay's page knobs 1-12
 MAX_ROTARY   = 191      -- page 12 knob 16 has no item
 MAX_BUTTON   = 192
@@ -152,6 +189,29 @@ ACK_WAIT_MS  = 300      -- draw this long after enter even without an ACK
 REDRAW_MS    = 1500     -- after a fresh enter, everything again (a popup may hide the first draw)
 READOUT_MS   = 1000     -- the header's value readout after the last turn or push
 TOGETHER_MS  = 250      -- knobs touched this recently stay filled beside the last one
+MORPH_NEW_MS = 250      -- no morph turn for this long: the next one is a new sweep and reads the real values first
+MORPH_SETTLE_MS = 100   -- a knob's reported value counts again this long after its last delta (Reason shows it in 50)
+MORPH_CHECK_MS = 1000   -- the check at a point runs within this time after the last delta, or not at all
+MORPH_POINTS = 4        -- points on a morph's path
+MORPH_NAMES  = "ABCD"
+MORPH_SHOWN  = 8        -- cells 9-16: the first knobs that differ
+MORPH_RAND   = 25       -- the Random amount a morph starts with, %
+MORPH_TIMES  = {}       -- the glide times after Off, in ms: 0.1-1 s by 0.1, 1.5-10 s by 0.5, 15-60 s by 5
+for i = 1, 10 do table.insert(MORPH_TIMES, 100 * i) end
+for i = 3, 20 do table.insert(MORPH_TIMES, 500 * i) end
+for i = 3, 12 do table.insert(MORPH_TIMES, 5000 * i) end
+LOOP_MAX     = 12       -- loops a device: cells 5-16
+LOOP_RES     = 32       -- places a beat in a take
+LOOP_LENS    = { 1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64 }   -- lengths in beats: 1-3 beats, 1 bar, 6 beats, 2-16 bars
+LOOP_LEN     = 6        -- the one a new session starts with: 2 bars
+LOOP_LEAD_MS = 20       -- moves go out this early (on the beat by ear)
+LOOP_HAND_MS = 250      -- a recorded knob stays yours until it has rested this long
+LOOP_SHOW_MS = 150      -- a reported value may be from any place the knob had in this time
+LOOP_PAUSE_MS = 100     -- a value from none of them: this long without a move, then look
+SONG_TICKS   = 15360    -- Song Position a beat
+SONG_RATE    = 1.022    -- song ms per ms of the codec's clock, until it is measured
+SONG_SMOOTH  = 0.15     -- the part of a report's difference the clock takes over
+SONG_JUMP_MS = 250      -- a difference this big is a jump
 REGION_GAP_MS = 40      -- the header goes out at most once per 40 ms (unless urgent)
 DISPLAY_WAIT_MS = 100   -- the next rectangle after its reply, or after this long
 BANDS_OVER   = 8        -- more changed regions than this: the 8 bands instead
@@ -437,8 +497,9 @@ FONT =
 
 
 -- ==============================================================
--- ITEMS (contiguous 1..529, ascending: Rotary, Button, Scene, Latch, Title, Device,
--- Transport Rotary, Transport Button, then v9.1's Rotary 128-191 and Button 65-192)
+-- ITEMS (contiguous 1..531, ascending: Rotary, Button, Scene, Latch, Title, Device,
+-- Transport Rotary, Transport Button, then v9.1's Rotary 128-191 and Button 65-192, then 1.3's
+-- Transport Position and Transport Tempo)
 -- ==============================================================
 
 ITEMS = {}
@@ -471,6 +532,10 @@ end
 for i = 65, MAX_BUTTON do
   ITEMS[BUT2_BASE - 65 + i] = { name = "Button " .. i, input = "button", output = "value", min = 0, max = 1 }
 end
+
+-- their ranges are the remotables' own, so the values come unscaled
+ITEMS[POS_ITEM] = { name = "Transport Position", output = "value", min = 0, max = 2147483646 }
+ITEMS[TEMPO_ITEM] = { name = "Transport Tempo", output = "value", min = 1000, max = 999999 }
 
 -- the item of Rotary n (1-191) and of Button n (1-192); nil past the last
 function rot_item(n)
@@ -1229,6 +1294,17 @@ end
 --   g_dev_page  : the device page to go back to after Shift + 15 (1 after a focus
 --                 change while pinned)
 --   g_pin       : the Song page is pinned (Shift + 14): a focus change keeps it; never saved
+--   g_morph     : the Morph page shows (over the device page g_page; never with g_song)
+--   g_morphs    : per device (morph_key) its morph: see "Morph"
+--   g_mcheck    : the check due after a morph reached a point { m, list (its knobs), at, tries, asked }, or nil
+--   g_glide     : the glide running on the focused device's morph { m, at (its start), ms }, or nil
+--   g_mhold     : the push held on the Morph page (2 Rand, 3 Stor, 4 Clr), or nil
+--   g_loop      : the Loop page shows (as g_morph; never with it)
+--   g_lm        : the focused device's morph if it has (had) loops: see "Loop"; nil otherwise
+--   g_rec       : Rec is on; g_llen: the set length (an index into LOOP_LENS); g_lclr: push 4 is held
+--   g_clock     : where the song is: see "Loop"
+--   g_lback     : knobs just sent back from a loop, to be looked at once more { k, to }
+--   g_lsig      : what the last redraw showed of the loops (the header's mark, ring 2's step)
 --   g_lit       : per knob 1-16 on the Song page, the time it was last turned, pressed or
 --                 released (its ring is lit for READOUT_MS after it; v9.2)
 -- ==============================================================
@@ -1247,6 +1323,9 @@ function reset_state()
   g_rings, g_sent_rings = {}, {}
   g_song, g_dev_page = true, 1           -- no scope yet: the Song page, if the map has one
   g_pin = false
+  g_morph, g_morphs, g_mcheck, g_glide, g_mhold = false, {}, nil, nil, nil
+  g_loop, g_lm, g_rec, g_llen, g_lclr, g_lback, g_lsig = false, nil, false, LOOP_LEN, false, {}, " "
+  g_clock = { play = false, plays = 0, moving = false, b = 0, bt = 0, bpm = 120, n = 1, jumps = 0, t1 = 0 }
   g_grp, g_pring = {}, {}
   canvas_clear()
 end
@@ -1262,6 +1341,7 @@ function remote_prepare_for_use()
 end
 
 function remote_release_from_use()
+  g_glide, g_lm, g_rec = nil, nil, false
   return { exit_msg() }
 end
 
@@ -1299,10 +1379,11 @@ function device_name()
 end
 
 -- the header: the device name, cut to leave room for the right part in the screen's 15
--- characters (8 while the right part is 6, as up to 9 pages; v9.4: 10-12 pages take 7 or 8)
-function head_line(name, right)
+-- characters (8 while the right part is 6, as up to 9 pages; v9.4: 10-12 pages take 7 or 8).
+-- mark: the character between them instead of a space (loop_mark)
+function head_line(name, right, mark)
   local w = 14 - string.len(right)
-  return string.format("%-" .. w .. "s %s", string.sub(name, 1, w), right)
+  return string.format("%-" .. w .. "s%s%s", string.sub(name, 1, w), mark or " ", right)
 end
 
 function page_name(p)
@@ -1325,6 +1406,7 @@ end
 -- the header's readout text (15 characters) of one { item, kind }
 function readout_text(ro)
   local item = ro.item
+  if ro.kind == "morph" then return ro.text end        -- the Random amount, a glide time, a loop's length
   local sn = remote.get_item_short_name(item) or ""
   if ro.kind == "button" then
     local word = "OFF"
@@ -1351,21 +1433,31 @@ function build_state(now)
   if g_shift then
     -- the page overlay: page names on 1-n (current filled, its ring at full, the others dimmed),
     -- Song on 15 (filled while it shows; none when it is all there is), EXIT on 16
-    local pin_ok = has_doc()
-    local doc = song or (g_key ~= 0 and pin_ok)
+    local doc = song or (g_key ~= 0 and has_doc())
     for k = 1, 16 do
       local lab, ring, fill = "", { amount = 0 }, false
       if k <= g_pages and k <= MAX_PAGES then
         lab = page_name(k)
         local c = SONG_RING
         if not song then c = page_ring(g_key, k) end
-        if k == g_page then fill = true else c = dim(c) end
+        if k == g_page and not g_morph and not g_loop then fill = true else c = dim(c) end
         ring = { rgb = c, amount = 16383 }
+      elseif k == MORPH_KNOB and g_key ~= 0 then
+        -- Morph (1.2): the device's color, full and filled while its page shows, dimmed otherwise
+        local c = device_ring(g_key)
+        if g_morph then fill = true else c = dim(c) end
+        lab, ring = "Mrph", { rgb = c, amount = 16383 }
       elseif k == SONG_KNOB and doc and g_key ~= 0 then
         local c = SONG_RING
         if song then fill = true else c = dim(c) end
         lab, ring = "Song", { rgb = c, amount = 16383 }
-      elseif k == PIN_KNOB and pin_ok then
+      elseif k == LOOP_KNOB and not song and g_key ~= 0 then
+        -- Loop (1.3): red while Rec is on, green while loops run; else as Morph's. Filled while its page shows
+        local c, mark = device_ring(g_key), loop_mark()
+        if mark == "*" then c = RED_RING elseif mark == ">" then c = PLAY_RING elseif not g_loop then c = dim(c) end
+        fill = g_loop
+        lab, ring = "Loop", { rgb = c, amount = 16383 }
+      elseif k == PIN_KNOB and song then
         -- Pin (1.1 f1): full and filled while pinned, dimmed otherwise
         local c = SONG_RING
         if g_pin then fill = true else c = dim(c) end
@@ -1384,8 +1476,12 @@ function build_state(now)
   else
     for k = 1, 16 do
       local item = 16 * p0 + k
-      local lab, ring = "", { amount = 0 }
-      if song then
+      local lab, ring, mfill = "", { amount = 0 }, false
+      if g_morph then
+        lab, ring, mfill = morph_cell(k)
+      elseif g_loop then
+        lab, ring, mfill = loop_cell(k, now)
+      elseif song then
         -- dark unless engaged (v9.2): a knob's value ring in white while touched; a state push
         -- (SONG_STATE) its state only (Play green, Record red, the others white; off dark); any
         -- other push white while held and TOGETHER_MS after
@@ -1422,29 +1518,35 @@ function build_state(now)
           lab = PATCH_LABEL
         end
         local v = remote.get_item_value(it) or 0
-        ring = { rgb = knob_color(it, g_key), amount = math.floor(v * 129 + 0.5), bi = is_bi(it) }
+        local c = knob_color(it, g_key)
+        if loop_taking(it) then c = RED_RING end
+        ring = { rgb = c, amount = math.floor(v * 129 + 0.5), bi = is_bi(it) }
       end
-      local fill = (k == g_last)
+      local fill = (k == g_last and not g_loop) or mfill or false      -- the Loop page fills what is on
       local t = g_touch[k]
       if t ~= nil then
-        if now - t < TOGETHER_MS then fill = true else g_touch[k] = nil end
+        if now - t >= TOGETHER_MS then g_touch[k] = nil elseif not g_loop then fill = true end
       end
-      if not song then gs[k] = section_of(g_key, p0 + 1, k) end
+      if not song and not g_morph and not g_loop then gs[k] = section_of(g_key, p0 + 1, k) end
       labels[k], fills[k] = lab, fill
       g_rings[k - 1] = ring
     end
     if song then
       local name = "Song"
       if g_pin then name = "Song Pin" end
-      title = head_line(name, string.format("%-4s %d", page_name(g_page), g_page))
+      title = head_line(name, string.format("%-4s %d", page_name(g_page), g_page), loop_mark())
+    elseif g_morph then
+      title = morph_title()
+    elseif g_loop then
+      title = loop_title(now)
     elseif g_key == 0 and g_title == "" then
       title = VERSION_HEADER
     else
-      title = head_line(device_name(), string.format("%-4s %d", page_name(g_page), g_page))
+      title = head_line(device_name(), string.format("%-4s %d", page_name(g_page), g_page), loop_mark())
     end
     local ro = g_head_ro
     if ro ~= nil then
-      if now - ro.at < READOUT_MS and remote.is_item_enabled(ro.item) then
+      if now - ro.at < READOUT_MS and (ro.item == nil or remote.is_item_enabled(ro.item)) then
         title = readout_text(ro)
       else
         g_head_ro = nil
@@ -1539,9 +1641,1182 @@ function id_text()
   return remote.get_item_text_value(id) or ""
 end
 
+-- ==============================================================
+-- Morph (1.2): up to four states of a device's knobs, the points A-D, and the ways between them
+--
+-- A knob can only be moved by whole delta steps, and Reason reports only a whole number, 0-127.
+-- As measured in Reason: one step is max(1, floor(range / 100)) units of the knob's own range
+-- (RANGES), so 1 unit or choice up to a range of 199 and 1 % on the wide knobs; the reported value
+-- is min(127, floor(128 x position)); there and back lands exactly, and a knob stops at its ends.
+-- On a wide knob the reported value is no step count: two of them give the steps between to about
+-- one. So the codec keeps count itself:
+--   * a knob's place is r, a guess in its own units (0 = its minimum), and ep = { lo, hi }, how far
+--     the real place can be from r. Steps the codec sends move r and leave ep: two places with the
+--     same ep table are a whole number of steps apart, known exactly, whatever r's own error is.
+--   * each look at the reported value narrows ep. A value that can't be (the mouse, a patch,
+--     automation) starts a new ep from it, and so does a stop at an end of the range (then the
+--     place is known: the end itself).
+-- So points are exact if the knob went from one to the other by the E16's knobs without running
+-- into an end, and always on a knob whose range is 127 or less. Otherwise a wide knob can't be put
+-- back exactly at all, by any number of steps: it lands on a step beside the place, usually under
+-- half a percent off, about 1 % at most (never more than half a step and one reported value, 1.3 %).
+-- A point at the very end of a range is exact again: the way there runs into it. Once there, it always
+-- lands on the same place.
+--
+-- The morph stands at a point, or on a line from one place to another: a leg of the path (from a
+-- stored point to the next one up) or a glide's (from a snapshot of where the knobs were).
+-- A morph m (g_morphs[morph_key()]):
+--   have[1-4] (stored?), n (how many), glide[1-4] (an index into MORPH_TIMES, 0 = Off), rand (0-100)
+--   a, b, x   at point a while b is nil; else on the line from a to b, x = 0-127 along it.
+--             a = 0: the snapshot k[0], at s on the path (1-4)
+--   from      the point a glide started at, for the header; dir: 1 if knob 1 turned up goes toward b
+--   at        the last time it moved; roll: the point Random filled last, until the sound is touched
+--   knobs     every knob it stores, in page order; by: item -> knob; moving: those that differ between
+--             two points, and the loose ones; show: the items of cells 9-16
+-- A knob k: item, range, unit, r, ep, at (its last delta), seen (the last value looked at), [0-4] the
+-- snapshot and the points ({ r, ep } each), n (steps from a to b), base (Random's start), loose (the
+-- morph moved it and it isn't at a point yet), out (turned by hand during a glide: left alone until
+-- the next turn of knob 1 or push).
+-- ==============================================================
+
+-- What a morph leaves out besides the patch knob, switches and output-only items: knobs that pick a
+-- pattern, preset or kit, that change what other knobs do or stand for, and modulation sources and
+-- destinations. Per scope key, Lua patterns for the whole name, | between them (tools/remote_ranges.py
+-- reads them).
+MORPH_SKIP = {
+  [1] = "LFO2 Dest|Mod Env Dest",
+  [5] = "Modulator [AB] Target",
+  [7] = "Engine",
+  [8] = "LFO1 Dest|Notes to Slot|Selected Loop Slot|Selected Loop in Editor",
+  [9] = "External Controller Source",
+  [11] = "Ch %d LFO Destination",
+  [12] = "Pattern",
+  [13] = "Follow Source Select|Matrix Mod%d Source|LFO%d Mod%d Dest|Follow Mod%d Dest|Matrix Mod%d Dest",
+  [16] = "Beat Map",
+  ["Grain"] = "Algorithm|Effect Order|Mod%d Source|Mod%d Dest%d",
+  ["ID8"] = "Category|Sound|Preset",
+  ["Objekt"] = "Effect Order|Mod%d Source|Mod%d Dest",
+  ["Mimic"] = "Algorithm",
+  ["Redrum"] = "Pattern Select in Bank|Bank Select|Selected Drum|Selected Drum Step %d+|Edit Steps|Edit Accent|Remote Start Step",
+  ["NN19"] = "LFO Dest|Ext Mod Select",
+  ["Ring5"] = "Model|Env Dest|MW Dest|LFO Dest",
+  ["Multiplex"] = "Pattern Select",
+  ["Bassline"] = "Pattern Select",
+  ["ChordSeq"] = "Pattern Select",
+  ["DualArp"] = "Pattern Select",
+  ["DrumSeq"] = "Pattern Select",
+  ["Matrix"] = "Pattern Select|Bank Select",
+  ["Screenprint"] = "Pattern|Kit",
+  ["Klang"] = "Instrument",
+  ["RandomTool"] = "Pattern Select",
+  ["PolyStep"] = "Pattern Select",
+  ["NoteTool"] = "Pattern Select",
+  ["MIDIOut"] = "Program Change|MIDI Channel|CC Assignment|CC Assignment %d",
+  ["RV7000"] = "Edit Mode",
+  ["Scream4"] = "Damage Type",
+  ["Neptune"] = "Scale Memory",
+  ["RV7"] = "Algorithm",
+  ["Audiomatic"] = "Preset",
+  ["Quartet"] = "Effect Select",
+  ["Sweeper"] = "Type",
+  ["Master"] = "Ctrl Room Source|Ctrl Room FX Select",
+}
+
+-- a remotable's range if a morph stores it, else nil
+function morph_range(key, name)
+  local t = RANGES[key]
+  if t == nil or t[name] == nil then return nil end
+  local list, pos = (MORPH_SKIP[key] or "") .. "|", 1
+  while pos <= string.len(list) do
+    local bar = string.find(list, "|", pos, true)
+    if string.find(name, "^" .. string.sub(list, pos, bar - 1) .. "$") ~= nil then return nil end
+    pos = bar + 1
+  end
+  return t[name]
+end
+
+function morph_key() return tostring(g_key) .. "/" .. device_name() end
+function morph_now() return g_morphs[morph_key()] end
+
+-- the lowest and highest place (own units) Reason reports as v
+function morph_span(k, v)
+  local lo, hi = math.ceil(v * k.range / 128), math.ceil((v + 1) * k.range / 128) - 1
+  if v >= 127 then hi = k.range end
+  if k.unit > 1 then lo, hi = math.max(lo - 1, 0), math.min(hi + 1, k.range) end   -- rounding at the edges
+  if lo > hi then
+    lo = math.floor((v + 0.5) * k.range / 128 + 0.5)
+    hi = lo
+  end
+  return lo, hi
+end
+
+-- look at the reported value: narrow ep, or start again from the value if the knob was moved by
+-- something else (true then). Not within MORPH_SETTLE_MS of a delta: the value may be the one before it
+function morph_look(k, now)
+  if k.at ~= nil and now - k.at < MORPH_SETTLE_MS then return end
+  local v = math.floor(remote.get_item_value(k.item) or 0)
+  local lo, hi = morph_span(k, v)
+  local was = k.seen                     -- the value at the last look, if no step was sent since
+  k.seen = v
+  if k.ep ~= nil and (was == nil or was == v) then
+    local a, b = math.max(k.ep.lo, lo - k.r), math.min(k.ep.hi, hi - k.r)
+    if a <= b then
+      k.ep.lo, k.ep.hi = a, b            -- points with this ep get better known too
+      return
+    end
+  end
+  -- 0 or 127: most likely the very end
+  local edited = (k.ep ~= nil)
+  k.r = math.floor((lo + hi) / 2)
+  if v <= 0 then k.r = 0 elseif v >= 127 then k.r = k.range end
+  k.ep = { lo = lo - k.r, hi = hi - k.r, edge = (v <= 0 or v >= 127) }
+  return edited
+end
+
+-- d steps were sent to k
+function morph_moved(k, d, now)
+  k.at, k.seen = now, nil
+  local a, b = k.r + k.ep.lo + d * k.unit, k.r + k.ep.hi + d * k.unit
+  if a >= 0 and b <= k.range then
+    k.r = k.r + d * k.unit
+    return
+  end
+  -- it ran into an end (or may have): no longer whole steps from where it was
+  a, b = math.max(0, math.min(k.range, a)), math.max(0, math.min(k.range, b))
+  k.r = 0
+  if d > 0 then k.r = k.range end
+  k.ep = { lo = a - k.r, hi = b - k.r, edge = true }
+end
+
+-- the best guess of a place p { r, ep } in own units
+function morph_guess(p)
+  if p.ep.edge and p.ep.lo <= 0 and p.ep.hi >= 0 then return p.r end
+  return p.r + (p.ep.lo + p.ep.hi) / 2
+end
+
+-- the steps from place p to place q of knob k. land: to stop there, so a q at an end of the range is
+-- run into; otherwise the nearest step
+function morph_steps(k, p, q, land)
+  if p.ep == q.ep then return math.floor((q.r - p.r) / k.unit + 0.5) end
+  local to = morph_guess(q)
+  local x = (to - morph_guess(p)) / k.unit
+  if land and to <= 0 then return math.floor(x) end
+  if land and to >= k.range then return math.ceil(x) end
+  return math.floor(x + 0.5)
+end
+
+-- bring the knobs in list to where m stands, but for the looping ones; true if something was sent
+function morph_send(m, list, time_stamp, now)
+  local sent = false
+  for _, k in ipairs(list) do
+    if not k.out and not loop_busy(k) and remote.is_item_enabled(k.item) then
+      local d = 0
+      if m.b == nil then
+        d = morph_steps(k, k, k[m.a], true)
+      else
+        local j = math.floor(k.n * m.x / 127 + 0.5)          -- steps from the line's start
+        if k.ep == k[m.b].ep then d = morph_steps(k, k, k[m.b], false) + j - k.n
+        else d = morph_steps(k, k, k[m.a], false) + j end
+      end
+      if d ~= 0 then
+        remote.handle_input({ time_stamp = time_stamp, item = k.item, value = d })
+        morph_moved(k, d, now)
+        k.back, sent = nil, true
+      end
+    end
+  end
+  return sent
+end
+
+-- m's place on the path, 1-4 (A-D), fractions between two points
+function morph_place(m)
+  local a = m.a
+  if a == 0 then a = m.s end
+  if m.b == nil then return a end
+  return a + (m.b - a) * m.x / 127
+end
+
+-- the next stored point up or down the path, or nil. From a place that is no point, one right
+-- there counts too
+function morph_next(m, up)
+  local s, at, best = morph_place(m), m.b == nil and m.a > 0, nil
+  for p = 1, MORPH_POINTS do
+    if m.have[p] and not (at and p == s) then
+      if up and p >= s and best == nil then best = p end
+      if not up and p <= s then best = p end
+    end
+  end
+  return best
+end
+
+-- the points changed: how many there are, and the knobs that differ between any two of them (or are
+-- still on their way: loose)
+function morph_points(m)
+  m.n, m.moving, m.show = 0, {}, {}
+  for p = 1, MORPH_POINTS do
+    if m.have[p] then m.n = m.n + 1 end
+  end
+  for _, k in ipairs(m.knobs) do
+    local differs = k.loose
+    for p = 1, MORPH_POINTS - 1 do
+      for q = p + 1, MORPH_POINTS do
+        if not differs and m.have[p] and m.have[q] and morph_steps(k, k[p], k[q], false) ~= 0 then differs = true end
+      end
+    end
+    if differs then
+      table.insert(m.moving, k)
+      if table.getn(m.moving) <= MORPH_SHOWN then m.show[k.item] = true end
+    end
+  end
+end
+
+-- keep the present place as 0: the start of a line, or a place that is no point
+function morph_snap(m)
+  m.s = morph_place(m)
+  for _, k in ipairs(m.knobs) do k[0] = loop_from(k) end
+end
+
+-- onto the line from a to b (0-4), x along it; dir: 1 if knob 1 turned up goes toward b, else -1.
+-- True if any knob moves on it
+function morph_line(m, a, b, x, dir)
+  m.a, m.b, m.x, m.dir, m.from = a, b, x, dir, nil
+  local any = false
+  for _, k in ipairs(m.moving) do
+    k.n = morph_steps(k, k[a], k[b], false)
+    if k.n ~= 0 then any = true end
+  end
+  return any
+end
+
+-- a turn of knob 1 or a push starts here. A new sweep or jump looks at the real values first, so an
+-- edit since the last one is taken back
+function morph_start(m, now)
+  for _, k in ipairs(m.knobs) do k.out = nil end
+  if m.at == nil or now - m.at >= MORPH_NEW_MS then
+    for _, k in ipairs(m.moving) do
+      if not loop_busy(k) then morph_look(k, now) end
+    end
+  end
+  m.at, m.roll, g_glide, g_mcheck = now, nil, nil, nil
+end
+
+-- arrive at point p (0: back at the snapshot). A check follows (morph_check) if anything was sent, or
+-- always with check
+function morph_arrive(m, p, time_stamp, now, check)
+  local list, loose = m.moving, false
+  m.a, m.b, m.from, g_glide, g_mcheck = p, nil, nil, nil, nil
+  if morph_send(m, list, time_stamp, now) or check then
+    local free = {}                      -- a knob whose loop ends before the check has gone back, not here
+    for _, k in ipairs(list) do
+      if not loop_busy(k) then table.insert(free, k) end
+    end
+    g_mcheck = { m = m, list = free, at = now, tries = 1 }
+  end
+  if p == 0 then return end
+  for _, k in ipairs(list) do
+    if k.loose then k.loose, loose = nil, true end
+  end
+  if loose then morph_points(m) end
+end
+
+-- to point p in ms (0: at once), straight from where the knobs are
+function morph_to(m, p, ms, time_stamp, now)
+  if ms > 0 then
+    local from, dir = nil, 1
+    if m.b == nil and m.a > 0 and m.a ~= p then from = m.a end
+    morph_snap(m)
+    if p < m.s then dir = -1 end
+    if morph_line(m, 0, p, 0, dir) then
+      m.from = from
+      g_glide = { m = m, at = now, ms = ms }
+      return
+    end
+  end
+  morph_arrive(m, p, time_stamp, now)
+end
+
+-- a push on point p: there with its glide time; while it is already gliding there, at once
+function morph_go(m, p, time_stamp, now)
+  local ms = MORPH_TIMES[m.glide[p]] or 0
+  if g_glide ~= nil and m.b == p then ms = 0 end
+  morph_start(m, now)
+  morph_to(m, p, ms, time_stamp, now)
+end
+
+-- The glide's clock. A knob can only be moved while a MIDI event is handled, so a glide moves on each
+-- of the E16's replies, and while it runs and nothing else is due, a small unchanged rectangle goes
+-- out to get the next one (every 43 ms or so). The place comes from the time that has passed, so a
+-- lost reply only makes the next step bigger. It reaches only the device in focus
+function morph_beat(time_stamp, now)
+  local g = g_glide
+  if g == nil or not g_active or not morph_here() then return end
+  local m, t = g.m, now - g.at
+  m.at = now
+  if t >= g.ms then
+    morph_arrive(m, m.b, time_stamp, now, true)
+  else
+    m.x = 127 * t / g.ms
+    morph_send(m, m.moving, time_stamp, now)
+  end
+  if g_morph then g_dirty = true end
+end
+function morph_pulse(now, out)
+  if (g_glide == nil and not loop_wants()) or g_fly ~= nil then return end
+  g_fly = { x = 0, y = GRID_Y, w = 8, h = 8, at = now, tries = 1 }   -- a corner of cell 1, as the E16 shows it
+  table.insert(out, rect_msg(0, GRID_Y, 8, 8))
+end
+
+-- the items still belong to the device whose morph is running (Reason has moved on before
+-- remote_set_state says so)
+function morph_here()
+  local t = ""
+  if remote.is_item_enabled(TITLE_ITEM) then t = remote.get_item_text_value(TITLE_ITEM) or "" end
+  return t == g_title and scope_key() == g_key
+end
+
+-- the check at a point: once the values have settled, look, and send the steps still missing (a wide
+-- knob's first landing can be a step off). It too waits for one of the E16's replies; morph_ask has
+-- the header drawn again to get one
+function morph_check(time_stamp, now)
+  local c = g_mcheck
+  if c == nil or not g_active or now - c.at < MORPH_SETTLE_MS then return end
+  g_mcheck = nil
+  if now - c.at > MORPH_CHECK_MS or not morph_here() then return end
+  for _, k in ipairs(c.list) do
+    if not loop_busy(k) then morph_look(k, now) end
+  end
+  if morph_send(c.m, c.list, time_stamp, now) and c.tries < 2 then
+    g_mcheck = { m = c.m, list = c.list, at = now, tries = c.tries + 1 }
+  end
+end
+function morph_ask(now)
+  local c = g_mcheck
+  if c ~= nil and not c.asked and now - c.at >= MORPH_SETTLE_MS and g_fly == nil and g_band == nil then
+    c.asked, g_sent[0] = true, nil
+  end
+end
+
+-- a knob of a device page is turned: the steps count, so the points stay whole steps apart. A glide
+-- leaves it where the hand puts it. With Rec on a take starts or goes on; true if there is no room for it
+function morph_hand(item, v, now)
+  if on_song() or v == 0 then return end
+  local m = morph_now()
+  if m == nil and g_rec then m = morph_make() end
+  if m == nil or m.by[item] == nil then return end
+  local k = m.by[item]
+  local full = loop_turn(m, k, now)
+  morph_look(k, now)
+  morph_moved(k, v, now)
+  loop_turned(k, now)
+  m.roll = nil
+  if g_glide ~= nil then k.out = true end
+  return full
+end
+
+-- the device's morph, made when something is first set on its page
+function morph_make()
+  local m = { knobs = {}, by = {}, have = {}, n = 0, moving = {}, show = {}, glide = {}, rand = MORPH_RAND, a = 0, s = 1 }
+  for p = 1, MORPH_POINTS do m.glide[p] = 0 end
+  for n = 1, MAX_ROTARY do
+    local it = rot_item(n)
+    if remote.is_item_enabled(it) then
+      local range = morph_range(g_key, remote.get_item_name(it) or "")
+      if range ~= nil then
+        local k = { item = it, range = range, unit = math.max(1, math.floor(range / 100)) }
+        table.insert(m.knobs, k)
+        m.by[it] = k
+      end
+    end
+  end
+  g_morphs[morph_key()] = m
+  return m
+end
+
+-- store the device's knobs as they are now as point p; this is now where the morph stands
+function morph_store(m, p, now)
+  for _, k in ipairs(m.knobs) do
+    if not loop_busy(k) then morph_look(k, now) end
+    k[p] = loop_from(k)
+    k.loose, k.out = nil, nil
+  end
+  m.have[p], m.a, m.b, m.from, m.at, m.roll = true, p, nil, nil, nil, nil
+  g_glide, g_mcheck = nil, nil
+  morph_points(m)
+end
+
+-- clear point p. No knob moves: if the morph stood there, or on a line that needs it, it now stands
+-- at a place of its own, and the knobs it has moved stay its own until it is at a point again
+function morph_clear(m, p)
+  m.roll, g_mcheck = nil, nil
+  if m.from == p then m.from = nil end
+  if m.a == p or m.b == p then
+    morph_snap(m)
+    m.a, m.b, m.from, g_glide = 0, nil, nil, nil
+  end
+  if m.b ~= nil or m.a == 0 then
+    for _, k in ipairs(m.moving) do k.loose = true end
+  end
+  m.have[p] = nil
+  for _, k in ipairs(m.knobs) do k[p] = nil end
+  if next(m.have) == nil then
+    for _, k in ipairs(m.knobs) do k.loose = nil end
+  end
+  morph_points(m)
+end
+
+-- Random numbers, 0 to MORPH_RND - 1: three small generators added up (Wichmann and Hill's constants),
+-- with the time of each push stirred in. Every product stays under 2^24
+MORPH_RND = 30269
+g_rnd = { 0, 0, 0 }
+function morph_seed(now)
+  local t = math.floor(now)
+  for i, n in ipairs({ 30268, 30306, 30322 }) do
+    local r = g_rnd[i] + t - n * math.floor(t / n)
+    g_rnd[i] = 1 + math.max(0, r - n * math.floor(r / n))
+  end
+  for _ = 1, 5 do morph_rnd() end        -- two pushes a moment apart start close together
+end
+function morph_rnd()
+  local function step(i, a, n)
+    local x = a * g_rnd[i]
+    g_rnd[i] = x - n * math.floor(x / n)
+    return g_rnd[i]
+  end
+  local s = step(1, 171, 30269) + step(2, 172, 30307) + step(3, 170, 30323)
+  return s - MORPH_RND * math.floor(s / MORPH_RND)
+end
+
+-- fill point p with a variation of the sound as it is now, and go there. Each knob goes m.rand % of
+-- the way to a random place of its own, in whole steps, so the point comes back exactly; level and
+-- pitch (the white and green rings) stay. The same point again, with the sound not touched in
+-- between, starts from the same sound again. With nothing stored, the sound is stored as A first.
+-- False if it did nothing
+function morph_random(m, p, time_stamp, now)
+  if m.n == 0 and p == 1 then return false end
+  local again = (m.roll == p)
+  for _, k in ipairs(m.knobs) do
+    if not loop_busy(k) and morph_look(k, now) then again = false end      -- the mouse, a patch, automation
+  end
+  if not again then
+    for _, k in ipairs(m.knobs) do k.base = loop_from(k) end
+  end
+  if m.n == 0 then morph_store(m, 1, now) end
+  morph_seed(now)
+  for _, k in ipairs(m.knobs) do
+    local b, g, d = k.base, item_group(k.item, g_key).g, 0
+    if g ~= "L" and g ~= "P" then
+      -- the steps that surely fit in the knob's range, one of them at random
+      local lo, hi = math.ceil(-(b.r + b.ep.lo) / k.unit), math.floor((k.range - b.r - b.ep.hi) / k.unit)
+      if lo <= hi then
+        d = lo + math.floor(morph_rnd() * (hi - lo + 1) / MORPH_RND)
+        d = math.floor(d * m.rand / 100 + 0.5)
+      end
+    end
+    k[p] = { r = b.r + d * k.unit, ep = b.ep }
+    if morph_steps(k, k, k[p], false) ~= 0 then k.loose = true end
+  end
+  m.have[p] = true
+  morph_points(m)
+  morph_start(m, now)
+  morph_to(m, p, MORPH_TIMES[m.glide[p]] or 0, time_stamp, now)
+  m.roll = p
+  return true
+end
+
+-- knob 1: along the path, or along the glide's line. It stops at each point it comes to
+function morph_sweep(m, v, time_stamp, now)
+  if m == nil or m.n < 2 or table.getn(m.moving) == 0 or v == 0 then return false end
+  local x, q = nil, nil
+  if m.b == nil then
+    q = morph_next(m, v > 0)
+    if q == nil and m.a == 0 then return false end
+  end
+  morph_start(m, now)
+  if m.b ~= nil then
+    x = m.x + v * m.dir
+  elseif q == nil then
+    morph_arrive(m, m.a, time_stamp, now)   -- at the path's end: takes back an edit
+    return true
+  elseif m.a == 0 then
+    local dir = 1
+    if v < 0 then dir = -1 end
+    morph_line(m, 0, q, 0, dir)
+    x = v * dir
+  elseif v > 0 then
+    morph_line(m, m.a, q, 0, 1)
+    x = v
+  else
+    morph_line(m, q, m.a, 127, 1)
+    x = 127 + v
+  end
+  if x >= 127 then morph_arrive(m, m.b, time_stamp, now)
+  elseif x <= 0 then morph_arrive(m, m.from or m.a, time_stamp, now)
+  else
+    m.x = x
+    morph_send(m, m.moving, time_stamp, now)
+  end
+  return true
+end
+
+function morph_time(i)
+  local ms = MORPH_TIMES[i]
+  if ms == nil then return "Off" end
+  if ms < 10000 then return string.format("%.1fs", ms / 1000) end
+  return string.format("%.0fs", ms / 1000)
+end
+
+-- knob c (1-16) on the Morph page
+function morph_turn(c, v, time_stamp, now)
+  local m, ro = morph_now(), nil
+  if c == 1 then
+    if not morph_sweep(m, v, time_stamp, now) then return end
+  elseif c == 2 or (c > 4 and c <= 4 + MORPH_POINTS) then
+    if m == nil then m = morph_make() end
+    local text = ""
+    if c == 2 then
+      m.rand = math.max(0, math.min(100, m.rand + v))
+      text = head_line("Random", m.rand .. "%")
+    else
+      local i = math.max(0, math.min(table.getn(MORPH_TIMES), m.glide[c - 4] + v))
+      m.glide[c - 4] = i
+      text = head_line("Glide to " .. string.sub(MORPH_NAMES, c - 4, c - 4), morph_time(i))
+    end
+    ro = { kind = "morph", text = text, at = now }
+  else
+    return
+  end
+  if not g_shift then g_touch[c], g_last, g_head_ro = now, c, ro end
+  g_dirty = true
+end
+
+-- push c (1-16) on the Morph page. Pushes 2-4 do nothing alone: held, they say what a point's push does
+function morph_push(c, time_stamp, now)
+  local m, hold, p, n = morph_now(), g_mhold, c - 4, 0
+  if m ~= nil then n = m.n end
+  if c == 1 then
+    if hold == 4 then
+      if n == 0 then return end
+      for i = 1, MORPH_POINTS do
+        if m.have[i] then morph_clear(m, i) end
+      end
+      g_glide = nil
+      clear_touch()
+      g_dirty = true
+      return
+    end
+    if hold ~= nil or n < 2 or table.getn(m.moving) == 0 then return end
+    local to = nil
+    if g_glide ~= nil then to = m.b else to = morph_next(m, true) end
+    if to == nil then                    -- from the last point: the first
+      for i = MORPH_POINTS, 1, -1 do if m.have[i] then to = i end end
+    end
+    morph_go(m, to, time_stamp, now)
+  elseif c <= 4 then
+    if c > 2 and n == 0 then return end
+    g_mhold = c
+  elseif p <= MORPH_POINTS then
+    if m == nil then m = morph_make() end
+    if hold == 2 then
+      if not morph_random(m, p, time_stamp, now) then return end
+    elseif hold == 4 then
+      if not m.have[p] then return end
+      morph_clear(m, p)
+    elseif m.have[p] and hold == nil then
+      morph_go(m, p, time_stamp, now)
+    else
+      morph_store(m, p, now)
+    end
+  else
+    return
+  end
+  g_touch[c], g_last, g_head_ro, g_dirty = now, c, nil, true
+end
+
+-- the items of cells 9-16 (item -> true)
+function morph_shown()
+  local m = morph_now()
+  if m == nil then return {} end
+  return m.show
+end
+
+-- ring 1: how far along the whole path, 0-1 (each leg the same length)
+function morph_along(m)
+  local s, i, lo, at = morph_place(m), 0, nil, 0
+  for p = 1, MORPH_POINTS do
+    if m.have[p] then
+      if p <= s then lo, at = p, i
+      elseif lo ~= nil then
+        at, lo = at + (s - lo) / (p - lo), nil
+      end
+      i = i + 1
+    end
+  end
+  return at / (m.n - 1)
+end
+
+-- cell k's label and ring on the Morph page, and whether it is filled besides the last touched one:
+-- the point the morph is at, and a push held
+function morph_cell(k)
+  local m, dark, n = morph_now(), { amount = 0 }, 0
+  local rgb = device_ring(g_key)
+  if m ~= nil then n = m.n end
+  if k == 1 then
+    if g_mhold == 4 and n > 0 then return "All", dark end
+    if n < 2 then return "", dark end
+    return "Mrph", { rgb = rgb, amount = math.floor(morph_along(m) * 16383 + 0.5) }
+  end
+  if k == 2 then
+    local r = MORPH_RAND
+    if m ~= nil then r = m.rand end
+    return "Rand", { rgb = rgb, amount = math.floor(r * 16383 / 100 + 0.5) }, g_mhold == 2
+  end
+  if k <= 4 then
+    if n == 0 then return "", dark end
+    if k == 3 then return "Stor", dark, g_mhold == 3 end
+    return "Clr", dark, g_mhold == 4
+  end
+  local p = k - 4
+  if p <= MORPH_POINTS then
+    local c = string.sub(MORPH_NAMES, p, p)
+    if m == nil then return "Set" .. c, dark end
+    local ring = { rgb = rgb, amount = math.floor(m.glide[p] * 16383 / table.getn(MORPH_TIMES) + 0.5) }
+    if m.glide[p] == 0 then ring = dark end
+    if not m.have[p] then return "Set" .. c, ring end
+    return c, ring, m.b == nil and m.a == p
+  end
+  if m ~= nil and m.moving[k - 8] ~= nil then
+    local it = m.moving[k - 8].item
+    if remote.is_item_enabled(it) then
+      local v = remote.get_item_value(it) or 0
+      return cell_label(g_key, it), { rgb = knob_color(it, g_key), amount = math.floor(v * 129 + 0.5), bi = is_bi(it) }
+    end
+  end
+  return "", dark
+end
+
+-- the Morph page's header: what a held push does, the next point to store while there are fewer than
+-- two, else where the morph stands
+function morph_title()
+  local m, n = morph_now(), 0
+  if m ~= nil then n = m.n end
+  if g_mhold == 2 then return "Rand: push A-D" end
+  if g_mhold == 3 and n > 0 then return "Store: push A-D" end
+  if g_mhold == 4 and n > 0 then return "Clear: push A-D" end
+  if n > 0 and m.b ~= nil then
+    local a = m.from or m.a              -- ">D": from a place that is no point
+    return head_line(string.sub(MORPH_NAMES, a, a) .. ">" .. string.sub(MORPH_NAMES, m.b, m.b),
+                     math.floor(m.x * 100 / 127 + 0.5) .. "%")
+  end
+  if n < 2 then
+    local p = 1
+    if n > 0 and m.have[1] then p = 2 end
+    return head_line("Morph", "Set " .. string.sub(MORPH_NAMES, p, p))
+  end
+  local count = table.getn(m.moving) .. " knobs"
+  if table.getn(m.moving) == 1 then count = "1 knob" end
+  if m.a == 0 then return head_line("Morph", count) end
+  return head_line("At " .. string.sub(MORPH_NAMES, m.a, m.a), count)
+end
+
+-- ==============================================================
+-- Loop (1.3): up to 12 knobs of the device in focus, recorded and played back in step with Reason
+--
+-- The place. loop_pos(t) is where the song is at time t, in beats from its start; everything below asks
+-- only that. It comes from Song Position (SONG_TICKS a beat), which Reason reports about every 68 ms,
+-- each report up to 30 ms early or late. So the clock c (g_clock) runs on by itself at
+-- Reason's tempo and takes over a part of each report's difference: SONG_SMOOTH, more in the first
+-- reports after a jump (1/2, 1/3, ...: their mean). A difference of SONG_JUMP_MS or a step back is a
+-- jump (a locator, Reason's loop) and is taken at once. The codec's own clock runs about 2.2 % slow
+-- against the song: g_rate is measured while Reason plays, and is all there is while it is stopped.
+--   c: play, plays (how often it began to play), moving, b at bt (the place, in beats), bpm, p (the last
+--   report), n (reports since the last jump), jumps, t1 (when the steady stretch began), t0 / b0 (where
+--   measuring the rate began)
+--
+-- A loop lp hangs on Morph's record of its knob (k.lp; the morph is made for it if there is none), so
+-- a knob's steps are counted once: a recorded place is an { r, ep } like a point, and playing goes to it
+-- by morph_steps, without drift. A device's loops are m.loops, in the order they were first recorded.
+--   len     in beats; r[i], ep[i]: the place in each 1/LOOP_RES of a beat, i = song position modulo len
+--   home    the place to go back to; away: the loop (or the take) has moved it from there
+--   mute    muted, or turned by hand with Rec off: it doesn't play
+--   take    while it is yours: { last (the last slot written), stop (the slot it ends at), jumps, hand (the
+--           last turn), done (the round is over) }; slots count on from the start of the song
+--   h       where it stood in the last LOOP_SHOW_MS { at, r, ep }; nil: look at the knob before playing
+--   wait    not before this time (something else moved it)
+--   m.on    push 2's Play; m.free = c.plays: they run alone, with Reason stopped
+-- Moves go out only on the E16's replies (loop_beat), on the pulse a glide uses (morph_pulse), and only
+-- while the device is in focus (morph_here).
+-- ==============================================================
+
+-- the clock's rate outlives reset_state: measured once, it holds
+g_rate = SONG_RATE
+
+function loop_pos(t)
+  local c = g_clock
+  if not c.moving then return c.b end
+  return c.b + (t - c.bt) * g_rate * c.bpm / 60000
+end
+
+-- take in what Reason reports
+function loop_clock(now)
+  local c, p, bpm = g_clock, nil, 0
+  local play = remote.is_item_enabled(PLAY_ITEM) and (remote.get_item_value(PLAY_ITEM) or 0) >= 0.5
+  if remote.is_item_enabled(POS_ITEM) then p = remote.get_item_value(POS_ITEM) end
+  if remote.is_item_enabled(TEMPO_ITEM) then bpm = (remote.get_item_value(TEMPO_ITEM) or 0) / 1000 end
+  if bpm >= 1 and bpm ~= c.bpm then      -- up to now at the old tempo
+    -- it is told a little late: after a big change the next report is taken as it is, like after a jump
+    if math.abs(bpm / c.bpm - 1) > 0.05 then c.n = 0 end
+    c.b, c.bt, c.bpm, c.t0, c.t1 = loop_pos(now), now, bpm, nil, now
+  end
+  local was = c.p
+  c.p = p
+  if play ~= c.play then
+    c.play, c.t0, c.t1 = play, nil, now
+    if play then c.plays, c.jumps = c.plays + 1, c.jumps + 1 end
+    if p ~= nil then c.b = p / SONG_TICKS elseif not play then c.b = loop_pos(now) end
+    c.bt, c.n, c.moving = now, 1, play
+  elseif p == nil or p == was then
+    return
+  elseif not play then
+    if not c.moving then c.b = p / SONG_TICKS end      -- the playhead is moved; loops that run alone go on
+  else
+    local b, est = p / SONG_TICKS, loop_pos(now)
+    local d = (b - est) * 60000 / c.bpm
+    if (was ~= nil and p < was) or d >= SONG_JUMP_MS or d <= -SONG_JUMP_MS then
+      c.b, c.bt, c.n, c.t0, c.t1, c.jumps = b, now, 1, nil, now, c.jumps + 1
+      return
+    end
+    c.n = c.n + 1
+    c.b, c.bt = est + math.max(SONG_SMOOTH, 1 / c.n) * (b - est), now
+    if c.t0 == nil then
+      if now - c.t1 >= 2000 then c.t0, c.b0 = now, c.b end      -- by now the smoothed place is steady
+    elseif now - c.t0 >= 5000 then
+      local r = (c.b - c.b0) * 60000 / c.bpm / (now - c.t0)
+      if r > 0.9 and r < 1.1 then g_rate = r end
+      if now - c.t0 >= 30000 then c.t0, c.b0 = now, c.b end
+    end
+  end
+end
+
+-- m's loops run: not stopped by push 2, and Reason plays or they were started alone since it last did
+function loop_running(m)
+  local c = g_clock
+  return m ~= nil and g_active and m.on == true and c.moving and (c.play or m.free == c.plays)
+end
+function loop_count(m)
+  if m == nil or m.loops == nil then return 0 end
+  return table.getn(m.loops)
+end
+
+-- Morph keeps its hands off k: it loops, is being recorded, or is still to go back
+function loop_busy(k)
+  local lp = k.lp
+  if lp == nil then return false end
+  return lp.take ~= nil or lp.away or (not lp.mute and loop_running(g_lm))
+end
+-- k's place as Morph stores it: a looping knob's from before the loop
+function loop_from(k)
+  if k.lp ~= nil and k.lp.away then return { r = k.lp.home.r, ep = k.lp.home.ep } end
+  return { r = k.r, ep = k.ep }
+end
+
+-- a take: slot s (counted from the song's start) gets the knob's place
+function loop_put(lp, s)
+  local n = lp.len * LOOP_RES
+  local i = s - n * math.floor(s / n) + 1
+  lp.r[i], lp.ep[i] = lp.k.r, lp.k.ep
+end
+
+-- the take is over: what it didn't reach gets its last place
+function loop_finish(lp)
+  if lp.take == nil or lp.take.done then return end
+  for i = 1, lp.len * LOOP_RES do
+    if lp.r[i] == nil then lp.r[i], lp.ep[i] = lp.k.r, lp.k.ep end
+  end
+  lp.take.done = true
+end
+
+-- the slots the song has passed since the last one hold the place the knob had until now
+function loop_write(lp, now)
+  local t = lp.take
+  if t == nil or t.done then return end
+  local s = math.floor(loop_pos(now) * LOOP_RES)
+  if t.jumps ~= g_clock.jumps then       -- the song jumped: the rest of the round goes on from there
+    t.jumps, t.stop, t.last = g_clock.jumps, s + t.stop - t.last - 1, s - 1
+  end
+  local e = math.min(s, t.stop - 1)
+  for i = t.last + 1, e do loop_put(lp, i) end
+  t.last = math.max(t.last, e)
+  if s >= t.stop then loop_finish(lp) end
+end
+
+-- knob k is about to be turned on a device page or on the Loop page. True if there is no room to record it
+function loop_turn(m, k, now)
+  local lp = k.lp
+  k.back = nil
+  if lp ~= nil and lp.take ~= nil then
+    loop_write(lp, now)
+    lp.take.hand = now
+  elseif g_rec then
+    if lp == nil then
+      if loop_count(m) >= LOOP_MAX then
+        return true
+      end
+      if m.loops == nil then m.loops = {} end
+      lp = { k = k }
+      k.lp = lp
+      table.insert(m.loops, lp)
+    end
+    morph_look(k, now)
+    if not lp.away then lp.home, lp.away = { r = k.r, ep = k.ep }, true end
+    lp.len, lp.r, lp.ep, lp.mute, lp.h, lp.wait = LOOP_LENS[g_llen], {}, {}, false, nil, nil
+    g_lm = m
+    loop_start(m, now)
+    local s = math.floor(loop_pos(now) * LOOP_RES)
+    lp.take = { last = s - 1, stop = s + lp.len * LOOP_RES, jumps = g_clock.jumps, hand = now }
+    g_dirty = true
+  elseif lp ~= nil then
+    -- Rec off: it drops out of the loop and stays where the hand puts it
+    if loop_running(m) then lp.mute = true end
+    lp.away, lp.h = false, nil
+  end
+end
+-- and now it has been
+function loop_turned(k, now)
+  local lp = k.lp
+  if lp == nil or lp.take == nil or lp.take.done then return end
+  local t, s = lp.take, math.floor(loop_pos(now) * LOOP_RES)
+  if s >= t.stop then return end
+  t.last = math.max(t.last, s)
+  for i = s, t.last do loop_put(lp, i) end
+end
+
+-- the loops run from now on; with Reason stopped, alone at its tempo
+function loop_start(m, now)
+  local c = g_clock
+  m.on = true
+  if c.play then return end
+  m.free = c.plays
+  if not c.moving then c.moving, c.bt = true, now end
+end
+
+-- d steps to lp's or Morph's knob k. Only while a MIDI event is handled
+function loop_send(k, d, time_stamp, now)
+  remote.handle_input({ time_stamp = time_stamp, item = k.item, value = d })
+  morph_moved(k, d, now)
+end
+
+-- the knob goes back to where it was before the loop. Once the value has settled, loop_beat looks
+-- whether it is there (k.back). With another device in focus it stays owed
+function loop_home(lp, time_stamp, now)
+  local k = lp.k
+  lp.h = nil
+  if not lp.away or not morph_here() or not remote.is_item_enabled(k.item) then return end
+  lp.away = false
+  morph_look(k, now)
+  local d = morph_steps(k, k, lp.home, true)
+  if d ~= 0 then loop_send(k, d, time_stamp, now) end
+  k.back = lp.home
+  table.insert(g_lback, { k = k, to = lp.home })
+end
+
+-- push 2 and EXIT: everything stops and goes back
+function loop_stop(m, time_stamp, now)
+  m.on, m.free = false, nil
+  for _, lp in ipairs(m.loops) do
+    loop_write(lp, now)
+    loop_finish(lp)
+    if lp.take == nil or now - lp.take.hand >= LOOP_HAND_MS then
+      lp.take = nil
+      loop_home(lp, time_stamp, now)
+    end                                  -- else once the hand rests (loop_beat)
+  end
+end
+
+function loop_rec_off(now)
+  if not g_rec then return end
+  g_rec, g_dirty = false, true
+  if g_lm == nil then return end
+  for _, lp in ipairs(g_lm.loops) do
+    loop_write(lp, now)
+    loop_finish(lp)
+  end
+end
+
+-- the patch knob: another sound, so nothing goes back. Push 2 runs the loops on it
+function loop_patch(now)
+  loop_rec_off(now)
+  local m = g_lm
+  if m == nil then return end
+  m.on, m.free, g_lback = false, nil, {}
+  for _, lp in ipairs(m.loops) do
+    lp.take, lp.h, lp.away, lp.k.back = nil, nil, false, nil
+  end
+end
+
+-- another device has the focus: its loops stop where they are, and go on when it comes back
+function loop_focus(now)
+  loop_rec_off(now)
+  if g_lm ~= nil then
+    for _, lp in ipairs(g_lm.loops) do lp.take, lp.h, lp.k.back = nil, nil, nil end
+  end
+  g_loop, g_lclr, g_lback, g_lm = false, false, {}, nil
+  local m = morph_now()
+  if loop_count(m) > 0 then g_lm = m end
+end
+
+-- Shift + 16: the knobs go back with this push, Remote mode ends after it
+function loop_leave(time_stamp, now)
+  loop_rec_off(now)
+  local m = g_lm
+  if m ~= nil then
+    local on = m.on
+    for _, lp in ipairs(m.loops) do lp.take = nil end
+    loop_stop(m, time_stamp, now)
+    m.on = on                            -- back in Remote mode, they go on with Reason
+  end
+  g_lback = {}
+end
+
+-- the bookkeeping, from every callback: the clock, the takes and what shows. It sends nothing
+function loop_tick(now)
+  local m, was = g_lm, g_clock.play
+  if m ~= nil then
+    for _, lp in ipairs(m.loops) do loop_write(lp, now) end
+  end
+  loop_clock(now)
+  if m ~= nil then
+    for _, lp in ipairs(m.loops) do
+      if lp.take ~= nil then
+        if was and not g_clock.play then loop_finish(lp) end
+        if lp.take.done and now - lp.take.hand >= LOOP_HAND_MS then
+          lp.take, lp.h, g_dirty = nil, nil, true
+        end
+      end
+    end
+  end
+  local s = loop_mark()
+  if g_loop and loop_running(m) then s = s .. loop_step(now) end
+  if s ~= g_lsig then g_lsig, g_dirty = s, true end
+end
+
+-- the reported value v fits one of the places lp's knob had in the last LOOP_SHOW_MS
+function loop_fits(lp, now)
+  local k, h = lp.k, lp.h
+  while h[2] ~= nil and now - h[2].at >= LOOP_SHOW_MS do table.remove(h, 1) end
+  local lo, hi = morph_span(k, math.floor(remote.get_item_value(k.item) or 0))
+  for _, p in ipairs(h) do
+    if p.r + p.ep.hi >= lo and p.r + p.ep.lo <= hi then return true end
+  end
+  return false
+end
+
+-- one knob to its place at pos (beats)
+function loop_play(lp, pos, time_stamp, now)
+  local k = lp.k
+  if lp.h ~= nil and not loop_fits(lp, now) then
+    lp.h, lp.wait = nil, now + LOOP_PAUSE_MS             -- the mouse, automation: look again in a moment
+  end
+  if lp.h == nil then
+    if (lp.wait ~= nil and now < lp.wait) or (k.at ~= nil and now - k.at < MORPH_SETTLE_MS) then return end
+    morph_look(k, now)
+    lp.wait, k.back = nil, nil
+    if not lp.away then lp.home, lp.away = { r = k.r, ep = k.ep }, true end
+    lp.h = { { at = now, r = k.r, ep = k.ep } }
+  end
+  local n, s = lp.len * LOOP_RES, math.floor(pos * LOOP_RES)
+  local i = s - n * math.floor(s / n) + 1
+  local d = morph_steps(k, k, { r = lp.r[i], ep = lp.ep[i] }, true)
+  if d ~= 0 then
+    loop_send(k, d, time_stamp, now)
+    table.insert(lp.h, { at = now, r = k.r, ep = k.ep })
+  end
+end
+
+-- the E16's reply to a rectangle: each knob's next move
+function loop_beat(time_stamp, now)
+  local m = g_lm
+  if m == nil or not g_active or not morph_here() then return end
+  local run, pos = loop_running(m), loop_pos(now + LOOP_LEAD_MS)
+  for _, lp in ipairs(m.loops) do
+    if lp.take == nil and remote.is_item_enabled(lp.k.item) then
+      if run and not lp.mute then loop_play(lp, pos, time_stamp, now)
+      elseif lp.away then loop_home(lp, time_stamp, now) end
+    end
+  end
+  local left = {}
+  for _, b in ipairs(g_lback) do
+    local k = b.k
+    if k.back == b.to then
+      if now - (k.at or 0) < MORPH_SETTLE_MS then
+        table.insert(left, b)
+      else
+        k.back = nil
+        morph_look(k, now)
+        local d = morph_steps(k, k, b.to, true)
+        if d ~= 0 then loop_send(k, d, time_stamp, now) end
+      end
+    end
+  end
+  g_lback = left
+end
+-- does anything wait for the next reply?
+function loop_wants()
+  local m = g_lm
+  if m == nil then return false end
+  if g_lback[1] ~= nil then return true end
+  local run = loop_running(m)
+  for _, lp in ipairs(m.loops) do
+    if lp.take == nil and (lp.away or (run and not lp.mute)) then return true end
+  end
+  return false
+end
+
+-- lp is gone; its knob goes back first
+function loop_clear(m, lp, time_stamp, now)
+  lp.take = nil
+  loop_home(lp, time_stamp, now)
+  lp.k.lp = nil
+  for i, x in ipairs(m.loops) do
+    if x == lp then
+      table.remove(m.loops, i)
+      break
+    end
+  end
+end
+
+-- knob 3: the length of the next take, one a message
+function loop_length(v, now)
+  if v > 1 then v = 1 elseif v < -1 then v = -1 end
+  g_llen = math.max(1, math.min(table.getn(LOOP_LENS), g_llen + v))
+  local n, unit = LOOP_LENS[g_llen], " beat"
+  if n >= 4 and n ~= 6 then n, unit = n / 4, " bar" end
+  if n > 1 then unit = unit .. "s" end
+  g_head_ro = { kind = "morph", text = head_line("Length", string.format("%.0f", n) .. unit), at = now }
+  g_dirty = true
+end
+
+-- push c (1-16) on the Loop page
+function loop_push(c, time_stamp, now)
+  local m = g_lm
+  local n = loop_count(m)
+  if c == 1 then
+    if g_lclr then
+      while loop_count(m) > 0 do loop_clear(m, m.loops[1], time_stamp, now) end
+    elseif g_rec then
+      loop_rec_off(now)
+    else
+      g_rec, g_loop, g_urgent = true, false, true        -- back to the device page, to turn something
+      clear_touch()
+    end
+  elseif n == 0 then
+    return
+  elseif c == 2 then
+    if loop_running(m) then loop_stop(m, time_stamp, now) else loop_start(m, now) end
+  elseif c == 4 then
+    g_lclr = true
+  elseif c > 4 and m.loops[c - 4] ~= nil then
+    local lp = m.loops[c - 4]
+    if g_lclr then
+      loop_clear(m, lp, time_stamp, now)
+    elseif lp.mute then
+      lp.mute, lp.h = false, nil
+    else
+      loop_write(lp, now)
+      loop_finish(lp)
+      lp.mute, lp.take = true, nil
+      loop_home(lp, time_stamp, now)
+    end
+  else
+    return
+  end
+  g_head_ro, g_dirty = nil, true
+end
+
+-- ring 2 and the header: how far round the set length, in 1/64, and which bar (or beat) of it
+function loop_step(now)
+  local n = LOOP_LENS[g_llen]
+  local x = loop_pos(now) / n
+  return math.floor(64 * (x - math.floor(x)))
+end
+
+-- the character before the page name: * while Rec is on, > while loops run
+function loop_mark()
+  if g_rec then return "*" end
+  if loop_running(g_lm) then
+    for _, lp in ipairs(g_lm.loops) do
+      if not lp.mute then return ">" end
+    end
+  end
+  return " "
+end
+
+-- the item's knob is yours: being recorded, or still in your hands after the round
+function loop_taking(item)
+  if g_lm == nil then return false end
+  local k = g_lm.by[item]
+  return k ~= nil and k.lp ~= nil and k.lp.take ~= nil
+end
+
+-- the items of cells 5-16 (item -> true)
+function loop_shown()
+  local t = {}
+  if g_lm ~= nil then
+    for _, lp in ipairs(g_lm.loops) do t[lp.k.item] = true end
+  end
+  return t
+end
+
+-- cell k's label and ring on the Loop page, and whether it is filled: here that means "on"
+function loop_cell(k, now)
+  local m, dark = g_lm, { amount = 0 }
+  local n, run = loop_count(m), loop_running(m)
+  if k == 1 then
+    local ring = dark
+    if g_rec then ring = { rgb = RED_RING, amount = 16383 } end
+    if g_lclr and n > 0 then return "All", ring, g_rec end
+    return "Rec", ring, g_rec
+  end
+  if k == 3 then
+    local amount = math.floor((g_llen - 1) * 16383 / (table.getn(LOOP_LENS) - 1) + 0.5)
+    return "Len", { rgb = device_ring(g_key), amount = amount }, false
+  end
+  if n == 0 then return "", dark, false end
+  if k == 2 then
+    if not run then return "Play", dark, false end
+    return "Stop", { rgb = PLAY_RING, amount = math.floor((loop_step(now) + 1) * 16383 / 64) }, true
+  end
+  if k == 4 then return "Clr", dark, g_lclr end
+  local lp = m.loops[k - 4]
+  if lp == nil or not remote.is_item_enabled(lp.k.item) then return "", dark, false end
+  local it = lp.k.item
+  local c = knob_color(it, g_key)
+  if lp.take ~= nil then c = RED_RING elseif lp.mute then c = dim(c) end
+  return cell_label(g_key, it),
+    { rgb = c, amount = math.floor((remote.get_item_value(it) or 0) * 129 + 0.5), bi = is_bi(it) },
+    run and not lp.mute and lp.take == nil
+end
+
+function loop_title(now)
+  local m = g_lm
+  local n = loop_count(m)
+  if n == 0 then return head_line("Loop", "empty") end
+  if g_lclr then return "Clear: push one" end
+  if loop_running(m) then
+    local len, unit, u = LOOP_LENS[g_llen], "Beat ", 1
+    if len >= 4 and len ~= 6 then unit, u = "Bar ", 4 end
+    local x = loop_pos(now)
+    local i = math.floor((x - len * math.floor(x / len)) / u) + 1
+    return head_line("Loop", unit .. string.format("%.0f/%.0f", i, len / u))
+  end
+  if n == 1 then return head_line("Loop", "1 knob") end
+  return head_line("Loop", n .. " knobs")
+end
+
 function remote_set_state(changed_items)
   local lo, hi = 16 * (g_page - 1) + 1, 16 * g_page
   local song = on_song()
+  local mshow = nil                      -- on the Morph or Loop page: the items of its cells
+  if g_morph then mshow = morph_shown() elseif g_loop then mshow = loop_shown() end
   local focus, rekey = false, false
   for _, item in ipairs(changed_items) do
     local rn = rot_number(item)
@@ -1552,6 +2827,8 @@ function remote_set_state(changed_items)
                    or (item >= TBUT_BASE - 1 + lo and item <= TBUT_BASE - 1 + hi)) then
         g_dirty = true
       end
+    elseif rn ~= nil and mshow ~= nil then
+      if mshow[item] then g_dirty = true end
     elseif rn ~= nil and rn >= lo and rn <= hi then
       if not song then g_dirty = true end
     elseif item == TITLE_ITEM then
@@ -1568,6 +2845,12 @@ function remote_set_state(changed_items)
     local s = scope_key()
     if s ~= g_key then g_key = s; focus = true end
   end
+  -- another device: its morph stays in g_morphs; a glide stops where it is
+  if focus then
+    g_morph, g_mcheck, g_glide, g_mhold = false, nil, nil, nil
+    loop_focus(remote.get_time_ms())
+  end
+  loop_tick(remote.get_time_ms())
   if focus and g_pin then
     -- pinned (1.1 f1): the Song page and its page stay; the codec follows focus behind it, and
     -- unpinning goes to the new device's page 1
@@ -1597,7 +2880,7 @@ function fly_done()
     else
       g_band = f.band + 1
     end
-  else
+  elseif f.region ~= nil then            -- a glide's rectangle (morph_pulse) has none
     g_sent[f.region] = f.key
   end
 end
@@ -1643,12 +2926,22 @@ end
 function push(note, down, time_stamp)
   local now = remote.get_time_ms()
   if not down then
+    if g_mhold == note + 1 then g_mhold, g_dirty = nil, true end
+    if g_lclr and note == 3 then g_lclr, g_dirty = false, true end
     local b = g_held[note]
     if b ~= nil then
       g_held[note] = nil
       remote.handle_input({ time_stamp = time_stamp, item = b, value = 0 })
       if on_song() then g_lit[note + 1], g_dirty = now, true end   -- lit READOUT_MS more (v9.2)
     end
+    return
+  end
+  if g_morph then
+    morph_push(note + 1, time_stamp, now)
+    return
+  end
+  if g_loop then
+    loop_push(note + 1, time_stamp, now)
     return
   end
   if on_song() then
@@ -1697,15 +2990,29 @@ end
 
 function remote_process_midi(ev)
   local st = ev[1]
+  loop_tick(remote.get_time_ms())
   if st == 240 then
     oxi_sysex(ev)
+    morph_beat(ev.time_stamp, remote.get_time_ms())
+    loop_beat(ev.time_stamp, remote.get_time_ms())
+    morph_check(ev.time_stamp, remote.get_time_ms())
     return true        -- ACKs, the Lua console (09) and any other OXI SysEx: used here
   end
   if not g_active then return false end   -- out of Remote mode: the E16's scenes talk, ignore
   if st == 176 and ev[2] >= 1 and ev[2] <= 16 then             -- B0: a turn
+    if g_morph then
+      morph_turn(ev[2], rel(ev[3]), ev.time_stamp, remote.get_time_ms())
+      return true
+    end
+    g_mcheck = nil                       -- a turn: what it moves stays where the hand puts it
     local n = 16 * (g_page - 1) + ev[2]
     local item = rot_item(n)
-    if on_song() then
+    if g_loop then
+      -- the Loop page: knob 3 is the length, 5-16 are the looped knobs as on their own pages
+      if ev[2] == 3 then loop_length(rel(ev[3]), remote.get_time_ms()) end
+      item = nil
+      if ev[2] > 4 and g_lm ~= nil and g_lm.loops[ev[2] - 4] ~= nil then item = g_lm.loops[ev[2] - 4].k.item end
+    elseif on_song() then
       item = nil
       if n <= 16 * SONG_PAGES then item = TROT_BASE - 1 + n end
     end
@@ -1715,24 +3022,31 @@ function remote_process_midi(ev)
       if on and remote.get_item_name(item) == PATCH_REMOTABLE then
         -- the patch knob: one patch a message, however fast the turn
         kind = "patch"
+        g_glide = nil                    -- another patch: a glide stops where it is, and so do the loops
+        loop_patch(remote.get_time_ms())
         if v > 1 then v = 1 elseif v < -1 then v = -1 end
-      elseif ev[2] >= 15 and not on_song() then
+      elseif ev[2] >= 15 and not on_song() and not g_loop then
         -- a Previous / Next pair: knob 16 steps one patch a message (up: Next, down: Previous,
         -- each sent +1, as a turn up of its own knob was); knob 15 is empty
         local pv = pair_prev(16 * g_page)
         if pv ~= nil then
           if ev[2] == 15 then
             send, on = false, false
-          elseif v < 0 then
-            item = pv
+          else
+            g_glide = nil
+            loop_patch(remote.get_time_ms())
+            if v < 0 then item = pv end
           end
           v = 1
         end
       end
+      local full = false
+      if on and kind == "rotary" then full = morph_hand(item, v, remote.get_time_ms()) end   -- its steps count (1.2)
       if send then remote.handle_input({ time_stamp = ev.time_stamp, item = item, value = v }) end
       if not g_shift and on then
         local now = remote.get_time_ms()
         g_head_ro = { item = item, kind = kind, at = now }
+        if full then g_head_ro = { kind = "morph", text = "Loop full", at = now } end
         g_touch[ev[2]], g_last, g_dirty = now, ev[2], true
         if on_song() then g_lit[ev[2]] = now end
       end
@@ -1744,20 +3058,43 @@ function remote_process_midi(ev)
     if note == SHIFT_NOTE then
       if down ~= g_shift then
         g_shift, g_dirty, g_urgent = down, true, true
+        g_mhold, g_lclr = nil, false
         cancel_readout()                    -- the last touched knob stays filled after Shift
         if down then count_pages() end
       end
     elseif note >= 0 and note < 16 then
       if down and g_shift then
         if note < g_pages and note < MAX_PAGES then
-          if g_page ~= note + 1 then
+          if g_page ~= note + 1 or g_morph or g_loop then
             g_page, g_dirty, g_urgent = note + 1, true, true   -- rebuilt in remote_set_state
+            g_morph, g_loop = false, false
+            clear_touch()
+          end
+        elseif note == MORPH_KNOB - 1 then
+          -- Shift + 13 (1.2): the Morph page of the device in focus (from the Song page too, which it
+          -- unpins), or back to the device page
+          if g_key ~= 0 then
+            if on_song() then
+              g_song, g_pin, g_page, g_morph = false, false, g_dev_page, true
+            else
+              g_morph, g_loop = not g_morph, false
+            end
+            clear_touch()
+            count_pages()
+            if g_page > g_pages then g_page = g_pages end
+            g_dirty, g_urgent = true, true
+          end
+        elseif note == LOOP_KNOB - 1 and not on_song() then
+          -- Shift + 14 (1.3): the Loop page of the device in focus, or back to the device page
+          if g_key ~= 0 then
+            g_loop, g_morph, g_dirty, g_urgent = not g_loop, false, true, true
             clear_touch()
           end
         elseif (note == SONG_KNOB - 1 and g_key ~= 0 or note == PIN_KNOB - 1) and has_doc() then
           -- Shift + 15: the Song page over this device, or back to the device's page (and unpin);
-          -- Shift + 14: pin the Song page (bringing it up), or unpin and go back as Shift + 15 does
+          -- Shift + 14 on the Song page: pin it, or unpin and go back as Shift + 15 does
           -- (with no mapped device in focus the Song page stays)
+          g_morph, g_loop = false, false   -- from the Morph or Loop page: the way back is the device page
           local back = g_song and (note == SONG_KNOB - 1 or g_pin)
           if note == PIN_KNOB - 1 then g_pin = not g_pin else g_pin = false end
           if back then
@@ -1770,7 +3107,8 @@ function remote_process_midi(ev)
           if g_page > g_pages then g_page = g_pages end
           g_dirty, g_urgent = true, true
         elseif note == 15 then
-          g_active, g_exit_pending = false, true
+          loop_leave(ev.time_stamp, remote.get_time_ms())
+          g_active, g_exit_pending, g_glide = false, true, nil
         end
       elseif not g_shift or not down then
         push(note, down, ev.time_stamp)
@@ -1801,13 +3139,22 @@ function display_step(now, out)
       if g_drawn[r] ~= g_sent[r] then dirty = dirty + 1 end
     end
     if dirty > BANDS_OVER then g_full = true end
-    if dirty == 0 then g_urgent = false; return end
+    if dirty == 0 then
+      g_urgent = false
+      morph_pulse(now, out)
+      return
+    end
   end
   if g_full then
     g_full, g_band, g_snap, g_sent = false, 0, {}, {}
     for r = 0, 16 do g_snap[r] = g_drawn[r] end
   end
   if g_band ~= nil then
+    -- a cell that changed since the first band is drawn again afterwards, also if it is back by then
+    -- (Shift + 14 twice, quickly): the bands between show what it was for a moment
+    for r = 0, 16 do
+      if g_drawn[r] ~= g_snap[r] then g_snap[r] = false end
+    end
     g_fly = { x = 0, y = g_band * BAND_H, w = W, h = BAND_H, at = now, tries = 1, band = g_band }
     table.insert(out, rect_msg(0, g_band * BAND_H, W, BAND_H))
     return
@@ -1823,6 +3170,7 @@ function display_step(now, out)
       return
     end
   end
+  morph_pulse(now, out)                     -- only the header is due, and it has to wait
 end
 
 function remote_deliver_midi(max_bytes, port)
@@ -1834,6 +3182,7 @@ function remote_deliver_midi(max_bytes, port)
     return out
   end
   if not g_active then return out end
+  loop_tick(now)
   if not g_entered then
     -- a fresh enter: wait for the ACK (at most ACK_WAIT_MS), draw, and draw again REDRAW_MS later
     g_sent_rings, g_acked, g_urgent = {}, false, true
@@ -1859,6 +3208,7 @@ function remote_deliver_midi(max_bytes, port)
     end
   end
   if table.getn(recs) > 0 then table.insert(out, rings_msg(recs)) end
+  morph_ask(now)
   display_step(now, out)                 -- after the rings, so a turn's ring isn't behind a rectangle
   return out
 end
@@ -5068,3 +6418,989 @@ LABELS = {
   },
 }
 -- @@labels end
+
+-- ==============================================================
+-- RANGES: every knob's range, for Morph's delta steps
+-- ==============================================================
+
+-- @@ranges begin
+-- Written by tools/remote_ranges.py from the map and Reason's remote info; don't edit (rerun it after a
+-- map change). Scope key -> remotable name -> the knob's range (maximum - minimum) in Reason's own units.
+RANGES = {
+  [1] = {
+    ["Filter Freq"] = 127, ["Filter Res"] = 127, ["Filter Kbd Track"] = 127, ["Filter Env Amount"] = 127,
+    ["Filter Env Attack"] = 127, ["Filter Env Decay"] = 127, ["Filter Env Sustain"] = 127,
+    ["Filter Env Release"] = 127, ["Amp Env Attack"] = 127, ["Amp Env Decay"] = 127, ["Amp Env Sustain"] = 127,
+    ["Amp Env Release"] = 127, ["Filter2 Freq"] = 127, ["Filter2 Res"] = 127, ["Master Level"] = 127,
+    ["Osc1 Phase Diff"] = 127, ["Osc1 Octave"] = 9, ["Osc1 Semitone"] = 12, ["Osc1 Fine Tune"] = 100,
+    ["Osc2 Phase Diff"] = 127, ["Osc2 Octave"] = 9, ["Osc2 Semitone"] = 12, ["Osc2 Fine Tune"] = 100,
+    ["Osc1 Phase Mode"] = 2, ["Osc2 Phase Mode"] = 2, ["FM Amount"] = 127, ["Osc Mix"] = 127, ["Noise Decay"] = 127,
+    ["Noise Color"] = 127, ["Noise Level"] = 127, ["Pitch Bend Range"] = 24, ["Portamento"] = 127, ["Polyphony"] = 98,
+    ["Mod Env Gain"] = 127, ["Mod Env Dest"] = 5, ["Mod Env Attack"] = 127, ["Mod Env Decay"] = 127,
+    ["Mod Env Sustain"] = 127, ["Mod Env Release"] = 127, ["LFO1 Rate"] = 127, ["LFO1 Amount"] = 127,
+    ["LFO2 Rate"] = 127, ["LFO2 Amount"] = 127, ["LFO2 Dest"] = 3, ["LFO2 Kbd Track"] = 127, ["LFO2 Delay"] = 127,
+    ["Amp Vel Amount"] = 127, ["FM Vel Amount"] = 127, ["Mod Env Vel Amount"] = 127, ["Phase Vel Amount"] = 127,
+    ["Filter2 Freq Vel Amount"] = 127, ["Filter Env Vel Amount"] = 127, ["Filter Decay Vel Amount"] = 127,
+    ["Mix Vel Amount"] = 127, ["Amp Attack Vel Amount"] = 127, ["Filter Freq Mod Wheel Amount"] = 127,
+    ["Filter Res Mod Wheel Amount"] = 127, ["LFO1 Mod Wheel Amount"] = 127, ["Phase Diff Mod Wheel Amount"] = 127,
+    ["FM Mod Wheel Amount"] = 127, ["Filter Freq Ext Mod"] = 127, ["LFO1 Ext Mod"] = 127,
+  },
+  [2] = {
+    ["Portamento"] = 127, ["Rotary 1"] = 127, ["Rotary 2"] = 127, ["Master Level"] = 127, ["Filter 1 Drive"] = 127,
+    ["Filter 1 Freq"] = 127, ["Filter 1 Res"] = 127, ["Filter 1 Env Amount"] = 127, ["Amp Env Attack"] = 127,
+    ["Amp Env Decay"] = 127, ["Amp Env Sustain"] = 127, ["Amp Env Release"] = 127, ["Filter 2 Freq"] = 127,
+    ["Filter 2 Res"] = 127, ["Osc 1 Mod"] = 127, ["Osc 1 And 2 Balance"] = 127, ["Osc 2 Mod"] = 127,
+    ["Osc 1 And 2 Level"] = 127, ["Osc 3 Mod"] = 127, ["Osc 3 Level"] = 127, ["Shaper Drive"] = 127,
+    ["Amplifier Gain"] = 127, ["LFO 1 Rate"] = 127, ["LFO 1 Delay"] = 127, ["Delay Time"] = 127,
+    ["Delay Feedback"] = 127, ["Mod Env Delay"] = 127, ["Mod Env Attack"] = 127, ["Mod Env Decay"] = 127,
+    ["Mod Env Release"] = 127, ["Filter Env Attack"] = 127, ["Filter Env Decay"] = 127, ["Filter Env Sustain"] = 127,
+    ["Filter Env Release"] = 127, ["Filter 3 Freq"] = 127, ["Filter 3 Res"] = 127, ["LFO 2 Rate"] = 127,
+    ["LFO 2 Delay"] = 127, ["Step Sequencer Run Mode"] = 3, ["Step Sequencer Direction"] = 4,
+    ["Step Sequencer Rate"] = 16383, ["Step Sequencer Octave Range"] = 2, ["Step Sequencer Step Count"] = 15,
+    ["Pattern Step Note 1"] = 16383, ["Pattern Step Note 2"] = 16383, ["Pattern Step Note 3"] = 16383,
+    ["Pattern Step Note 4"] = 16383, ["Pattern Step Note 5"] = 16383, ["Pattern Step Note 6"] = 16383,
+    ["Pattern Step Note 7"] = 16383, ["Pattern Step Note 8"] = 16383, ["Pattern Step Note 9"] = 16383,
+    ["Pattern Step Note 10"] = 16383, ["Pattern Step Note 11"] = 16383, ["Pattern Step Note 12"] = 16383,
+    ["Pattern Step Note 13"] = 16383, ["Pattern Step Note 14"] = 16383, ["Pattern Step Note 15"] = 16383,
+    ["Pattern Step Note 16"] = 16383, ["Pattern Step Vel 1"] = 127, ["Pattern Step Vel 2"] = 127,
+    ["Pattern Step Vel 3"] = 127, ["Pattern Step Vel 4"] = 127, ["Pattern Step Vel 5"] = 127,
+    ["Pattern Step Vel 6"] = 127, ["Pattern Step Vel 7"] = 127, ["Pattern Step Vel 8"] = 127,
+    ["Pattern Step Vel 9"] = 127, ["Pattern Step Vel 10"] = 127, ["Pattern Step Vel 11"] = 127,
+    ["Pattern Step Vel 12"] = 127, ["Pattern Step Vel 13"] = 127, ["Pattern Step Vel 14"] = 127,
+    ["Pattern Step Vel 15"] = 127, ["Pattern Step Vel 16"] = 127, ["Pattern Step Gate Length 1"] = 100,
+    ["Pattern Step Gate Length 2"] = 100, ["Pattern Step Gate Length 3"] = 100, ["Pattern Step Gate Length 4"] = 100,
+    ["Pattern Step Gate Length 5"] = 100, ["Pattern Step Gate Length 6"] = 100, ["Pattern Step Gate Length 7"] = 100,
+    ["Pattern Step Gate Length 8"] = 100, ["Pattern Step Gate Length 9"] = 100, ["Pattern Step Gate Length 10"] = 100,
+    ["Pattern Step Gate Length 11"] = 100, ["Pattern Step Gate Length 12"] = 100,
+    ["Pattern Step Gate Length 13"] = 100, ["Pattern Step Gate Length 14"] = 100,
+    ["Pattern Step Gate Length 15"] = 100, ["Pattern Step Gate Length 16"] = 100, ["Pattern Step Curve 1 1"] = 127,
+    ["Pattern Step Curve 1 2"] = 127, ["Pattern Step Curve 1 3"] = 127, ["Pattern Step Curve 1 4"] = 127,
+    ["Pattern Step Curve 1 5"] = 127, ["Pattern Step Curve 1 6"] = 127, ["Pattern Step Curve 1 7"] = 127,
+    ["Pattern Step Curve 1 8"] = 127, ["Pattern Step Curve 1 9"] = 127, ["Pattern Step Curve 1 10"] = 127,
+    ["Pattern Step Curve 1 11"] = 127, ["Pattern Step Curve 1 12"] = 127, ["Pattern Step Curve 1 13"] = 127,
+    ["Pattern Step Curve 1 14"] = 127, ["Pattern Step Curve 1 15"] = 127, ["Pattern Step Curve 1 16"] = 127,
+    ["Pattern Step Curve 2 1"] = 127, ["Pattern Step Curve 2 2"] = 127, ["Pattern Step Curve 2 3"] = 127,
+    ["Pattern Step Curve 2 4"] = 127, ["Pattern Step Curve 2 5"] = 127, ["Pattern Step Curve 2 6"] = 127,
+    ["Pattern Step Curve 2 7"] = 127, ["Pattern Step Curve 2 8"] = 127, ["Pattern Step Curve 2 9"] = 127,
+    ["Pattern Step Curve 2 10"] = 127, ["Pattern Step Curve 2 11"] = 127, ["Pattern Step Curve 2 12"] = 127,
+    ["Pattern Step Curve 2 13"] = 127, ["Pattern Step Curve 2 14"] = 127, ["Pattern Step Curve 2 15"] = 127,
+    ["Pattern Step Curve 2 16"] = 127,
+  },
+  [3] = {
+    ["Filter Type"] = 8, ["Filter Drive"] = 4194304, ["Filter Reso"] = 4194304, ["Filter Freq"] = 4194304,
+    ["Filter Kbd"] = 4194304, ["Filter Mod"] = 4194304, ["Filter Vel"] = 4194304, ["Master Volume"] = 4194304,
+    ["Amp Attack"] = 4194304, ["Amp Decay"] = 4194304, ["Amp Sustain"] = 4194304, ["Amp Release"] = 4194304,
+    ["Pan"] = 4194304, ["Amp Gain"] = 4194304, ["Amp Velocity"] = 4194304, ["Osc1 Oct"] = 4, ["Osc1 Semi"] = 12,
+    ["Osc1 Tune"] = 4194304, ["Osc1 Wave"] = 35, ["Osc1 Shape"] = 4194304, ["Osc1 Shape Amt"] = 4194304,
+    ["Osc1 Mod1 Amt"] = 4194304, ["Osc1 Mod2 Amt"] = 4194304, ["Osc1 Filter Freq"] = 4194304,
+    ["Osc1 Filter Reso"] = 4194304, ["Osc1 Harm Pos"] = 4194304, ["Osc1 Harm Amt"] = 4194304, ["Osc1 Count"] = 6,
+    ["Osc1 Blend"] = 4194304, ["Osc1 Detune"] = 4194304, ["Osc1 Spread"] = 4194304, ["Osc2 Oct"] = 4,
+    ["Osc2 Semi"] = 12, ["Osc2 Tune"] = 4194304, ["Osc2 Wave"] = 35, ["Osc2 Shape"] = 4194304,
+    ["Osc2 Shape Amt"] = 4194304, ["Osc2 Mod1 Amt"] = 4194304, ["Osc2 Mod2 Amt"] = 4194304,
+    ["Osc2 Filter Freq"] = 4194304, ["Osc2 Filter Reso"] = 4194304, ["Osc2 Harm Pos"] = 4194304,
+    ["Osc2 Harm Amt"] = 4194304, ["Osc2 Count"] = 6, ["Osc2 Blend"] = 4194304, ["Osc2 Detune"] = 4194304,
+    ["Osc2 Spread"] = 4194304, ["Osc3 Oct"] = 4, ["Osc3 Semi"] = 12, ["Osc3 Tune"] = 4194304, ["Osc3 Wave"] = 35,
+    ["Osc3 Shape"] = 4194304, ["Osc3 Shape Amt"] = 4194304, ["Osc3 Mod1 Amt"] = 4194304, ["Osc3 Mod2 Amt"] = 4194304,
+    ["Osc3 Filter Freq"] = 4194304, ["Osc3 Filter Reso"] = 4194304, ["Osc3 Harm Pos"] = 4194304,
+    ["Osc3 Harm Amt"] = 4194304, ["Osc3 Count"] = 6, ["Osc3 Blend"] = 4194304, ["Osc3 Detune"] = 4194304,
+    ["Osc3 Spread"] = 4194304, ["Osc1 Level"] = 4194304, ["Osc1 Pan"] = 4194304, ["Key Mode"] = 2,
+    ["Portamento Mode"] = 2, ["Osc2 Level"] = 4194304, ["Osc2 Pan"] = 4194304, ["Portamento"] = 4194304,
+    ["Pitch Bend Range"] = 24, ["Osc3 Level"] = 4194304, ["Osc3 Pan"] = 4194304, ["Voices"] = 15,
+    ["Env 1 Rate"] = 4194304, ["Env 2 Rate"] = 4194304, ["Env 3 Rate"] = 4194304, ["Env 4 Rate"] = 4194304,
+    ["LFO 1 Wave"] = 9, ["LFO 1 Rate"] = 4194304, ["LFO 1 Delay"] = 4194304, ["LFO 1 SyncRate"] = 17,
+    ["LFO 2 Wave"] = 9, ["LFO 2 Rate"] = 4194304, ["LFO 2 Delay"] = 4194304, ["LFO 2 SyncRate"] = 17,
+    ["LFO 3 Wave"] = 9, ["LFO 3 Rate"] = 4194304, ["LFO 3 Delay"] = 4194304, ["LFO 3 SyncRate"] = 17,
+    ["Mod1 Dest1 Amt"] = 4194304, ["Mod1 Dest2 Amt"] = 4194304, ["Mod5 Dest1 Amt"] = 4194304,
+    ["Mod5 Dest2 Amt"] = 4194304, ["Mod2 Dest1 Amt"] = 4194304, ["Mod2 Dest2 Amt"] = 4194304,
+    ["Mod6 Dest1 Amt"] = 4194304, ["Mod6 Dest2 Amt"] = 4194304, ["Mod3 Dest1 Amt"] = 4194304,
+    ["Mod3 Dest2 Amt"] = 4194304, ["Mod7 Dest1 Amt"] = 4194304, ["Mod7 Dest2 Amt"] = 4194304,
+    ["Mod4 Dest1 Amt"] = 4194304, ["Mod4 Dest2 Amt"] = 4194304, ["Mod8 Dest1 Amt"] = 4194304,
+    ["Mod8 Dest2 Amt"] = 4194304, ["Dist Type"] = 5, ["Dist Drive"] = 4194304, ["Dist Tone"] = 4194304,
+    ["Dist Amount"] = 4194304, ["Delay Time"] = 4194304, ["Delay Synced Time"] = 10, ["Delay FB"] = 4194304,
+    ["Delay Amount"] = 4194304, ["Reverb Decay"] = 4194304, ["Reverb Size"] = 4194304, ["Reverb Amount"] = 4194304,
+    ["Mod Effect Type"] = 2, ["Mod Effect Depth"] = 4194304, ["Mod Effect Rate"] = 4194304,
+    ["Mod Effect Spread"] = 4194304, ["Mod Effect Amount"] = 4194304,
+  },
+  [4] = {
+    ["Drum 13 Level"] = 127, ["Drum 14 Level"] = 127, ["Drum 15 Level"] = 127, ["Drum 16 Level"] = 127,
+    ["Drum 9 Level"] = 127, ["Drum 10 Level"] = 127, ["Drum 11 Level"] = 127, ["Drum 12 Level"] = 127,
+    ["Drum 5 Level"] = 127, ["Drum 6 Level"] = 127, ["Drum 7 Level"] = 127, ["Drum 8 Level"] = 127,
+    ["Drum 1 Level"] = 127, ["Drum 2 Level"] = 127, ["Drum 3 Level"] = 127, ["Drum 4 Level"] = 127,
+    ["Drum 13 Decay Offset"] = 127, ["Drum 14 Decay Offset"] = 127, ["Drum 15 Decay Offset"] = 127,
+    ["Drum 16 Decay Offset"] = 127, ["Drum 9 Decay Offset"] = 127, ["Drum 10 Decay Offset"] = 127,
+    ["Drum 11 Decay Offset"] = 127, ["Drum 12 Decay Offset"] = 127, ["Drum 5 Decay Offset"] = 127,
+    ["Drum 6 Decay Offset"] = 127, ["Drum 7 Decay Offset"] = 127, ["Drum 8 Decay Offset"] = 127,
+    ["Drum 1 Decay Offset"] = 127, ["Drum 2 Decay Offset"] = 127, ["Drum 3 Decay Offset"] = 127,
+    ["Drum 4 Decay Offset"] = 127, ["Drum 13 DM Decay"] = 127, ["Drum 14 DM Decay"] = 127, ["Drum 15 DM Decay"] = 127,
+    ["Drum 16 DM Decay"] = 127, ["Drum 9 DM Decay"] = 127, ["Drum 10 DM Decay"] = 127, ["Drum 11 DM Decay"] = 127,
+    ["Drum 12 DM Decay"] = 127, ["Drum 5 DM Decay"] = 127, ["Drum 6 DM Decay"] = 127, ["Drum 7 DM Decay"] = 127,
+    ["Drum 8 DM Decay"] = 127, ["Drum 1 DM Decay"] = 127, ["Drum 2 DM Decay"] = 127, ["Drum 3 DM Decay"] = 127,
+    ["Drum 4 DM Decay"] = 127, ["Drum 13 Tone"] = 127, ["Drum 14 Tone"] = 127, ["Drum 15 Tone"] = 127,
+    ["Drum 16 Tone"] = 127, ["Drum 9 Tone"] = 127, ["Drum 10 Tone"] = 127, ["Drum 11 Tone"] = 127,
+    ["Drum 12 Tone"] = 127, ["Drum 5 Tone"] = 127, ["Drum 6 Tone"] = 127, ["Drum 7 Tone"] = 127,
+    ["Drum 8 Tone"] = 127, ["Drum 1 Tone"] = 127, ["Drum 2 Tone"] = 127, ["Drum 3 Tone"] = 127, ["Drum 4 Tone"] = 127,
+    ["Drum 13 DM Pitch"] = 127, ["Drum 14 DM Pitch"] = 127, ["Drum 15 DM Pitch"] = 127, ["Drum 16 DM Pitch"] = 127,
+    ["Drum 9 DM Pitch"] = 127, ["Drum 10 DM Pitch"] = 127, ["Drum 11 DM Pitch"] = 127, ["Drum 12 DM Pitch"] = 127,
+    ["Drum 5 DM Pitch"] = 127, ["Drum 6 DM Pitch"] = 127, ["Drum 7 DM Pitch"] = 127, ["Drum 8 DM Pitch"] = 127,
+    ["Drum 1 DM Pitch"] = 127, ["Drum 2 DM Pitch"] = 127, ["Drum 3 DM Pitch"] = 127, ["Drum 4 DM Pitch"] = 127,
+    ["Drum 13 Aux 1 Send"] = 127, ["Drum 14 Aux 1 Send"] = 127, ["Drum 15 Aux 1 Send"] = 127,
+    ["Drum 16 Aux 1 Send"] = 127, ["Drum 9 Aux 1 Send"] = 127, ["Drum 10 Aux 1 Send"] = 127,
+    ["Drum 11 Aux 1 Send"] = 127, ["Drum 12 Aux 1 Send"] = 127, ["Drum 5 Aux 1 Send"] = 127,
+    ["Drum 6 Aux 1 Send"] = 127, ["Drum 7 Aux 1 Send"] = 127, ["Drum 8 Aux 1 Send"] = 127,
+    ["Drum 1 Aux 1 Send"] = 127, ["Drum 2 Aux 1 Send"] = 127, ["Drum 3 Aux 1 Send"] = 127,
+    ["Drum 4 Aux 1 Send"] = 127, ["Drum 13 Aux 2 Send"] = 127, ["Drum 14 Aux 2 Send"] = 127,
+    ["Drum 15 Aux 2 Send"] = 127, ["Drum 16 Aux 2 Send"] = 127, ["Drum 9 Aux 2 Send"] = 127,
+    ["Drum 10 Aux 2 Send"] = 127, ["Drum 11 Aux 2 Send"] = 127, ["Drum 12 Aux 2 Send"] = 127,
+    ["Drum 5 Aux 2 Send"] = 127, ["Drum 6 Aux 2 Send"] = 127, ["Drum 7 Aux 2 Send"] = 127,
+    ["Drum 8 Aux 2 Send"] = 127, ["Drum 1 Aux 2 Send"] = 127, ["Drum 2 Aux 2 Send"] = 127,
+    ["Drum 3 Aux 2 Send"] = 127, ["Drum 4 Aux 2 Send"] = 127, ["Drum 13 Bus FX Send"] = 127,
+    ["Drum 14 Bus FX Send"] = 127, ["Drum 15 Bus FX Send"] = 127, ["Drum 16 Bus FX Send"] = 127,
+    ["Drum 9 Bus FX Send"] = 127, ["Drum 10 Bus FX Send"] = 127, ["Drum 11 Bus FX Send"] = 127,
+    ["Drum 12 Bus FX Send"] = 127, ["Drum 5 Bus FX Send"] = 127, ["Drum 6 Bus FX Send"] = 127,
+    ["Drum 7 Bus FX Send"] = 127, ["Drum 8 Bus FX Send"] = 127, ["Drum 1 Bus FX Send"] = 127,
+    ["Drum 2 Bus FX Send"] = 127, ["Drum 3 Bus FX Send"] = 127, ["Drum 4 Bus FX Send"] = 127,
+  },
+  [5] = {
+    ["Filter Env Attack"] = 127, ["Filter Env Decay"] = 127, ["Filter Env Sustain"] = 127,
+    ["Filter Env Release"] = 127, ["Filter A Mode"] = 4, ["Filter A Resonance"] = 127, ["Filter A Freq"] = 127,
+    ["Filter Env Amount"] = 127, ["Filter B Mode"] = 4, ["Filter B Resonance"] = 127, ["Filter B Freq"] = 127,
+    ["Spread Amount"] = 127, ["Shaper Mode"] = 4, ["Shaper Amount"] = 127, ["Master Level"] = 127,
+    ["Oscillator A Motion"] = 127, ["Oscillator A Index"] = 127, ["Oscillator A Gain"] = 127,
+    ["Oscillator A Shift"] = 127, ["Oscillator A Octave"] = 8, ["Oscillator A Semi"] = 12,
+    ["Oscillator A Cent"] = 100, ["Oscillator A Attack"] = 127, ["Oscillator A Decay"] = 127,
+    ["Oscillator A Sustain"] = 127, ["Oscillator A Release"] = 127, ["Oscillator B Motion"] = 127,
+    ["Oscillator B Index"] = 127, ["Oscillator B Gain"] = 127, ["Oscillator B Shift"] = 127,
+    ["Oscillator B Octave"] = 8, ["Oscillator B Semi"] = 12, ["Oscillator B Cent"] = 100,
+    ["Oscillator B Attack"] = 127, ["Oscillator B Decay"] = 127, ["Oscillator B Sustain"] = 127,
+    ["Oscillator B Release"] = 127, ["Modulator A Curve"] = 31, ["Modulator A Target"] = 2,
+    ["Modulator A Rate"] = 127, ["Modulator A To Pitch"] = 127, ["Modulator A To Index"] = 127,
+    ["Modulator A To Shift"] = 127, ["Modulator B Curve"] = 31, ["Modulator B To Modulator A"] = 127,
+    ["Modulator B Target"] = 2, ["Modulator B Rate"] = 127, ["Modulator B To Motion"] = 127,
+    ["Modulator B To Level"] = 127, ["Modulator B To Filter"] = 127, ["Polyphony"] = 15,
+    ["Velocity To Level A"] = 127, ["Velocity To Level B"] = 127, ["Velocity To Filter Env"] = 127,
+    ["Portamento"] = 127, ["Velocity To Attack"] = 127, ["Velocity To Shift"] = 127, ["Velocity To Modulator"] = 127,
+    ["Mod Wheel To Index"] = 127, ["Mod Wheel To Shift"] = 127, ["Mod Wheel To Filter"] = 127,
+    ["Mod Wheel To Modulator"] = 127,
+  },
+  [6] = {
+    ["Filter Drive"] = 4194304, ["Filter Freq"] = 4194304, ["Filter Reso"] = 4194304, ["Volume"] = 4194304,
+    ["Filter Env Amount"] = 4194304, ["Filter Key Amt"] = 4194304, ["Filter LFO Amt"] = 4194304,
+    ["Amp Velocity"] = 4194304, ["Amp Attack"] = 4194304, ["Amp Decay"] = 4194304, ["Amp Sustain"] = 4194304,
+    ["Amp Release"] = 4194304, ["LFO Rate"] = 4194304, ["LFO Wave"] = 2, ["Osc1 Wave"] = 3, ["Osc Mix"] = 4194304,
+    ["Osc2 Wave"] = 3, ["Portamento"] = 4194304, ["Osc1 Oct"] = 4, ["Osc2 Oct"] = 4, ["Portamento Mode"] = 2,
+    ["Noise"] = 4194304, ["Osc Detune"] = 4194304, ["Bend Range"] = 24, ["Pitch LFO Amt"] = 4194304,
+    ["FM Env Amt"] = 4194304, ["Osc2 Pitch"] = 24, ["Filter Attack"] = 4194304, ["Filter Decay"] = 4194304,
+    ["Filter Sustain"] = 4194304, ["Filter Release"] = 4194304, ["Filter Vel"] = 4194304, ["Chorus Amount"] = 4194304,
+    ["Delay Amount"] = 4194304, ["Wheel Filter Amt"] = 4194304, ["Wheel LFO Amt"] = 4194304,
+    ["Chorus Rate"] = 4194304, ["Delay Time"] = 10, ["Chorus Spread"] = 4194304, ["Delay Feedback"] = 4194304,
+  },
+  [7] = {
+    ["Octave"] = 6, ["Engine"] = 15, ["Semi"] = 12, ["Engine A"] = 4194304, ["Engine B"] = 4194304,
+    ["Engine C"] = 4194304, ["Cent"] = 100, ["Mix"] = 4194304, ["Velocity Amp"] = 4194304,
+    ["Velocity Gen B"] = 4194304, ["Velocity Gen C"] = 4194304, ["Filter"] = 4194304, ["Env Engine Gen A"] = 4194304,
+    ["Mod Wheel"] = 127, ["Attack/Transient"] = 4194304, ["Release"] = 4194304, ["Env Engine Gen B"] = 4194304,
+    ["Mod Wheel Gen A"] = 4194304, ["Env Engine Gen C"] = 4194304, ["Spread"] = 4194304, ["Volume"] = 4194304,
+  },
+  [8] = {
+    ["Filter Freq"] = 127, ["Filter Res"] = 127, ["Filter Mode"] = 4, ["Filter Env Amount"] = 127,
+    ["Filter Env Attack"] = 127, ["Filter Env Decay"] = 127, ["Filter Env Sustain"] = 127,
+    ["Filter Env Release"] = 127, ["Amp Env Attack"] = 127, ["Amp Env Decay"] = 127, ["Amp Env Sustain"] = 127,
+    ["Amp Env Release"] = 127, ["Loop Transpose"] = 24, ["Loop Level"] = 127, ["Master Level"] = 127,
+    ["Osc Env Amount"] = 127, ["Osc Octave"] = 8, ["Osc Fine Tune"] = 100, ["Transpose"] = 24,
+    ["Filter Freq Mod Wheel Amount"] = 127, ["Filter Res Mod Wheel Amount"] = 127,
+    ["Filter Decay Mod Wheel Amount"] = 127, ["Polyphony"] = 98, ["Filter Env Vel Amount"] = 127,
+    ["Filter Decay Vel Amount"] = 127, ["Amp Vel Amount"] = 127, ["Pitch Bend Range"] = 24, ["LFO1 Rate"] = 127,
+    ["LFO1 Amount"] = 127, ["LFO1 Wave"] = 5, ["LFO1 Dest"] = 2, ["Notes to Slot"] = 7, ["Selected Loop Slot"] = 8,
+    ["Selected Loop in Editor"] = 7, ["Trigger Next Setting"] = 2,
+  },
+  [9] = {
+    ["Filter Freq"] = 127, ["Filter Res"] = 127, ["Master Volume"] = 127, ["Amp Env Attack"] = 127,
+    ["Amp Env Decay"] = 127, ["Amp Env Release"] = 127, ["Mod Env Decay"] = 127, ["Mod Wheel"] = 127,
+    ["External Controller"] = 127, ["External Controller Source"] = 2,
+  },
+  [10] = {
+    ["Pitch Octave"] = 16, ["Pitch Semitone"] = 22, ["Pitch Cent"] = 198, ["Mode"] = 2, ["Attack"] = 4194304,
+    ["Decay"] = 4194304, ["Volume"] = 4194304, ["Harmonics"] = 4194304, ["Spread"] = 4194304, ["Morph"] = 4194304,
+    ["Fold"] = 4194304, ["Mod Wheel"] = 127,
+  },
+  [11] = {
+    ["Ch 1 Wave"] = 48, ["Ch 1 Pitch Coarse"] = 4194304, ["Ch 1 Pitch Fine"] = 4194304, ["Ch 1 Pitch Drop"] = 4194304,
+    ["Ch 1 Envelope Attack"] = 4194304, ["Ch 1 Envelope Decay"] = 4194304, ["Ch 1 Filter Type"] = 4,
+    ["Ch 1 Filter Frequency"] = 4194304, ["Ch 1 Filter Resonance"] = 4194304, ["Ch 1 Distortion Drive"] = 4194304,
+    ["Ch 1 Distortion Foldback"] = 4194304, ["Ch 1 Distortion Bit Crush"] = 4194304, ["Ch 1 Reverb Size"] = 4194304,
+    ["Ch 1 Reverb Decay"] = 4194304, ["Ch 1 Delay Volume"] = 4194304, ["Ch 1 Delay Time"] = 4194304,
+    ["Ch 1 Delay Feedback"] = 4194304, ["Ch 1 LFO Wave"] = 6, ["Ch 1 LFO Rate"] = 4194304,
+    ["Ch 1 LFO Destination"] = 20, ["Ch 1 LFO Scale"] = 4194304, ["Ch 1 Aux Mix"] = 4194304,
+    ["Ch 1 Volume"] = 4194304, ["Ch 1 Pan"] = 4194304, ["Ch 2 Wave"] = 48, ["Ch 2 Pitch Coarse"] = 4194304,
+    ["Ch 2 Pitch Fine"] = 4194304, ["Ch 2 Pitch Drop"] = 4194304, ["Ch 2 Envelope Attack"] = 4194304,
+    ["Ch 2 Envelope Decay"] = 4194304, ["Ch 2 Filter Type"] = 4, ["Ch 2 Filter Frequency"] = 4194304,
+    ["Ch 2 Filter Resonance"] = 4194304, ["Ch 2 Distortion Drive"] = 4194304, ["Ch 2 Distortion Foldback"] = 4194304,
+    ["Ch 2 Distortion Bit Crush"] = 4194304, ["Ch 2 Reverb Size"] = 4194304, ["Ch 2 Reverb Decay"] = 4194304,
+    ["Ch 2 Delay Volume"] = 4194304, ["Ch 2 Delay Time"] = 4194304, ["Ch 2 Delay Feedback"] = 4194304,
+    ["Ch 2 LFO Wave"] = 6, ["Ch 2 LFO Rate"] = 4194304, ["Ch 2 LFO Destination"] = 20, ["Ch 2 LFO Scale"] = 4194304,
+    ["Ch 2 Aux Mix"] = 4194304, ["Ch 2 Volume"] = 4194304, ["Ch 2 Pan"] = 4194304, ["Ch 3 Wave"] = 48,
+    ["Ch 3 Pitch Coarse"] = 4194304, ["Ch 3 Pitch Fine"] = 4194304, ["Ch 3 Pitch Drop"] = 4194304,
+    ["Ch 3 Envelope Attack"] = 4194304, ["Ch 3 Envelope Decay"] = 4194304, ["Ch 3 Filter Type"] = 4,
+    ["Ch 3 Filter Frequency"] = 4194304, ["Ch 3 Filter Resonance"] = 4194304, ["Ch 3 Distortion Drive"] = 4194304,
+    ["Ch 3 Distortion Foldback"] = 4194304, ["Ch 3 Distortion Bit Crush"] = 4194304, ["Ch 3 Reverb Size"] = 4194304,
+    ["Ch 3 Reverb Decay"] = 4194304, ["Ch 3 Delay Volume"] = 4194304, ["Ch 3 Delay Time"] = 4194304,
+    ["Ch 3 Delay Feedback"] = 4194304, ["Ch 3 LFO Wave"] = 6, ["Ch 3 LFO Rate"] = 4194304,
+    ["Ch 3 LFO Destination"] = 20, ["Ch 3 LFO Scale"] = 4194304, ["Ch 3 Aux Mix"] = 4194304,
+    ["Ch 3 Volume"] = 4194304, ["Ch 3 Pan"] = 4194304, ["Ch 4 Wave"] = 48, ["Ch 4 Pitch Coarse"] = 4194304,
+    ["Ch 4 Pitch Fine"] = 4194304, ["Ch 4 Pitch Drop"] = 4194304, ["Ch 4 Envelope Attack"] = 4194304,
+    ["Ch 4 Envelope Decay"] = 4194304, ["Ch 4 Filter Type"] = 4, ["Ch 4 Filter Frequency"] = 4194304,
+    ["Ch 4 Filter Resonance"] = 4194304, ["Ch 4 Distortion Drive"] = 4194304, ["Ch 4 Distortion Foldback"] = 4194304,
+    ["Ch 4 Distortion Bit Crush"] = 4194304, ["Ch 4 Reverb Size"] = 4194304, ["Ch 4 Reverb Decay"] = 4194304,
+    ["Ch 4 Delay Volume"] = 4194304, ["Ch 4 Delay Time"] = 4194304, ["Ch 4 Delay Feedback"] = 4194304,
+    ["Ch 4 LFO Wave"] = 6, ["Ch 4 LFO Rate"] = 4194304, ["Ch 4 LFO Destination"] = 20, ["Ch 4 LFO Scale"] = 4194304,
+    ["Ch 4 Aux Mix"] = 4194304, ["Ch 4 Volume"] = 4194304, ["Ch 4 Pan"] = 4194304, ["Ch 5 Wave"] = 48,
+    ["Ch 5 Pitch Coarse"] = 4194304, ["Ch 5 Pitch Fine"] = 4194304, ["Ch 5 Pitch Drop"] = 4194304,
+    ["Ch 5 Envelope Attack"] = 4194304, ["Ch 5 Envelope Decay"] = 4194304, ["Ch 5 Filter Type"] = 4,
+    ["Ch 5 Filter Frequency"] = 4194304, ["Ch 5 Filter Resonance"] = 4194304, ["Ch 5 Distortion Drive"] = 4194304,
+    ["Ch 5 Distortion Foldback"] = 4194304, ["Ch 5 Distortion Bit Crush"] = 4194304, ["Ch 5 Reverb Size"] = 4194304,
+    ["Ch 5 Reverb Decay"] = 4194304, ["Ch 5 Delay Volume"] = 4194304, ["Ch 5 Delay Time"] = 4194304,
+    ["Ch 5 Delay Feedback"] = 4194304, ["Ch 5 LFO Wave"] = 6, ["Ch 5 LFO Rate"] = 4194304,
+    ["Ch 5 LFO Destination"] = 20, ["Ch 5 LFO Scale"] = 4194304, ["Ch 5 Aux Mix"] = 4194304,
+    ["Ch 5 Volume"] = 4194304, ["Ch 5 Pan"] = 4194304, ["Ch 6 Wave"] = 48, ["Ch 6 Pitch Coarse"] = 4194304,
+    ["Ch 6 Pitch Fine"] = 4194304, ["Ch 6 Pitch Drop"] = 4194304, ["Ch 6 Envelope Attack"] = 4194304,
+    ["Ch 6 Envelope Decay"] = 4194304, ["Ch 6 Filter Type"] = 4, ["Ch 6 Filter Frequency"] = 4194304,
+    ["Ch 6 Filter Resonance"] = 4194304, ["Ch 6 Distortion Drive"] = 4194304, ["Ch 6 Distortion Foldback"] = 4194304,
+    ["Ch 6 Distortion Bit Crush"] = 4194304, ["Ch 6 Reverb Size"] = 4194304, ["Ch 6 Reverb Decay"] = 4194304,
+    ["Ch 6 Delay Volume"] = 4194304, ["Ch 6 Delay Time"] = 4194304, ["Ch 6 Delay Feedback"] = 4194304,
+    ["Ch 6 LFO Wave"] = 6, ["Ch 6 LFO Rate"] = 4194304, ["Ch 6 LFO Destination"] = 20, ["Ch 6 LFO Scale"] = 4194304,
+    ["Ch 6 Aux Mix"] = 4194304, ["Ch 6 Volume"] = 4194304, ["Ch 6 Pan"] = 4194304,
+  },
+  [12] = {
+    ["High Pass LFO Amount"] = 127, ["High Pass Frequency"] = 127, ["High Pass Resonance"] = 127,
+    ["High Pass Env Amount"] = 127, ["Band Pass LFO Amount"] = 127, ["Band Pass Frequency"] = 127,
+    ["Band Pass Resonance"] = 127, ["Band Pass Env Amount"] = 127, ["Low Pass LFO Amount"] = 127,
+    ["Low Pass Frequency"] = 127, ["Low Pass Resonance"] = 127, ["Low Pass Env Amount"] = 127,
+    ["Amp Env Attack"] = 127, ["Amp Env Decay"] = 127, ["Amp Env Release"] = 127, ["High Pass Drive Amount"] = 127,
+    ["High Pass Phaser Amount"] = 127, ["High Pass Delay Amount"] = 127, ["High Pass Volume"] = 127,
+    ["Band Pass Drive Amount"] = 127, ["Band Pass Phaser Amount"] = 127, ["Band Pass Delay Amount"] = 127,
+    ["Band Pass Volume"] = 127, ["Low Pass Drive Amount"] = 127, ["Low Pass Phaser Amount"] = 127,
+    ["Low Pass Delay Amount"] = 127, ["Low Pass Volume"] = 127, ["Ducking"] = 127, ["Dry Pan"] = 127,
+    ["Dry Volume"] = 127, ["Master Volume"] = 127, ["Pattern"] = 63, ["Resolution"] = 4, ["Shift"] = 32,
+    ["High Pass Pan"] = 127, ["Filter Env Attack"] = 127, ["Filter Env Decay"] = 127, ["Filter Env Release"] = 127,
+    ["Band Pass Pan"] = 127, ["Delay Time"] = 127, ["Delay Feedback"] = 127, ["Delay Pan"] = 127,
+    ["Low Pass Pan"] = 127, ["LFO Waveform"] = 8, ["LFO Freq"] = 127, ["Phaser Rate"] = 127,
+    ["Phaser Feedback"] = 127,
+  },
+  [13] = {
+    ["Delay Time"] = 4194304, ["Synced Time"] = 19, ["Feedback"] = 4194304, ["Delay Width"] = 4194304,
+    ["Band Freq Shift"] = 4194304, ["Band Offset L-R"] = 4194304, ["Lo Cut Freq"] = 4194304,
+    ["Hi Cut Freq"] = 4194304, ["Space Amount"] = 4194304, ["Space Decay"] = 4194304, ["Space Size"] = 4194304,
+    ["Space Width"] = 4194304, ["Dry-Wet"] = 4194304, ["Output Gain"] = 4194304, ["Delay Time L"] = 4194304,
+    ["Delay Time R"] = 4194304, ["Synced Time L"] = 19, ["Synced Time R"] = 19, ["Time Offset L-R"] = 4194304,
+    ["Time Multiplier"] = 2, ["Ping Pong Pan"] = 4194304, ["Wobbler Amount"] = 4194304, ["Ducker Amount"] = 4194304,
+    ["Ducker Position"] = 2, ["Noise Position"] = 4, ["Dist Position"] = 3, ["Digital Position"] = 3,
+    ["EQ Position"] = 4, ["Noise Amount"] = 4194304, ["Noise Character"] = 4194304, ["Noise High End"] = 4194304,
+    ["Noise Type"] = 4, ["Dist Drive"] = 4194304, ["Dist Tone"] = 4194304, ["Dist Dry-Wet"] = 4194304,
+    ["Rate Crush"] = 48, ["Bit Crush"] = 4194304, ["Digital Dry-Wet"] = 4194304, ["EQ Low Gain"] = 4194304,
+    ["EQ Mid Gain"] = 4194304, ["EQ Mid Frequency"] = 4194304, ["EQ High Gain"] = 4194304, ["LFO1 Rate"] = 4194304,
+    ["LFO1 Synced Rate"] = 17, ["LFO1 Wave"] = 10, ["LFO1 Phase"] = 4194304, ["LFO2 Rate"] = 4194304,
+    ["LFO2 Synced Rate"] = 17, ["LFO2 Wave"] = 10, ["LFO2 Phase"] = 4194304, ["Follow Rise"] = 4194304,
+    ["Follow Fall"] = 4194304, ["Follow Sensitivity"] = 4194304, ["Follow Source Select"] = 4,
+    ["Macro Knob"] = 4194304, ["Matrix Mod1 Source"] = 9, ["Matrix Mod2 Source"] = 9, ["Matrix Mod3 Source"] = 9,
+    ["LFO1 Mod1 Dest"] = 56, ["LFO1 Mod2 Dest"] = 56, ["LFO1 Mod3 Dest"] = 56, ["LFO2 Mod1 Dest"] = 56,
+    ["LFO2 Mod2 Dest"] = 56, ["LFO2 Mod3 Dest"] = 56, ["Follow Mod1 Dest"] = 56, ["Follow Mod2 Dest"] = 56,
+    ["Follow Mod3 Dest"] = 56, ["Matrix Mod1 Dest"] = 56, ["Matrix Mod2 Dest"] = 56, ["Matrix Mod3 Dest"] = 56,
+    ["LFO1 Mod1 Amt"] = 4194304, ["LFO1 Mod2 Amt"] = 4194304, ["LFO1 Mod3 Amt"] = 4194304,
+    ["LFO2 Mod1 Amt"] = 4194304, ["LFO2 Mod2 Amt"] = 4194304, ["LFO2 Mod3 Amt"] = 4194304,
+    ["Follow Mod1 Amt"] = 4194304, ["Follow Mod2 Amt"] = 4194304, ["Follow Mod3 Amt"] = 4194304,
+    ["Matrix Mod1 Amt"] = 4194304, ["Matrix Mod2 Amt"] = 4194304, ["Matrix Mod3 Amt"] = 4194304,
+  },
+  [14] = {
+    ["Rotary 1"] = 127, ["Rotary 2"] = 127, ["Rotary 3"] = 127, ["Rotary 4"] = 127, ["Rotary 5"] = 127,
+    ["Rotary 6"] = 127, ["Rotary 7"] = 127, ["Rotary 8"] = 127, ["Rotary 9"] = 127, ["Rotary 10"] = 127,
+    ["Rotary 11"] = 127, ["Rotary 12"] = 127, ["Rotary 13"] = 127, ["Rotary 14"] = 127, ["Rotary 15"] = 127,
+    ["Rotary 16"] = 127, ["Rotary 17"] = 127, ["Rotary 18"] = 127, ["Rotary 19"] = 127, ["Rotary 20"] = 127,
+    ["Rotary 21"] = 127, ["Rotary 22"] = 127, ["Rotary 23"] = 127, ["Rotary 24"] = 127, ["Rotary 25"] = 127,
+    ["Rotary 26"] = 127, ["Rotary 27"] = 127, ["Rotary 28"] = 127, ["Rotary 29"] = 127, ["Rotary 30"] = 127,
+    ["Rotary 31"] = 127, ["Rotary 32"] = 127,
+  },
+  [15] = {
+    ["Input Gain"] = 127, ["HPF Frequency"] = 1000, ["LPF Frequency"] = 1000, ["Width"] = 127, ["Rotary 1"] = 127,
+    ["Rotary 2"] = 127, ["Rotary 3"] = 127, ["Rotary 4"] = 127, ["Level"] = 1000, ["Pan"] = 200,
+    ["C Threshold"] = 127, ["C Ratio"] = 127, ["C Release"] = 127, ["G Threshold"] = 127, ["G Range"] = 127,
+    ["G Hold"] = 127, ["G Release"] = 127, ["LF Gain"] = 127, ["LMF Gain"] = 127, ["HMF Gain"] = 127,
+    ["HF Gain"] = 127, ["LF Frequency"] = 1000, ["LMF Frequency"] = 1000, ["HMF Frequency"] = 1000,
+    ["HF Frequency"] = 1000, ["LMF Q"] = 127, ["HMF Q"] = 127, ["FX1 Send Level"] = 127, ["FX2 Send Level"] = 127,
+    ["FX3 Send Level"] = 127, ["FX4 Send Level"] = 127, ["FX5 Send Level"] = 127, ["FX6 Send Level"] = 127,
+    ["FX7 Send Level"] = 127, ["FX8 Send Level"] = 127,
+  },
+  [16] = {
+    ["Kick Density"] = 4194304, ["Snare Density"] = 4194304, ["Hat Density"] = 4194304, ["Perc Density"] = 4194304,
+    ["X Position"] = 4194304, ["Y Position"] = 4194304, ["Beat Map"] = 5, ["Reset Step"] = 127, ["Rate"] = 6,
+    ["Shuffle"] = 128, ["Kick Note"] = 127, ["Kick Mirror Note"] = 127, ["Kick Mirror Velocity"] = 4194304,
+    ["Snare Note"] = 127, ["Snare Mirror Note"] = 127, ["Snare Mirror Velocity"] = 4194304, ["Hat Note"] = 127,
+    ["Hat Mirror Note"] = 127, ["Hat Mirror Velocity"] = 4194304, ["Perc Note"] = 127, ["Perc Mirror Note"] = 127,
+    ["Perc Mirror Velocity"] = 4194304,
+  },
+  ["Grain"] = {
+    ["Filter Type"] = 3, ["Filter Freq"] = 4194304, ["Filter Reso"] = 4194304, ["Master Volume"] = 4194304,
+    ["Filter Env2"] = 4194304, ["Filter Vel"] = 4194304, ["Filter Kbd"] = 4194304, ["Amp Attack"] = 4194304,
+    ["Amp Decay"] = 4194304, ["Amp Sustain"] = 4194304, ["Amp Release"] = 4194304, ["Amp Gain"] = 4194304,
+    ["Amp Velocity"] = 4194304, ["Pan"] = 4194304, ["Position"] = 4194304, ["End Pos"] = 4194304, ["Motion"] = 5,
+    ["Speed"] = 4194304, ["Jitter"] = 4194304, ["Sample Level"] = 4194304, ["Oct"] = 4, ["Semi"] = 12,
+    ["Tune"] = 4194304, ["Pitch Kbd"] = 4194304, ["Osc Oct"] = 4, ["Osc Wave"] = 5, ["Osc Mod"] = 4194304,
+    ["Osc Level"] = 4194304, ["Algorithm"] = 3, ["Grain Length"] = 4194304, ["Rate-Spacing"] = 4194304,
+    ["XFade"] = 4194304, ["Pan Spread"] = 4194304, ["Formant"] = 4194304, ["Formant Tune"] = 4194304,
+    ["Formant Kbd"] = 4194304, ["Pitch Jitter"] = 4194304, ["Harm Snap"] = 4194304, ["Harm Filter"] = 4194304,
+    ["FFT Size"] = 3, ["Curve Amt"] = 4194304, ["Env 1 Rate"] = 4194304, ["Env 2 Rate"] = 4194304,
+    ["Env 3 Rate"] = 4194304, ["Env 4 Rate"] = 4194304, ["Env 1 Syncrate"] = 17, ["Env 2 Syncrate"] = 17,
+    ["Env 3 Syncrate"] = 17, ["Env 4 Syncrate"] = 17, ["Key Mode"] = 2, ["Portamento Mode"] = 2,
+    ["Portamento"] = 4194304, ["Pitch Bend Range"] = 24, ["Voices"] = 11, ["LFO 1 Wave"] = 9,
+    ["LFO 1 Rate"] = 4194304, ["LFO 1 Delay"] = 4194304, ["LFO 1 SyncRate"] = 17, ["LFO 2 Wave"] = 9,
+    ["LFO 2 Rate"] = 4194304, ["LFO 2 Delay"] = 4194304, ["LFO 2 SyncRate"] = 17, ["LFO 3 Wave"] = 9,
+    ["LFO 3 Rate"] = 4194304, ["LFO 3 Delay"] = 4194304, ["LFO 3 SyncRate"] = 17, ["Mod Effect Type"] = 2,
+    ["Mod Effect Depth"] = 4194304, ["Mod Effect Rate"] = 4194304, ["Mod Effect Spread"] = 4194304,
+    ["Mod Effect Amount"] = 4194304, ["EQ Freq"] = 4194304, ["EQ Q"] = 4194304, ["EQ Gain"] = 4194304,
+    ["Dist Type"] = 5, ["Dist Drive"] = 4194304, ["Dist Tone"] = 4194304, ["Dist Amount"] = 4194304,
+    ["Effect Order"] = 719, ["Delay Time"] = 4194304, ["Delay Synced Time"] = 10, ["Delay FB"] = 4194304,
+    ["Delay Amount"] = 4194304, ["Delay Pan"] = 4194304, ["Comp Attack"] = 4194304, ["Comp Threshold"] = 4194304,
+    ["Comp Release"] = 4194304, ["Comp Ratio"] = 4194304, ["Reverb Decay"] = 4194304, ["Reverb Size"] = 4194304,
+    ["Reverb Damp"] = 4194304, ["Reverb Amount"] = 4194304, ["Mod1 Source"] = 35, ["Mod1 Dest1 Amt"] = 4194304,
+    ["Mod1 Dest1"] = 60, ["Mod1 Dest2 Amt"] = 4194304, ["Mod2 Source"] = 35, ["Mod2 Dest1 Amt"] = 4194304,
+    ["Mod2 Dest1"] = 60, ["Mod2 Dest2 Amt"] = 4194304, ["Mod3 Source"] = 35, ["Mod3 Dest1 Amt"] = 4194304,
+    ["Mod3 Dest1"] = 60, ["Mod3 Dest2 Amt"] = 4194304, ["Mod4 Source"] = 35, ["Mod4 Dest1 Amt"] = 4194304,
+    ["Mod4 Dest1"] = 60, ["Mod4 Dest2 Amt"] = 4194304, ["Mod5 Source"] = 35, ["Mod5 Dest1 Amt"] = 4194304,
+    ["Mod5 Dest1"] = 60, ["Mod5 Dest2 Amt"] = 4194304, ["Mod6 Source"] = 35, ["Mod6 Dest1 Amt"] = 4194304,
+    ["Mod6 Dest1"] = 60, ["Mod6 Dest2 Amt"] = 4194304, ["Mod7 Source"] = 35, ["Mod7 Dest1 Amt"] = 4194304,
+    ["Mod7 Dest1"] = 60, ["Mod7 Dest2 Amt"] = 4194304, ["Mod8 Source"] = 35, ["Mod8 Dest1 Amt"] = 4194304,
+    ["Mod8 Dest1"] = 60, ["Mod8 Dest2 Amt"] = 4194304,
+  },
+  ["Polytone"] = {
+    ["Filter Reso A"] = 4194304, ["Filter Freq A"] = 4194304, ["Global LFO Rate"] = 4194304,
+    ["Global LFO Level"] = 4194304, ["Filter Type A"] = 4194304, ["Filter Env Amt A"] = 4194304,
+    ["Filter Env Vel A"] = 4194304, ["Chorus Amount"] = 4194304, ["Amp Env Attack A"] = 4194304,
+    ["Amp Env Decay A"] = 4194304, ["Amp Env Sustain A"] = 4194304, ["Amp Env Release A"] = 4194304,
+    ["Reverb Amount"] = 4194304, ["Reverb Decay"] = 4194304, ["Osc 1 Tune A"] = 4194304, ["Osc 1 Pitch A"] = 48,
+    ["Osc 1 Shape A"] = 4194304, ["Osc 1 Wave A"] = 5, ["Osc 2 Tune A"] = 4194304, ["Osc 2 Pitch A"] = 48,
+    ["Osc 2 Shape A"] = 4194304, ["Osc 2 Wave A"] = 5, ["FM Amt A"] = 4194304, ["FM Mod A"] = 4194304,
+    ["Osc Mix A"] = 4194304, ["Osc Level A"] = 4194304, ["Noise Level A"] = 4194304, ["Osc 1 Tune B"] = 4194304,
+    ["Osc 1 Pitch B"] = 48, ["Osc 1 Shape B"] = 4194304, ["Osc 1 Wave B"] = 5, ["Osc 2 Tune B"] = 4194304,
+    ["Osc 2 Pitch B"] = 48, ["Osc 2 Shape B"] = 4194304, ["Osc 2 Wave B"] = 5, ["Filter Reso B"] = 4194304,
+    ["Filter Freq B"] = 4194304, ["Osc Mix B"] = 4194304, ["Osc Level B"] = 4194304, ["Mod Env Attack A"] = 4194304,
+    ["Mod Env Release A"] = 4194304, ["Voice Spread A"] = 4194304, ["Filter Env Attack A"] = 4194304,
+    ["Filter Env Decay A"] = 4194304, ["Filter Env Sustain A"] = 4194304, ["Filter Env Release A"] = 4194304,
+  },
+  ["ID8"] = {
+    ["Mod Wheel"] = 127, ["Category"] = 8, ["Parameter 1"] = 127, ["Sound"] = 3, ["Parameter 2"] = 127,
+    ["Preset"] = 35, ["Volume"] = 127,
+  },
+  ["Objekt"] = {
+    ["Exciter Mix Level"] = 4194304, ["Modal Mix Level"] = 4194304, ["Obj 1 Mix Level"] = 4194304,
+    ["Obj 2 Mix Level"] = 4194304, ["External Input Gain"] = 4194304, ["Modal Pan"] = 4194304,
+    ["Obj 1 Pan"] = 4194304, ["Obj 2 Pan"] = 4194304, ["Obj 1 Width"] = 4194304, ["Obj 2 Width"] = 4194304,
+    ["Macro 1"] = 4194304, ["Macro 2"] = 4194304, ["Master Volume"] = 4194304, ["Impact Level"] = 4194304,
+    ["Impact Vel"] = 4194304, ["Impact Freq"] = 4194304, ["Impact Click"] = 4194304, ["Impact Hardness"] = 4194304,
+    ["Impact Hardness Vel"] = 4194304, ["Impact Diffuse Shape"] = 4194304, ["Impact Diffuse Time"] = 4194304,
+    ["Noise Level"] = 4194304, ["Noise Vel"] = 4194304, ["Noise Rate"] = 4194304, ["Noise Type"] = 7,
+    ["Env Attack"] = 4194304, ["Env Decay"] = 4194304, ["Env Sustain"] = 4194304, ["Env Release"] = 4194304,
+    ["Modal Pitch"] = 48, ["Modal Kbd"] = 8, ["Modal Poles"] = 7, ["Modal Gain 1"] = 4194304,
+    ["Modal Gain 2"] = 4194304, ["Modal Gain 3"] = 4194304, ["Modal Gain 4"] = 4194304, ["Modal Gain 5"] = 4194304,
+    ["Modal Gain 6"] = 4194304, ["Modal Gain 7"] = 4194304, ["Modal Gain 8"] = 4194304,
+    ["Modal Pickup Drive"] = 4194304, ["Modal Pickup Symmetry"] = 4194304, ["Modal Decay"] = 4194304,
+    ["Modal Release Mute"] = 4194304, ["Obj 1 Collision Amount"] = 4194304, ["Obj 1 PitchMod Amt"] = 4194304,
+    ["Obj 1 Disp Freq"] = 4194304, ["Obj 1 Collision Bounce"] = 4194304, ["Obj 1 PitchMod Filter"] = 4194304,
+    ["Obj 1 Disp Mod"] = 4194304, ["Obj 1 Disp Filter"] = 4194304, ["Obj 1 Damping Lo Freq"] = 4194304,
+    ["Obj 1 Damping Mid Freq"] = 4194304, ["Obj 1 Damping Hi Freq"] = 4194304, ["Obj 1 Decay"] = 4194304,
+    ["Obj 1 Damping Mid Gain"] = 4194304, ["Obj 1 Damping Hi Slope"] = 4194304, ["Obj 1 Release Mute"] = 4194304,
+    ["Obj 1 Input Mix"] = 4194304, ["Obj 1 TrigPos"] = 4194304, ["Obj 1 TrigPos Rnd"] = 4194304, ["Obj 1 Pitch"] = 48,
+    ["Obj 1 Mix Lo Cut"] = 4194304, ["Obj 1 Tuning"] = 4800, ["Obj 1 Key Track+"] = 4194304,
+    ["Obj 1 Keyboard Track"] = 8, ["Obj 1 Poles"] = 7, ["Obj 1 Coupling Mode"] = 2,
+    ["Obj 1 Coupling X-over Freq"] = 4194304, ["Obj 2 Collision Amount"] = 4194304, ["Obj 2 PitchMod Amt"] = 4194304,
+    ["Obj 2 Disp Freq"] = 4194304, ["Obj 2 Collision Bounce"] = 4194304, ["Obj 2 PitchMod Lp"] = 4194304,
+    ["Obj 2 Disp Mod"] = 4194304, ["Obj 2 Disp Filter"] = 4194304, ["Obj 2 Damping Lo Freq"] = 4194304,
+    ["Obj 2 Damping Mid Freq"] = 4194304, ["Obj 2 Damping Hi Freq"] = 4194304, ["Obj 2 Decay"] = 4194304,
+    ["Obj 2 Damping Mid Gain"] = 4194304, ["Obj 2 Damping Hi Slope"] = 4194304, ["Obj 2 Release Mute"] = 4194304,
+    ["Obj 2 Input Mix"] = 4194304, ["Obj 2 TrigPos"] = 4194304, ["Obj 2 TrigPos Rnd"] = 4194304, ["Obj 2 Pitch"] = 48,
+    ["Obj 2 Mix Lo Cut"] = 4194304, ["Obj 2 Tuning"] = 4800, ["Obj 2 Key Track+"] = 4194304, ["Obj 2 Kbd"] = 8,
+    ["Obj 2 Poles"] = 7, ["Obj 2 Coupling Mode"] = 2, ["Obj 2 Coupling X-over Freq"] = 4194304, ["LFO 1 Wave"] = 9,
+    ["LFO 1 Rate"] = 4194304, ["LFO 1 Delay"] = 4194304, ["LFO 1 Sync Rate"] = 17, ["LFO 2 Wave"] = 9,
+    ["LFO 2 Rate"] = 4194304, ["LFO 2 Delay"] = 4194304, ["LFO 2 Sync Rate"] = 17, ["Curve Length"] = 15,
+    ["Curve Rate"] = 4194304, ["Curve Sync Rate"] = 18, ["Env Delay"] = 4194304, ["Portamento Mode"] = 2,
+    ["Portamento Rate"] = 4194304, ["Pitch Bend Range"] = 24, ["Polyphony"] = 18, ["Mod1 Source"] = 39,
+    ["Mod1 Amt"] = 4194304, ["Mod1 Dest"] = 149, ["Mod1 Amt2"] = 4194304, ["Mod2 Source"] = 39,
+    ["Mod2 Amt"] = 4194304, ["Mod2 Dest"] = 149, ["Mod2 Amt2"] = 4194304, ["Mod3 Source"] = 39,
+    ["Mod3 Amt"] = 4194304, ["Mod3 Dest"] = 149, ["Mod3 Amt2"] = 4194304, ["Mod4 Source"] = 39,
+    ["Mod4 Amt"] = 4194304, ["Mod4 Dest"] = 149, ["Mod4 Amt2"] = 4194304, ["Mod5 Source"] = 39,
+    ["Mod5 Amt"] = 4194304, ["Mod5 Dest"] = 149, ["Mod5 Amt2"] = 4194304, ["Mod6 Source"] = 39,
+    ["Mod6 Amt"] = 4194304, ["Mod6 Dest"] = 149, ["Mod6 Amt2"] = 4194304, ["Mod7 Source"] = 39,
+    ["Mod7 Amt"] = 4194304, ["Mod7 Dest"] = 149, ["Mod7 Amt2"] = 4194304, ["Mod8 Source"] = 39,
+    ["Mod8 Amt"] = 4194304, ["Mod8 Dest"] = 149, ["Mod8 Amt2"] = 4194304, ["EQ Lo Gain"] = 4194304,
+    ["EQ Gain"] = 4194304, ["EQ Hi Gain"] = 4194304, ["EQ Freq"] = 4194304, ["EQ Q"] = 4194304,
+    ["Effect Order"] = 119, ["Dist Type"] = 5, ["Dist Drive"] = 4194304, ["Dist Tone"] = 4194304,
+    ["Dist Amount"] = 4194304, ["Comp Attack"] = 4194304, ["Comp Release"] = 4194304, ["Comp Threshold"] = 4194304,
+    ["Comp Ratio"] = 4194304, ["Delay Time"] = 4194304, ["Delay Synced Time"] = 9, ["Delay Feedback"] = 4194304,
+    ["Delay Amount"] = 4194304, ["Delay Pan"] = 4194304, ["Exciter EQ Freq"] = 4194304, ["Exciter EQ Reso"] = 4194304,
+    ["Exciter EQ Gain"] = 4194304, ["Reverb Type"] = 5, ["Reverb Decay"] = 4194304, ["Reverb Hi Damp"] = 4194304,
+    ["Reverb Early Reflections"] = 4194304, ["Reverb Level"] = 4194304,
+  },
+  ["Mimic"] = {
+    ["Play Mode"] = 3, ["Loop Length 1"] = 4194304, ["Loop Xfade 1"] = 4194304, ["Master Volume"] = 4194304,
+    ["Stretch Speed 1"] = 4194304, ["Stretch Mode 1"] = 4, ["Grain Len 1"] = 4194304, ["Grain Overlap 1"] = 4194304,
+    ["Algorithm"] = 4194304, ["Voice Formant 1"] = 4194304, ["Grain Jitter 1"] = 4194304,
+    ["Portamento Rate 1"] = 4194304, ["Squeeze 1"] = 4194304, ["Effect Mod 1"] = 4194304, ["Effect Mix 1"] = 4194304,
+    ["Start Pos 1"] = 4194304, ["End Pos 1"] = 4194304, ["Pitch Semi 1"] = 48, ["Tune 1"] = 4194304,
+    ["Filter Freq 1"] = 4194304, ["Filter Reso 1"] = 4194304, ["Filter Env 1"] = 4194304, ["Filter Type 1"] = 8,
+    ["Amp Attack 1"] = 4194304, ["Amp Decay 1"] = 4194304, ["Amp Sustain 1"] = 4194304, ["Amp Release 1"] = 4194304,
+    ["Amp Gain 1"] = 4194304, ["Pan 1"] = 4194304, ["Send1 1"] = 4194304, ["Send2 1"] = 4194304,
+    ["Start Pos 2"] = 4194304, ["End Pos 2"] = 4194304, ["Pitch Semi 2"] = 48, ["Tune 2"] = 4194304,
+    ["Filter Freq 2"] = 4194304, ["Filter Reso 2"] = 4194304, ["Filter Env 2"] = 4194304, ["Filter Type 2"] = 8,
+    ["Amp Attack 2"] = 4194304, ["Amp Decay 2"] = 4194304, ["Amp Sustain 2"] = 4194304, ["Amp Release 2"] = 4194304,
+    ["Amp Gain 2"] = 4194304, ["Pan 2"] = 4194304, ["Send1 2"] = 4194304, ["Send2 2"] = 4194304,
+    ["Start Pos 3"] = 4194304, ["End Pos 3"] = 4194304, ["Pitch Semi 3"] = 48, ["Tune 3"] = 4194304,
+    ["Filter Freq 3"] = 4194304, ["Filter Reso 3"] = 4194304, ["Filter Env 3"] = 4194304, ["Filter Type 3"] = 8,
+    ["Amp Attack 3"] = 4194304, ["Amp Decay 3"] = 4194304, ["Amp Sustain 3"] = 4194304, ["Amp Release 3"] = 4194304,
+    ["Amp Gain 3"] = 4194304, ["Pan 3"] = 4194304, ["Send1 3"] = 4194304, ["Send2 3"] = 4194304,
+    ["Start Pos 4"] = 4194304, ["End Pos 4"] = 4194304, ["Pitch Semi 4"] = 48, ["Tune 4"] = 4194304,
+    ["Filter Freq 4"] = 4194304, ["Filter Reso 4"] = 4194304, ["Filter Env 4"] = 4194304, ["Filter Type 4"] = 8,
+    ["Amp Attack 4"] = 4194304, ["Amp Decay 4"] = 4194304, ["Amp Sustain 4"] = 4194304, ["Amp Release 4"] = 4194304,
+    ["Amp Gain 4"] = 4194304, ["Pan 4"] = 4194304, ["Send1 4"] = 4194304, ["Send2 4"] = 4194304,
+    ["Start Pos 5"] = 4194304, ["End Pos 5"] = 4194304, ["Pitch Semi 5"] = 48, ["Tune 5"] = 4194304,
+    ["Filter Freq 5"] = 4194304, ["Filter Reso 5"] = 4194304, ["Filter Env 5"] = 4194304, ["Filter Type 5"] = 8,
+    ["Amp Attack 5"] = 4194304, ["Amp Decay 5"] = 4194304, ["Amp Sustain 5"] = 4194304, ["Amp Release 5"] = 4194304,
+    ["Amp Gain 5"] = 4194304, ["Pan 5"] = 4194304, ["Send1 5"] = 4194304, ["Send2 5"] = 4194304,
+    ["Start Pos 6"] = 4194304, ["End Pos 6"] = 4194304, ["Pitch Semi 6"] = 48, ["Tune 6"] = 4194304,
+    ["Filter Freq 6"] = 4194304, ["Filter Reso 6"] = 4194304, ["Filter Env 6"] = 4194304, ["Filter Type 6"] = 8,
+    ["Amp Attack 6"] = 4194304, ["Amp Decay 6"] = 4194304, ["Amp Sustain 6"] = 4194304, ["Amp Release 6"] = 4194304,
+    ["Amp Gain 6"] = 4194304, ["Pan 6"] = 4194304, ["Send1 6"] = 4194304, ["Send2 6"] = 4194304,
+    ["Start Pos 7"] = 4194304, ["End Pos 7"] = 4194304, ["Pitch Semi 7"] = 48, ["Tune 7"] = 4194304,
+    ["Filter Freq 7"] = 4194304, ["Filter Reso 7"] = 4194304, ["Filter Env 7"] = 4194304, ["Filter Type 7"] = 8,
+    ["Amp Attack 7"] = 4194304, ["Amp Decay 7"] = 4194304, ["Amp Sustain 7"] = 4194304, ["Amp Release 7"] = 4194304,
+    ["Amp Gain 7"] = 4194304, ["Pan 7"] = 4194304, ["Send1 7"] = 4194304, ["Send2 7"] = 4194304,
+    ["Start Pos 8"] = 4194304, ["End Pos 8"] = 4194304, ["Pitch Semi 8"] = 48, ["Tune 8"] = 4194304,
+    ["Filter Freq 8"] = 4194304, ["Filter Reso 8"] = 4194304, ["Filter Env 8"] = 4194304, ["Filter Type 8"] = 8,
+    ["Amp Attack 8"] = 4194304, ["Amp Decay 8"] = 4194304, ["Amp Sustain 8"] = 4194304, ["Amp Release 8"] = 4194304,
+    ["Amp Gain 8"] = 4194304, ["Pan 8"] = 4194304, ["Send1 8"] = 4194304, ["Send2 8"] = 4194304,
+    ["Filter Drive 1"] = 4194304, ["Filter Kbd 1"] = 4194304, ["Filter Vel 1"] = 4194304,
+    ["Amp Velocity 1"] = 4194304, ["Filter Attack 1"] = 4194304, ["Filter Decay 1"] = 4194304,
+    ["Filter Sustain 1"] = 4194304, ["Filter Release 1"] = 4194304, ["LFO Wave 1"] = 9, ["LFO Rate 1"] = 4194304,
+    ["LFO Delay 1"] = 4194304, ["LFO Synced Rate 1"] = 17, ["Pitch LFOAmt 1"] = 4194304, ["Lo Cut 1"] = 4194304,
+    ["Hi Cut 1"] = 4194304,
+  },
+  ["Redrum"] = {
+    ["Drum 1 Level"] = 127, ["Drum 2 Level"] = 127, ["Drum 3 Level"] = 127, ["Drum 4 Level"] = 127,
+    ["Drum 5 Level"] = 127, ["Drum 6 Level"] = 127, ["Drum 7 Level"] = 127, ["Drum 8 Level"] = 127,
+    ["Drum 9 Level"] = 127, ["Drum 10 Level"] = 127, ["Master Level"] = 127, ["Steps"] = 63, ["Resolution"] = 8,
+    ["Flam Amount"] = 127, ["Pattern Select in Bank"] = 7, ["Bank Select"] = 3, ["Selected Drum"] = 9,
+    ["Remote Start Step"] = 63, ["Edit Steps"] = 3, ["Edit Accent"] = 2, ["Selected Drum Step 1"] = 3,
+    ["Selected Drum Step 2"] = 3, ["Selected Drum Step 3"] = 3, ["Selected Drum Step 4"] = 3,
+    ["Selected Drum Step 5"] = 3, ["Selected Drum Step 6"] = 3, ["Selected Drum Step 7"] = 3,
+    ["Selected Drum Step 8"] = 3, ["Selected Drum Step 9"] = 3, ["Selected Drum Step 10"] = 3,
+    ["Selected Drum Step 11"] = 3, ["Selected Drum Step 12"] = 3, ["Selected Drum Step 13"] = 3,
+    ["Selected Drum Step 14"] = 3, ["Selected Drum Step 15"] = 3, ["Selected Drum Step 16"] = 3,
+    ["Drum 1 Send 1 Amount"] = 127, ["Drum 1 Send 2 Amount"] = 127, ["Drum 1 Pan"] = 127,
+    ["Drum 1 Vel to Level"] = 127, ["Drum 1 Length"] = 127, ["Drum 1 Pitch"] = 127, ["Drum 1 Tone"] = 127,
+    ["Drum 1 Vel to Tone"] = 127, ["Drum 2 Send 1 Amount"] = 127, ["Drum 2 Send 2 Amount"] = 127,
+    ["Drum 2 Pan"] = 127, ["Drum 2 Vel to Level"] = 127, ["Drum 2 Length"] = 127, ["Drum 2 Pitch"] = 127,
+    ["Drum 2 Tone"] = 127, ["Drum 2 Vel to Tone"] = 127, ["Drum 3 Send 1 Amount"] = 127,
+    ["Drum 3 Send 2 Amount"] = 127, ["Drum 3 Pan"] = 127, ["Drum 3 Vel to Level"] = 127, ["Drum 3 Length"] = 127,
+    ["Drum 3 Pitch"] = 127, ["Drum 3 Sample Start"] = 127, ["Drum 3 Vel to Sample Start"] = 127,
+    ["Drum 4 Send 1 Amount"] = 127, ["Drum 4 Send 2 Amount"] = 127, ["Drum 4 Pan"] = 127,
+    ["Drum 4 Vel to Level"] = 127, ["Drum 4 Length"] = 127, ["Drum 4 Pitch"] = 127, ["Drum 4 Sample Start"] = 127,
+    ["Drum 4 Vel to Sample Start"] = 127, ["Drum 5 Send 1 Amount"] = 127, ["Drum 5 Send 2 Amount"] = 127,
+    ["Drum 5 Pan"] = 127, ["Drum 5 Vel to Level"] = 127, ["Drum 5 Length"] = 127, ["Drum 5 Pitch"] = 127,
+    ["Drum 5 Sample Start"] = 127, ["Drum 5 Vel to Sample Start"] = 127, ["Drum 6 Send 1 Amount"] = 127,
+    ["Drum 6 Send 2 Amount"] = 127, ["Drum 6 Pan"] = 127, ["Drum 6 Vel to Level"] = 127, ["Drum 6 Length"] = 127,
+    ["Drum 6 Pitch"] = 127, ["Drum 6 Pitch Bend Amount"] = 127, ["Drum 6 Vel to Pitch Bend"] = 127,
+    ["Drum 7 Send 1 Amount"] = 127, ["Drum 7 Send 2 Amount"] = 127, ["Drum 7 Pan"] = 127,
+    ["Drum 7 Vel to Level"] = 127, ["Drum 7 Length"] = 127, ["Drum 7 Pitch"] = 127,
+    ["Drum 7 Pitch Bend Amount"] = 127, ["Drum 7 Vel to Pitch Bend"] = 127, ["Drum 8 Send 1 Amount"] = 127,
+    ["Drum 8 Send 2 Amount"] = 127, ["Drum 8 Pan"] = 127, ["Drum 8 Vel to Level"] = 127, ["Drum 8 Length"] = 127,
+    ["Drum 8 Pitch"] = 127, ["Drum 8 Sample Start"] = 127, ["Drum 8 Vel to Sample Start"] = 127,
+    ["Drum 9 Send 1 Amount"] = 127, ["Drum 9 Send 2 Amount"] = 127, ["Drum 9 Pan"] = 127,
+    ["Drum 9 Vel to Level"] = 127, ["Drum 9 Length"] = 127, ["Drum 9 Pitch"] = 127, ["Drum 9 Sample Start"] = 127,
+    ["Drum 9 Vel to Sample Start"] = 127, ["Drum 10 Send 1 Amount"] = 127, ["Drum 10 Send 2 Amount"] = 127,
+    ["Drum 10 Pan"] = 127, ["Drum 10 Vel to Level"] = 127, ["Drum 10 Length"] = 127, ["Drum 10 Pitch"] = 127,
+    ["Drum 10 Tone"] = 127, ["Drum 10 Vel to Tone"] = 127,
+  },
+  ["NN19"] = {
+    ["Filter Freq"] = 127, ["Filter Res"] = 127, ["Filter Mode"] = 4, ["Filter Env Amount"] = 127,
+    ["Filter Env Attack"] = 127, ["Filter Env Decay"] = 127, ["Filter Env Sustain"] = 127,
+    ["Filter Env Release"] = 127, ["Amp Env Attack"] = 127, ["Amp Env Decay"] = 127, ["Amp Env Sustain"] = 127,
+    ["Amp Env Release"] = 127, ["Filter Kbd Track"] = 127, ["Master Level"] = 127, ["Portamento"] = 127,
+    ["Polyphony"] = 98, ["Sample Start"] = 127, ["Osc Octave"] = 8, ["Stereo Spread"] = 127, ["Spread Mode"] = 2,
+    ["Osc Semitone"] = 12, ["LFO Rate"] = 127, ["LFO Amount"] = 127, ["Osc Env Amount"] = 127,
+    ["Osc Fine Tune"] = 100, ["LFO Wave"] = 5, ["LFO Dest"] = 2, ["Pitch Bend Range"] = 24, ["Mod Wheel"] = 127,
+    ["Filter Freq Ext Mod"] = 127, ["LFO Ext Mod"] = 127, ["Amp Ext Mod"] = 127, ["Ext Mod Select"] = 2,
+    ["Filter Freq Mod Wheel Amount"] = 127, ["Filter Res Mod Wheel Amount"] = 127,
+    ["Filter Decay Mod Wheel Amount"] = 127, ["Amp Mod Wheel Amount"] = 127, ["LFO Mod Wheel Amount"] = 127,
+    ["Filter Env Vel Amount"] = 127, ["Filter Decay Vel Amount"] = 127, ["Amp Vel Amount"] = 127,
+    ["Amp Attack Vel Amount"] = 127, ["Sample Start Vel Amount"] = 127,
+  },
+  ["Ring5"] = {
+    ["Freq"] = 4194304, ["Structure"] = 4194304, ["Brightness"] = 4194304, ["Damping"] = 4194304,
+    ["Position"] = 4194304, ["Model"] = 9, ["Polyphony"] = 3, ["Env Attack"] = 4194304, ["Env Decay"] = 4194304,
+    ["Env Depth"] = 4194304, ["Env Dest"] = 6, ["Volume"] = 4194304, ["LFO Rate"] = 4194304, ["LFO Depth"] = 4194304,
+    ["Bend Range"] = 24, ["MW Dest"] = 6, ["LFO Wave"] = 4, ["LFO Dest"] = 6, ["Mod Wheel"] = 127,
+    ["MW Amount"] = 4194304,
+  },
+  ["Multiplex"] = {
+    ["Pattern Select"] = 32, ["Steps"] = 32, ["Rate"] = 9, ["Shift"] = 32, ["Density"] = 200, ["Spread"] = 200,
+    ["Arp"] = 12, ["Vary"] = 100, ["Shuffle"] = 4194304, ["Nudge"] = 240, ["Length"] = 200, ["Velocity"] = 200,
+    ["Root Note"] = 11, ["Scale"] = 13, ["Gate Source"] = 2, ["Env Low"] = 120, ["Env High"] = 120,
+    ["Threshold"] = 60, ["Env Attack"] = 37, ["Env Release"] = 36,
+  },
+  ["Bassline"] = {
+    ["Playback Mode"] = 2, ["Pattern Select"] = 8, ["Octave"] = 4, ["Pattern 1 Note Range"] = 4,
+    ["Pattern 2 Note Range"] = 4, ["Pattern 3 Note Range"] = 4, ["Pattern 4 Note Range"] = 4,
+    ["Pattern 5 Note Range"] = 4, ["Pattern 6 Note Range"] = 4, ["Pattern 7 Note Range"] = 4,
+    ["Pattern 8 Note Range"] = 4, ["Pattern 1 OnBeat Velocity"] = 4194304, ["Pattern 1 OnBeat Source"] = 63,
+    ["Pattern 1 OffBeat Source"] = 63, ["Pattern 1 OffBeat Velocity"] = 4194304,
+    ["Pattern 1 OnBeat Note Length"] = 4194304, ["Pattern 1 Root Note"] = 128, ["Pattern 1 Minorness"] = 4,
+    ["Pattern 1 OffBeat Note Length"] = 4194304, ["Pattern 1 OnBeat Variator Shape"] = 17,
+    ["Pattern 1 OnBeat Variator Amount"] = 4194304, ["Pattern 1 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 1 OffBeat Variator Shape"] = 17, ["Pattern 1 Steps"] = 48, ["Pattern 1 Shift"] = 64,
+    ["Pattern 1 Rate"] = 10, ["Pattern 1 Shuffle"] = 128, ["Pattern 2 OnBeat Velocity"] = 4194304,
+    ["Pattern 2 OnBeat Source"] = 63, ["Pattern 2 OffBeat Source"] = 63, ["Pattern 2 OffBeat Velocity"] = 4194304,
+    ["Pattern 2 OnBeat Note Length"] = 4194304, ["Pattern 2 Root Note"] = 128, ["Pattern 2 Minorness"] = 4,
+    ["Pattern 2 OffBeat Note Length"] = 4194304, ["Pattern 2 OnBeat Variator Shape"] = 17,
+    ["Pattern 2 OnBeat Variator Amount"] = 4194304, ["Pattern 2 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 2 OffBeat Variator Shape"] = 17, ["Pattern 2 Steps"] = 48, ["Pattern 2 Shift"] = 64,
+    ["Pattern 2 Rate"] = 10, ["Pattern 2 Shuffle"] = 128, ["Pattern 3 OnBeat Velocity"] = 4194304,
+    ["Pattern 3 OnBeat Source"] = 63, ["Pattern 3 OffBeat Source"] = 63, ["Pattern 3 OffBeat Velocity"] = 4194304,
+    ["Pattern 3 OnBeat Note Length"] = 4194304, ["Pattern 3 Root Note"] = 128, ["Pattern 3 Minorness"] = 4,
+    ["Pattern 3 OffBeat Note Length"] = 4194304, ["Pattern 3 OnBeat Variator Shape"] = 17,
+    ["Pattern 3 OnBeat Variator Amount"] = 4194304, ["Pattern 3 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 3 OffBeat Variator Shape"] = 17, ["Pattern 3 Steps"] = 48, ["Pattern 3 Shift"] = 64,
+    ["Pattern 3 Rate"] = 10, ["Pattern 3 Shuffle"] = 128, ["Pattern 4 OnBeat Velocity"] = 4194304,
+    ["Pattern 4 OnBeat Source"] = 63, ["Pattern 4 OffBeat Source"] = 63, ["Pattern 4 OffBeat Velocity"] = 4194304,
+    ["Pattern 4 OnBeat Note Length"] = 4194304, ["Pattern 4 Root Note"] = 128, ["Pattern 4 Minorness"] = 4,
+    ["Pattern 4 OffBeat Note Length"] = 4194304, ["Pattern 4 OnBeat Variator Shape"] = 17,
+    ["Pattern 4 OnBeat Variator Amount"] = 4194304, ["Pattern 4 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 4 OffBeat Variator Shape"] = 17, ["Pattern 4 Steps"] = 48, ["Pattern 4 Shift"] = 64,
+    ["Pattern 4 Rate"] = 10, ["Pattern 4 Shuffle"] = 128, ["Pattern 5 OnBeat Velocity"] = 4194304,
+    ["Pattern 5 OnBeat Source"] = 63, ["Pattern 5 OffBeat Source"] = 63, ["Pattern 5 OffBeat Velocity"] = 4194304,
+    ["Pattern 5 OnBeat Note Length"] = 4194304, ["Pattern 5 Root Note"] = 128, ["Pattern 5 Minorness"] = 4,
+    ["Pattern 5 OffBeat Note Length"] = 4194304, ["Pattern 5 OnBeat Variator Shape"] = 17,
+    ["Pattern 5 OnBeat Variator Amount"] = 4194304, ["Pattern 5 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 5 OffBeat Variator Shape"] = 17, ["Pattern 5 Steps"] = 48, ["Pattern 5 Shift"] = 64,
+    ["Pattern 5 Rate"] = 10, ["Pattern 5 Shuffle"] = 128, ["Pattern 6 OnBeat Velocity"] = 4194304,
+    ["Pattern 6 OnBeat Source"] = 63, ["Pattern 6 OffBeat Source"] = 63, ["Pattern 6 OffBeat Velocity"] = 4194304,
+    ["Pattern 6 OnBeat Note Length"] = 4194304, ["Pattern 6 Root Note"] = 128, ["Pattern 6 Minorness"] = 4,
+    ["Pattern 6 OffBeat Note Length"] = 4194304, ["Pattern 6 OnBeat Variator Shape"] = 17,
+    ["Pattern 6 OnBeat Variator Amount"] = 4194304, ["Pattern 6 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 6 OffBeat Variator Shape"] = 17, ["Pattern 6 Steps"] = 48, ["Pattern 6 Shift"] = 64,
+    ["Pattern 6 Rate"] = 10, ["Pattern 6 Shuffle"] = 128, ["Pattern 7 OnBeat Velocity"] = 4194304,
+    ["Pattern 7 OnBeat Source"] = 63, ["Pattern 7 OffBeat Source"] = 63, ["Pattern 7 OffBeat Velocity"] = 4194304,
+    ["Pattern 7 OnBeat Note Length"] = 4194304, ["Pattern 7 Root Note"] = 128, ["Pattern 7 Minorness"] = 4,
+    ["Pattern 7 OffBeat Note Length"] = 4194304, ["Pattern 7 OnBeat Variator Shape"] = 17,
+    ["Pattern 7 OnBeat Variator Amount"] = 4194304, ["Pattern 7 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 7 OffBeat Variator Shape"] = 17, ["Pattern 7 Steps"] = 48, ["Pattern 7 Shift"] = 64,
+    ["Pattern 7 Rate"] = 10, ["Pattern 7 Shuffle"] = 128, ["Pattern 8 OnBeat Velocity"] = 4194304,
+    ["Pattern 8 OnBeat Source"] = 63, ["Pattern 8 OffBeat Source"] = 63, ["Pattern 8 OffBeat Velocity"] = 4194304,
+    ["Pattern 8 OnBeat Note Length"] = 4194304, ["Pattern 8 Root Note"] = 128, ["Pattern 8 Minorness"] = 4,
+    ["Pattern 8 OffBeat Note Length"] = 4194304, ["Pattern 8 OnBeat Variator Shape"] = 17,
+    ["Pattern 8 OnBeat Variator Amount"] = 4194304, ["Pattern 8 OffBeat Variator Amount"] = 4194304,
+    ["Pattern 8 OffBeat Variator Shape"] = 17, ["Pattern 8 Steps"] = 48, ["Pattern 8 Shift"] = 64,
+    ["Pattern 8 Rate"] = 10, ["Pattern 8 Shuffle"] = 128,
+  },
+  ["ChordSeq"] = {
+    ["Pattern Select"] = 8, ["Octave Shift"] = 4, ["P1 Velocity Adjust"] = 4194304,
+    ["P1 Humanize Velocity"] = 4194304, ["P1 Humanize Timing"] = 4194304, ["P1 Remove Bass Below Note"] = 127,
+    ["P2 Velocity Adjust"] = 4194304, ["P2 Humanize Velocity"] = 4194304, ["P2 Humanize Timing"] = 4194304,
+    ["P2 Remove Bass Below Note"] = 127, ["P3 Velocity Adjust"] = 4194304, ["P3 Humanize Velocity"] = 4194304,
+    ["P3 Humanize Timing"] = 4194304, ["P3 Remove Bass Below Note"] = 127, ["P4 Velocity Adjust"] = 4194304,
+    ["P4 Humanize Velocity"] = 4194304, ["P4 Humanize Timing"] = 4194304, ["P4 Remove Bass Below Note"] = 127,
+    ["P5 Velocity Adjust"] = 4194304, ["P5 Humanize Velocity"] = 4194304, ["P5 Humanize Timing"] = 4194304,
+    ["P5 Remove Bass Below Note"] = 127, ["P6 Velocity Adjust"] = 4194304, ["P6 Humanize Velocity"] = 4194304,
+    ["P6 Humanize Timing"] = 4194304, ["P6 Remove Bass Below Note"] = 127, ["P7 Velocity Adjust"] = 4194304,
+    ["P7 Humanize Velocity"] = 4194304, ["P7 Humanize Timing"] = 4194304, ["P7 Remove Bass Below Note"] = 127,
+    ["P8 Velocity Adjust"] = 4194304, ["P8 Humanize Velocity"] = 4194304, ["P8 Humanize Timing"] = 4194304,
+    ["P8 Remove Bass Below Note"] = 127,
+  },
+  ["DualArp"] = {
+    ["Rate 1"] = 20, ["Octaves 1"] = 3, ["Direction 1"] = 3, ["Arp Steps 1"] = 16, ["Shift Step 1"] = 32,
+    ["Transpose 1"] = 48, ["Gate Length 1"] = 4194304, ["Pattern Select"] = 8, ["Rate 2"] = 20, ["Octaves 2"] = 3,
+    ["Direction 2"] = 3, ["Arp Steps 2"] = 16, ["Shift Step 2"] = 32, ["Transpose 2"] = 48,
+    ["Gate Length 2"] = 4194304, ["Low Key 1"] = 127, ["High Key 1"] = 127, ["Low Key 2"] = 127, ["High Key 2"] = 127,
+  },
+  ["Euclid"] = {
+    ["Steps"] = 31, ["Low Key"] = 127, ["High Key"] = 127, ["Density"] = 4194304, ["Offset"] = 32, ["Rate"] = 6,
+    ["Shuffle"] = 4194304, ["Slide"] = 240, ["Note Length"] = 4194304, ["Velocity"] = 4194304,
+    ["Velocity 01"] = 4194304, ["Velocity 02"] = 4194304, ["Velocity 03"] = 4194304, ["Velocity 04"] = 4194304,
+    ["Velocity 05"] = 4194304, ["Velocity 06"] = 4194304, ["Velocity 07"] = 4194304, ["Velocity 08"] = 4194304,
+    ["Velocity 09"] = 4194304, ["Velocity 10"] = 4194304, ["Velocity 11"] = 4194304, ["Velocity 12"] = 4194304,
+    ["Velocity 13"] = 4194304, ["Velocity 14"] = 4194304, ["Velocity 15"] = 4194304, ["Velocity 16"] = 4194304,
+    ["Velocity 17"] = 4194304, ["Velocity 18"] = 4194304, ["Velocity 19"] = 4194304, ["Velocity 20"] = 4194304,
+    ["Velocity 21"] = 4194304, ["Velocity 22"] = 4194304, ["Velocity 23"] = 4194304, ["Velocity 24"] = 4194304,
+    ["Velocity 25"] = 4194304, ["Velocity 26"] = 4194304, ["Velocity 27"] = 4194304, ["Velocity 28"] = 4194304,
+    ["Velocity 29"] = 4194304, ["Velocity 30"] = 4194304, ["Velocity 31"] = 4194304, ["Velocity 32"] = 4194304,
+  },
+  ["DrumSeq"] = {
+    ["Pattern Select"] = 8, ["Key1"] = 127, ["Key2"] = 127, ["Key3"] = 127, ["Key4"] = 127, ["Key5"] = 127,
+    ["Key6"] = 127, ["Key7"] = 127, ["Key8"] = 127, ["Shuffle 1"] = 128, ["Shuffle 2"] = 128, ["Shuffle 3"] = 128,
+    ["Shuffle 4"] = 128, ["Reset 1"] = 128, ["Reset 2"] = 128, ["Reset 3"] = 128, ["Reset 4"] = 128,
+    ["Shuffle 5"] = 128, ["Shuffle 6"] = 128, ["Shuffle 7"] = 128, ["Shuffle 8"] = 128, ["Reset 5"] = 128,
+    ["Reset 6"] = 128, ["Reset 7"] = 128, ["Reset 8"] = 128,
+  },
+  ["Matrix"] = {
+    ["Pattern Select"] = 32, ["Resolution"] = 8, ["Bank Select"] = 3,
+  },
+  ["Sidechain"] = {
+    ["Effect Mode"] = 2, ["Attack Shape"] = 4194304, ["Slide"] = 4194304, ["Release Shape"] = 4194304, ["Rate"] = 15,
+    ["Attack Time"] = 4194304, ["Hold Time"] = 4194304, ["Release Time"] = 4194304, ["Ducking Amount"] = 4194304,
+    ["Trig Threshold"] = 4194304, ["Trig MIDI Note"] = 127, ["Master Volume"] = 4194304, ["Sidechain Gain"] = 4194304,
+    ["Sidechain Lo Cut"] = 4194304, ["Sidechain Hi Cut"] = 4194304, ["Sidechain Threshold"] = 4194304,
+    ["Sidechain Attack"] = 4194304, ["Sidechain Release"] = 4194304, ["Ratio"] = 4194304,
+    ["X-Over Frequency"] = 4194304,
+  },
+  ["Bead5"] = {
+    ["Feedback"] = 4194304, ["Time"] = 4194304, ["Size"] = 4194304, ["Density"] = 4194304, ["Shape"] = 4194304,
+    ["Pitch"] = 4194304, ["Dry/Wet"] = 4194304, ["Reverb"] = 4194304, ["Input Gain"] = 4194304, ["Level"] = 4194304,
+    ["Synth Bank"] = 11, ["Quality"] = 3, ["Sync Division"] = 5, ["Time Amount"] = 4194304, ["Size Amount"] = 4194304,
+    ["Shape Amount"] = 4194304, ["Pitch Amount"] = 4194304,
+  },
+  ["Screenprint"] = {
+    ["Density"] = 100, ["Feel"] = 150, ["Dynamics"] = 150, ["Nudge"] = 60, ["Pattern"] = 7, ["Fill"] = 6,
+    ["Fill Amount"] = 100, ["Gate Amount"] = 100, ["Mutate"] = 100, ["Morph X"] = 100, ["Morph Y"] = 100, ["Kit"] = 3,
+    ["Morph Kick Density"] = 100, ["Morph Snare Density"] = 100, ["Morph Closed Hat Density"] = 100,
+    ["Morph Open Hat Density"] = 100, ["Morph Perc Density"] = 100, ["Morph Clap Density"] = 100,
+    ["Morph Cymbal Density"] = 100, ["Morph Low Perc Density"] = 100, ["Morph Spread"] = 10, ["Kick Density 1"] = 100,
+    ["Snare Density 1"] = 100, ["Closed Hat Density 1"] = 100, ["Open Hat Density 1"] = 100, ["Perc Density 1"] = 100,
+    ["Clap Density 1"] = 100, ["Cymbal Density 1"] = 100, ["Low Perc Density 1"] = 100, ["Bars 1"] = 3,
+    ["Tempo 1"] = 2, ["Rotate 1"] = 30, ["Spread 1"] = 10, ["Shuffle 1"] = 51, ["Kick Density 2"] = 100,
+    ["Snare Density 2"] = 100, ["Closed Hat Density 2"] = 100, ["Open Hat Density 2"] = 100, ["Perc Density 2"] = 100,
+    ["Clap Density 2"] = 100, ["Cymbal Density 2"] = 100, ["Low Perc Density 2"] = 100, ["Bars 2"] = 3,
+    ["Tempo 2"] = 2, ["Rotate 2"] = 30, ["Spread 2"] = 10, ["Shuffle 2"] = 51, ["Kick Density 3"] = 100,
+    ["Snare Density 3"] = 100, ["Closed Hat Density 3"] = 100, ["Open Hat Density 3"] = 100, ["Perc Density 3"] = 100,
+    ["Clap Density 3"] = 100, ["Cymbal Density 3"] = 100, ["Low Perc Density 3"] = 100, ["Bars 3"] = 3,
+    ["Tempo 3"] = 2, ["Rotate 3"] = 30, ["Spread 3"] = 10, ["Shuffle 3"] = 51, ["Kick Density 4"] = 100,
+    ["Snare Density 4"] = 100, ["Closed Hat Density 4"] = 100, ["Open Hat Density 4"] = 100, ["Perc Density 4"] = 100,
+    ["Clap Density 4"] = 100, ["Cymbal Density 4"] = 100, ["Low Perc Density 4"] = 100, ["Bars 4"] = 3,
+    ["Tempo 4"] = 2, ["Rotate 4"] = 30, ["Spread 4"] = 10, ["Shuffle 4"] = 51, ["Kick Density 5"] = 100,
+    ["Snare Density 5"] = 100, ["Closed Hat Density 5"] = 100, ["Open Hat Density 5"] = 100, ["Perc Density 5"] = 100,
+    ["Clap Density 5"] = 100, ["Cymbal Density 5"] = 100, ["Low Perc Density 5"] = 100, ["Bars 5"] = 3,
+    ["Tempo 5"] = 2, ["Rotate 5"] = 30, ["Spread 5"] = 10, ["Shuffle 5"] = 51, ["Kick Density 6"] = 100,
+    ["Snare Density 6"] = 100, ["Closed Hat Density 6"] = 100, ["Open Hat Density 6"] = 100, ["Perc Density 6"] = 100,
+    ["Clap Density 6"] = 100, ["Cymbal Density 6"] = 100, ["Low Perc Density 6"] = 100, ["Bars 6"] = 3,
+    ["Tempo 6"] = 2, ["Rotate 6"] = 30, ["Spread 6"] = 10, ["Shuffle 6"] = 51, ["Kick Density 7"] = 100,
+    ["Snare Density 7"] = 100, ["Closed Hat Density 7"] = 100, ["Open Hat Density 7"] = 100, ["Perc Density 7"] = 100,
+    ["Clap Density 7"] = 100, ["Cymbal Density 7"] = 100, ["Low Perc Density 7"] = 100, ["Bars 7"] = 3,
+    ["Tempo 7"] = 2, ["Rotate 7"] = 30, ["Spread 7"] = 10, ["Shuffle 7"] = 51, ["Kick Density 8"] = 100,
+    ["Snare Density 8"] = 100, ["Closed Hat Density 8"] = 100, ["Open Hat Density 8"] = 100, ["Perc Density 8"] = 100,
+    ["Clap Density 8"] = 100, ["Cymbal Density 8"] = 100, ["Low Perc Density 8"] = 100, ["Bars 8"] = 3,
+    ["Tempo 8"] = 2, ["Rotate 8"] = 30, ["Spread 8"] = 10, ["Shuffle 8"] = 51,
+  },
+  ["Klang"] = {
+    ["Instrument"] = 9, ["Master_Volume"] = 4194304, ["SampleStart"] = 4194304, ["Octave"] = 4, ["Semitune"] = 24,
+    ["Finetune"] = 4194304, ["Filter_Cutoff"] = 4194304, ["Filter_Reso"] = 4194304, ["Filter_Env"] = 4194304,
+    ["Filter_Type"] = 3, ["Filter_Velocity"] = 4194304, ["Filter_KeyFollow"] = 4194304, ["Amp_Velocity"] = 4194304,
+    ["Filter_Attack"] = 4194304, ["Filter_Decay"] = 4194304, ["Filter_Sustain"] = 4194304,
+    ["Filter_Release"] = 4194304, ["Amp_Attack"] = 4194304, ["Amp_Decay"] = 4194304, ["Amp_Sustain"] = 4194304,
+    ["Amp_Release"] = 4194304, ["Mod Wheel to Sample Start"] = 4194304, ["Mod Wheel to Filter Cutoff"] = 4194304,
+    ["Mod Wheel to Amp Level"] = 4194304, ["Pitch_Bend_Range"] = 12, ["Delay_Time"] = 4194304,
+    ["Delay_Feedback"] = 4194304, ["Reverb_Time"] = 4194304, ["Reverb_PreDelay"] = 4194304,
+    ["Synced_Delay_Time"] = 11, ["Reverb_HighDamp"] = 4194304, ["Reverb_LowDamp"] = 4194304, ["Delay_Damp"] = 4194304,
+    ["Delay Amount"] = 4194304, ["Reverb Amount"] = 4194304,
+  },
+  ["RandomTool"] = {
+    ["Conditional Steps"] = 6, ["Conditional Reset"] = 3, ["Probability"] = 4194304,
+    ["Random Chance (Synced)"] = 4194304, ["Random Pitch Mode"] = 4, ["Random Octaves"] = 7,
+    ["Random Semitones"] = 126, ["Random Pitch Chance"] = 4194304, ["Random Velocity Mode"] = 2,
+    ["Random Velocity Offset"] = 126, ["Random Velocity Chance"] = 4194304, ["Random Length Chance"] = 4194304,
+    ["Pattern Select"] = 8, ["Random Pitch Min"] = 127, ["Random Pitch Max"] = 127, ["Random Pitch Set To"] = 127,
+    ["Random Velocity Min"] = 126, ["Random Velocity Max"] = 126, ["Random Velocity Set To"] = 126,
+    ["Random Length Min"] = 12, ["Random Length Max"] = 12, ["Random Length Set To"] = 12,
+  },
+  ["ScalesChords"] = {
+    ["Key"] = 11, ["Scale"] = 13, ["Notes"] = 4, ["Inversion"] = 4,
+  },
+  ["PolyStep"] = {
+    ["Midi Transpose"] = 2, ["Pattern Select"] = 8, ["P1 Key"] = 11, ["P1 Scale"] = 20, ["P1 Auto Switch"] = 4,
+    ["P2 Key"] = 11, ["P2 Scale"] = 20, ["P2 Auto Switch"] = 4, ["P3 Key"] = 11, ["P3 Scale"] = 20,
+    ["P3 Auto Switch"] = 4, ["P4 Key"] = 11, ["P4 Scale"] = 20, ["P4 Auto Switch"] = 4, ["P5 Key"] = 11,
+    ["P5 Scale"] = 20, ["P5 Auto Switch"] = 4, ["P6 Key"] = 11, ["P6 Scale"] = 20, ["P6 Auto Switch"] = 4,
+    ["P7 Key"] = 11, ["P7 Scale"] = 20, ["P7 Auto Switch"] = 4, ["P8 Key"] = 11, ["P8 Scale"] = 20,
+    ["P8 Auto Switch"] = 4,
+  },
+  ["NoteEcho"] = {
+    ["Step Length Free"] = 4194304, ["Step Length Synced"] = 16, ["Velocity"] = 4194304, ["Pitch"] = 24,
+    ["Repeats"] = 16,
+  },
+  ["NoteTool"] = {
+    ["Low Key"] = 127, ["High Key"] = 127, ["Low Velocity"] = 126, ["High Velocity"] = 126, ["Pitch Offset"] = 48,
+    ["Fixed Pitch"] = 127, ["Octave Offset"] = 6, ["Velocity Offset"] = 254, ["Fixed Velocity"] = 126,
+    ["Scale Velocity"] = 4194304, ["Velocity Adjust Mode"] = 2, ["Note Length"] = 12, ["Max Notes"] = 15,
+    ["Routing Mode"] = 2, ["Pattern Select"] = 8, ["Velocity Curve P1 Y"] = 4194304,
+    ["Velocity Curve P1 Shape"] = 4194304, ["Velocity Curve P2 X"] = 4194304, ["Velocity Curve P2 Y"] = 4194304,
+    ["Velocity Curve P2 Shape"] = 4194304, ["Velocity Curve P3 Y"] = 4194304, ["Note Length Mode"] = 2,
+    ["Restrict Poly Prio"] = 3, ["Hold Mode"] = 2,
+  },
+  ["Rytmik"] = {
+    ["Delay_Time"] = 12, ["Delay_Feedback"] = 4194304, ["Master_Delay"] = 4194304, ["Master_Pitch"] = 4194304,
+    ["Reverb_Decay"] = 4194304, ["Reverb_LoCut"] = 4194304, ["Reverb_HiCut"] = 4194304, ["Master_Reverb"] = 4194304,
+    ["Compressor_Threshold"] = 4194304, ["Compressor_Ratio"] = 4194304, ["Master_Volume"] = 4194304,
+    ["Master_Filter"] = 4194304, ["Master_Decay"] = 4194304, ["Master_Distortion"] = 4194304,
+    ["Drum_1_Delay_Amount"] = 4194304, ["Drum_2_Delay_Amount"] = 4194304, ["Drum_3_Delay_Amount"] = 4194304,
+    ["Drum_4_Delay_Amount"] = 4194304, ["Drum_1_Reverb_Amount"] = 4194304, ["Drum_2_Reverb_Amount"] = 4194304,
+    ["Drum_3_Reverb_Amount"] = 4194304, ["Drum_4_Reverb_Amount"] = 4194304, ["Drum_1_Volume"] = 4194304,
+    ["Drum_2_Volume"] = 4194304, ["Drum_3_Volume"] = 4194304, ["Drum_4_Volume"] = 4194304, ["Drum_1_Pan"] = 4194304,
+    ["Drum_2_Pan"] = 4194304, ["Drum_3_Pan"] = 4194304, ["Drum_4_Pan"] = 4194304, ["Drum_5_Delay_Amount"] = 4194304,
+    ["Drum_6_Delay_Amount"] = 4194304, ["Drum_7_Delay_Amount"] = 4194304, ["Drum_8_Delay_Amount"] = 4194304,
+    ["Drum_5_Reverb_Amount"] = 4194304, ["Drum_6_Reverb_Amount"] = 4194304, ["Drum_7_Reverb_Amount"] = 4194304,
+    ["Drum_8_Reverb_Amount"] = 4194304, ["Drum_5_Volume"] = 4194304, ["Drum_6_Volume"] = 4194304,
+    ["Drum_7_Volume"] = 4194304, ["Drum_8_Volume"] = 4194304, ["Drum_5_Pan"] = 4194304, ["Drum_6_Pan"] = 4194304,
+    ["Drum_7_Pan"] = 4194304, ["Drum_8_Pan"] = 4194304, ["Drum_1_Pitch"] = 4194304, ["Drum_2_Pitch"] = 4194304,
+    ["Drum_3_Pitch"] = 4194304, ["Drum_4_Pitch"] = 4194304, ["Drum_1_End"] = 4194304, ["Drum_2_End"] = 4194304,
+    ["Drum_3_End"] = 4194304, ["Drum_4_End"] = 4194304, ["Drum_1_Release"] = 4194304, ["Drum_2_Release"] = 4194304,
+    ["Drum_3_Release"] = 4194304, ["Drum_4_Release"] = 4194304, ["Drum_1_Dist_Drive"] = 4194304,
+    ["Drum_2_Dist_Drive"] = 4194304, ["Drum_3_Dist_Drive"] = 4194304, ["Drum_4_Dist_Drive"] = 4194304,
+    ["Drum_5_Pitch"] = 4194304, ["Drum_6_Pitch"] = 4194304, ["Drum_7_Pitch"] = 4194304, ["Drum_8_Pitch"] = 4194304,
+    ["Drum_5_End"] = 4194304, ["Drum_6_End"] = 4194304, ["Drum_7_End"] = 4194304, ["Drum_8_End"] = 4194304,
+    ["Drum_5_Release"] = 4194304, ["Drum_6_Release"] = 4194304, ["Drum_7_Release"] = 4194304,
+    ["Drum_8_Release"] = 4194304, ["Drum_5_Dist_Drive"] = 4194304, ["Drum_6_Dist_Drive"] = 4194304,
+    ["Drum_7_Dist_Drive"] = 4194304, ["Drum_8_Dist_Drive"] = 4194304, ["Drum_1_Lo_Cut_Freq"] = 4194304,
+    ["Drum_2_Lo_Cut_Freq"] = 4194304, ["Drum_3_Lo_Cut_Freq"] = 4194304, ["Drum_4_Lo_Cut_Freq"] = 4194304,
+    ["Drum_1_Hi_Cut_Freq"] = 4194304, ["Drum_2_Hi_Cut_Freq"] = 4194304, ["Drum_3_Hi_Cut_Freq"] = 4194304,
+    ["Drum_4_Hi_Cut_Freq"] = 4194304, ["Drum_5_Lo_Cut_Freq"] = 4194304, ["Drum_6_Lo_Cut_Freq"] = 4194304,
+    ["Drum_7_Lo_Cut_Freq"] = 4194304, ["Drum_8_Lo_Cut_Freq"] = 4194304, ["Drum_5_Hi_Cut_Freq"] = 4194304,
+    ["Drum_6_Hi_Cut_Freq"] = 4194304, ["Drum_7_Hi_Cut_Freq"] = 4194304, ["Drum_8_Hi_Cut_Freq"] = 4194304,
+  },
+  ["MIDIOut"] = {
+    ["Pitch Bend"] = 16383, ["Program Change"] = 127, ["MIDI Channel"] = 15, ["Aftertouch"] = 127,
+    ["CV Scale 1"] = 127, ["CC Assignment"] = 119, ["CV Scale 2"] = 127, ["CC Assignment 2"] = 119,
+    ["CV Scale 3"] = 127, ["CC Assignment 3"] = 119, ["CV Scale 4"] = 127, ["CC Assignment 4"] = 119,
+    ["CV Scale 5"] = 127, ["CC Assignment 5"] = 119, ["CV Scale 6"] = 127, ["CC Assignment 6"] = 119,
+    ["CV Scale 7"] = 127, ["CC Assignment 7"] = 119, ["CV Scale 8"] = 127, ["CC Assignment 8"] = 119, ["CC 0"] = 127,
+    ["CC 1"] = 127, ["CC 2"] = 127, ["CC 3"] = 127, ["CC 4"] = 127, ["CC 5"] = 127, ["CC 6"] = 127, ["CC 7"] = 127,
+    ["CC 8"] = 127, ["CC 9"] = 127, ["CC 10"] = 127, ["CC 11"] = 127, ["CC 12"] = 127, ["CC 13"] = 127,
+    ["CC 14"] = 127, ["CC 15"] = 127, ["CC 16"] = 127, ["CC 17"] = 127, ["CC 18"] = 127, ["CC 19"] = 127,
+    ["CC 20"] = 127, ["CC 21"] = 127, ["CC 22"] = 127, ["CC 23"] = 127, ["CC 24"] = 127, ["CC 25"] = 127,
+    ["CC 26"] = 127, ["CC 27"] = 127, ["CC 28"] = 127, ["CC 29"] = 127, ["CC 30"] = 127, ["CC 31"] = 127,
+    ["CC 32"] = 127, ["CC 33"] = 127, ["CC 34"] = 127, ["CC 35"] = 127, ["CC 36"] = 127, ["CC 37"] = 127,
+    ["CC 38"] = 127, ["CC 39"] = 127, ["CC 40"] = 127, ["CC 41"] = 127, ["CC 42"] = 127, ["CC 43"] = 127,
+    ["CC 44"] = 127, ["CC 45"] = 127, ["CC 46"] = 127, ["CC 47"] = 127, ["CC 48"] = 127, ["CC 49"] = 127,
+    ["CC 50"] = 127, ["CC 51"] = 127, ["CC 52"] = 127, ["CC 53"] = 127, ["CC 54"] = 127, ["CC 55"] = 127,
+    ["CC 56"] = 127, ["CC 57"] = 127, ["CC 58"] = 127, ["CC 59"] = 127, ["CC 60"] = 127, ["CC 61"] = 127,
+    ["CC 62"] = 127, ["CC 63"] = 127, ["CC 64"] = 127, ["CC 65"] = 127, ["CC 66"] = 127, ["CC 67"] = 127,
+    ["CC 68"] = 127, ["CC 69"] = 127, ["CC 70"] = 127, ["CC 71"] = 127, ["CC 72"] = 127, ["CC 73"] = 127,
+    ["CC 74"] = 127, ["CC 75"] = 127, ["CC 76"] = 127, ["CC 77"] = 127, ["CC 78"] = 127, ["CC 79"] = 127,
+    ["CC 80"] = 127, ["CC 81"] = 127, ["CC 82"] = 127, ["CC 83"] = 127, ["CC 84"] = 127, ["CC 85"] = 127,
+    ["CC 86"] = 127, ["CC 87"] = 127, ["CC 88"] = 127, ["CC 89"] = 127, ["CC 90"] = 127, ["CC 91"] = 127,
+    ["CC 92"] = 127, ["CC 93"] = 127, ["CC 94"] = 127, ["CC 95"] = 127, ["CC 96"] = 127, ["CC 97"] = 127,
+    ["CC 98"] = 127, ["CC 99"] = 127, ["CC 100"] = 127, ["CC 101"] = 127, ["CC 102"] = 127, ["CC 103"] = 127,
+    ["CC 104"] = 127, ["CC 105"] = 127, ["CC 106"] = 127, ["CC 107"] = 127, ["CC 108"] = 127, ["CC 109"] = 127,
+    ["CC 110"] = 127, ["CC 111"] = 127, ["CC 112"] = 127, ["CC 113"] = 127, ["CC 114"] = 127, ["CC 115"] = 127,
+    ["CC 116"] = 127, ["CC 117"] = 127, ["CC 118"] = 127, ["CC 119"] = 127,
+  },
+  ["GainTool"] = {
+    ["Input Mode"] = 2, ["Gain"] = 4194304, ["Main Mix Gain"] = 4194304, ["Aux Mix Gain"] = 4194304,
+    ["Main X-Fade Gain"] = 4194304, ["X-Fade"] = 4194304, ["Aux X-Fade Gain"] = 4194304, ["Output Mode"] = 2,
+    ["Width"] = 4194304, ["Pan"] = 4194304, ["Route"] = 4194304, ["Pan Left"] = 4194304, ["Pan Right"] = 4194304,
+  },
+  ["Pulsar"] = {
+    ["LFO1 Rate Free"] = 4194304, ["LFO1 Waveform"] = 8, ["LFO1 Level"] = 4194304, ["LFO2 to LFO1 Rate"] = 4194304,
+    ["LFO1 Phase"] = 4194304, ["LFO1 Shuffle"] = 4194304, ["LFO1 Lag"] = 4194304, ["LFO2 to LFO1 Level"] = 4194304,
+    ["LFO2 Rate Free"] = 4194304, ["LFO2 Waveform"] = 8, ["LFO2 Level"] = 4194304, ["LFO2 Phase"] = 4194304,
+    ["LFO2 Shuffle"] = 4194304, ["LFO2 Lag"] = 4194304, ["Attack"] = 4194304, ["Release"] = 4194304,
+    ["Keyboard Track"] = 4194304, ["LFO1 Env Rate"] = 4194304, ["LFO1 Env Level"] = 4194304,
+    ["LFO2 Env Rate"] = 4194304, ["LFO2 Env Level"] = 4194304, ["LFO1 Rate Synced"] = 17, ["LFO2 Rate Synced"] = 17,
+  },
+  ["Mixer142"] = {
+    ["Channel 1 Level"] = 127, ["Channel 2 Level"] = 127, ["Channel 3 Level"] = 127, ["Channel 4 Level"] = 127,
+    ["Channel 5 Level"] = 127, ["Channel 6 Level"] = 127, ["Channel 7 Level"] = 127, ["Channel 8 Level"] = 127,
+    ["Channel 9 Level"] = 127, ["Channel 10 Level"] = 127, ["Channel 11 Level"] = 127, ["Channel 12 Level"] = 127,
+    ["Channel 13 Level"] = 127, ["Channel 14 Level"] = 127, ["Master Level"] = 127, ["Channel 1 Pan"] = 127,
+    ["Channel 2 Pan"] = 127, ["Channel 3 Pan"] = 127, ["Channel 4 Pan"] = 127, ["Channel 5 Pan"] = 127,
+    ["Channel 6 Pan"] = 127, ["Channel 7 Pan"] = 127, ["Channel 8 Pan"] = 127, ["Channel 9 Pan"] = 127,
+    ["Channel 10 Pan"] = 127, ["Channel 11 Pan"] = 127, ["Channel 12 Pan"] = 127, ["Channel 13 Pan"] = 127,
+    ["Channel 14 Pan"] = 127, ["Channel 1 Bass Amount"] = 127, ["Channel 2 Bass Amount"] = 127,
+    ["Channel 3 Bass Amount"] = 127, ["Channel 4 Bass Amount"] = 127, ["Channel 5 Bass Amount"] = 127,
+    ["Channel 6 Bass Amount"] = 127, ["Channel 7 Bass Amount"] = 127, ["Channel 8 Bass Amount"] = 127,
+    ["Channel 9 Bass Amount"] = 127, ["Channel 10 Bass Amount"] = 127, ["Channel 11 Bass Amount"] = 127,
+    ["Channel 12 Bass Amount"] = 127, ["Channel 13 Bass Amount"] = 127, ["Channel 14 Bass Amount"] = 127,
+    ["Channel 1 Treble Amount"] = 127, ["Channel 2 Treble Amount"] = 127, ["Channel 3 Treble Amount"] = 127,
+    ["Channel 4 Treble Amount"] = 127, ["Channel 5 Treble Amount"] = 127, ["Channel 6 Treble Amount"] = 127,
+    ["Channel 7 Treble Amount"] = 127, ["Channel 8 Treble Amount"] = 127, ["Channel 9 Treble Amount"] = 127,
+    ["Channel 10 Treble Amount"] = 127, ["Channel 11 Treble Amount"] = 127, ["Channel 12 Treble Amount"] = 127,
+    ["Channel 13 Treble Amount"] = 127, ["Channel 14 Treble Amount"] = 127, ["Channel 1 Aux 1 Send"] = 127,
+    ["Channel 2 Aux 1 Send"] = 127, ["Channel 3 Aux 1 Send"] = 127, ["Channel 4 Aux 1 Send"] = 127,
+    ["Channel 5 Aux 1 Send"] = 127, ["Channel 6 Aux 1 Send"] = 127, ["Channel 7 Aux 1 Send"] = 127,
+    ["Channel 8 Aux 1 Send"] = 127, ["Channel 9 Aux 1 Send"] = 127, ["Channel 10 Aux 1 Send"] = 127,
+    ["Channel 11 Aux 1 Send"] = 127, ["Channel 12 Aux 1 Send"] = 127, ["Channel 13 Aux 1 Send"] = 127,
+    ["Channel 14 Aux 1 Send"] = 127, ["Aux 1 Return Level"] = 127, ["Channel 1 Aux 2 Send"] = 127,
+    ["Channel 2 Aux 2 Send"] = 127, ["Channel 3 Aux 2 Send"] = 127, ["Channel 4 Aux 2 Send"] = 127,
+    ["Channel 5 Aux 2 Send"] = 127, ["Channel 6 Aux 2 Send"] = 127, ["Channel 7 Aux 2 Send"] = 127,
+    ["Channel 8 Aux 2 Send"] = 127, ["Channel 9 Aux 2 Send"] = 127, ["Channel 10 Aux 2 Send"] = 127,
+    ["Channel 11 Aux 2 Send"] = 127, ["Channel 12 Aux 2 Send"] = 127, ["Channel 13 Aux 2 Send"] = 127,
+    ["Channel 14 Aux 2 Send"] = 127, ["Aux 2 Return Level"] = 127, ["Channel 1 Aux 3 Send"] = 127,
+    ["Channel 2 Aux 3 Send"] = 127, ["Channel 3 Aux 3 Send"] = 127, ["Channel 4 Aux 3 Send"] = 127,
+    ["Channel 5 Aux 3 Send"] = 127, ["Channel 6 Aux 3 Send"] = 127, ["Channel 7 Aux 3 Send"] = 127,
+    ["Channel 8 Aux 3 Send"] = 127, ["Channel 9 Aux 3 Send"] = 127, ["Channel 10 Aux 3 Send"] = 127,
+    ["Channel 11 Aux 3 Send"] = 127, ["Channel 12 Aux 3 Send"] = 127, ["Channel 13 Aux 3 Send"] = 127,
+    ["Channel 14 Aux 3 Send"] = 127, ["Aux 3 Return Level"] = 127, ["Channel 1 Aux 4 Send"] = 127,
+    ["Channel 2 Aux 4 Send"] = 127, ["Channel 3 Aux 4 Send"] = 127, ["Channel 4 Aux 4 Send"] = 127,
+    ["Channel 5 Aux 4 Send"] = 127, ["Channel 6 Aux 4 Send"] = 127, ["Channel 7 Aux 4 Send"] = 127,
+    ["Channel 8 Aux 4 Send"] = 127, ["Channel 9 Aux 4 Send"] = 127, ["Channel 10 Aux 4 Send"] = 127,
+    ["Channel 11 Aux 4 Send"] = 127, ["Channel 12 Aux 4 Send"] = 127, ["Channel 13 Aux 4 Send"] = 127,
+    ["Channel 14 Aux 4 Send"] = 127, ["Aux 4 Return Level"] = 127,
+  },
+  ["RV7000"] = {
+    ["Decay"] = 127, ["HF Damp"] = 127, ["Hi EQ"] = 127, ["Dry/Wet"] = 127, ["Soft Knob 1"] = 16383,
+    ["Soft Knob 2"] = 16383, ["Soft Knob 3"] = 16383, ["Soft Knob 4"] = 16383, ["Soft Knob 5"] = 16383,
+    ["Soft Knob 6"] = 16383, ["Soft Knob 7"] = 16383, ["Soft Knob 8"] = 16383, ["Edit Mode"] = 2,
+  },
+  ["Scream4"] = {
+    ["Damage Control"] = 127, ["Damage Type"] = 9, ["Parameter 1"] = 127, ["Parameter 2"] = 127, ["Cut Lo"] = 127,
+    ["Cut Mid"] = 127, ["Cut Hi"] = 127, ["Body Resonance"] = 127, ["Body Scale"] = 127, ["Body Auto"] = 127,
+    ["Body Type"] = 4, ["Master Level"] = 127,
+  },
+  ["Echo"] = {
+    ["Delay Time"] = 127, ["Right Ch Time Offset"] = 127, ["Feedback"] = 127, ["Right Ch Feedback Offset"] = 127,
+    ["Ping-Pong Pan"] = 127, ["Diffuse Spread"] = 127, ["Diffuse Amount"] = 127, ["Input Mode"] = 2,
+    ["Dry/Wet Balance"] = 127, ["Roll Enabled"] = 127, ["Ducking"] = 127, ["Drive Amount"] = 127, ["Drive Type"] = 3,
+    ["Envelope"] = 127, ["Wobble"] = 127, ["Filter Frequency"] = 127, ["Filter Resonance"] = 127, ["LFO Rate"] = 127,
+    ["LFO Amount"] = 127,
+  },
+  ["Pulveriser"] = {
+    ["Squash"] = 127, ["Dirt"] = 127, ["Filter Mode"] = 5, ["Release"] = 127, ["Tone"] = 127,
+    ["Filter Frequency"] = 127, ["Peak"] = 127, ["Volume"] = 127, ["Blend"] = 127, ["Tremor to Frequency"] = 127,
+    ["Tremor Rate"] = 127, ["Tremor Waveform"] = 8, ["Tremor Lag"] = 127, ["Follower to Rate"] = 127,
+    ["Tremor to Volume"] = 127, ["Follower to Frequency"] = 127, ["Follower Threshold"] = 127,
+    ["Follower Attack"] = 127, ["Follower Release"] = 127,
+  },
+  ["BV512"] = {
+    ["Band Count"] = 4, ["Attack"] = 127, ["Decay"] = 127, ["Shift"] = 127, ["HF Emphasis"] = 127, ["Dry/Wet"] = 127,
+    ["Band Level 1"] = 127, ["Band Level 2"] = 127, ["Band Level 3"] = 127, ["Band Level 4"] = 127,
+    ["Band Level 5"] = 127, ["Band Level 6"] = 127, ["Band Level 7"] = 127, ["Band Level 8"] = 127,
+    ["Band Level 9"] = 127, ["Band Level 10"] = 127, ["Band Level 11"] = 127, ["Band Level 12"] = 127,
+    ["Band Level 13"] = 127, ["Band Level 14"] = 127, ["Band Level 15"] = 127, ["Band Level 16"] = 127,
+    ["Band Level 17"] = 127, ["Band Level 18"] = 127, ["Band Level 19"] = 127, ["Band Level 20"] = 127,
+    ["Band Level 21"] = 127, ["Band Level 22"] = 127, ["Band Level 23"] = 127, ["Band Level 24"] = 127,
+    ["Band Level 25"] = 127, ["Band Level 26"] = 127, ["Band Level 27"] = 127, ["Band Level 28"] = 127,
+    ["Band Level 29"] = 127, ["Band Level 30"] = 127, ["Band Level 31"] = 127, ["Band Level 32"] = 127,
+  },
+  ["Neptune"] = {
+    ["Pitch Bend Range"] = 24, ["Vibrato Rate"] = 127, ["Scale Memory"] = 3, ["Semitones"] = 24, ["Mod Wheel"] = 127,
+    ["Catch Zone"] = 580, ["Cent"] = 100, ["Correction Speed"] = 127, ["Preserve Expression"] = 127,
+    ["Formant Shift"] = 127, ["Pitched Signal Level"] = 127, ["Voice Synth Level"] = 127,
+  },
+  ["MClassEQ"] = {
+    ["Low Shelf Frequency"] = 1000, ["Parametric 1 Frequency"] = 1000, ["Parametric 2 Frequency"] = 1000,
+    ["Hi Shelf Frequency"] = 1000, ["Low Shelf Gain"] = 127, ["Parametric 1 Gain"] = 127, ["Parametric 2 Gain"] = 127,
+    ["Hi Shelf Gain"] = 127, ["Low Shelf Q"] = 127, ["Parametric 1 Q"] = 127, ["Parametric 2 Q"] = 127,
+    ["Hi Shelf Q"] = 127,
+  },
+  ["MClassImg"] = {
+    ["Low Width"] = 127, ["X-Over Frequency"] = 127, ["High Width"] = 127, ["Solo Mode"] = 2,
+  },
+  ["MClassComp"] = {
+    ["Input Gain"] = 127, ["Threshold"] = 127, ["Ratio"] = 127, ["Attack"] = 127, ["Release"] = 127,
+    ["Output Gain"] = 127,
+  },
+  ["MClassMax"] = {
+    ["Input Gain"] = 127, ["Attack Speed"] = 2, ["Release Speed"] = 2, ["Output Gain"] = 127,
+    ["Soft Clip Amount"] = 127,
+  },
+  ["RV7"] = {
+    ["Algorithm"] = 9, ["Size"] = 127, ["Decay"] = 127, ["Damping"] = 127, ["Dry/Wet"] = 127,
+  },
+  ["DDL1"] = {
+    ["DelayTime (steps)"] = 15, ["DelayTime (ms)"] = 1999, ["Feedback"] = 127, ["Pan"] = 127,
+    ["Dry/Wet Balance"] = 127,
+  },
+  ["D11"] = {
+    ["Amount"] = 127, ["Foldback"] = 127,
+  },
+  ["ECF42"] = {
+    ["Frequency"] = 127, ["Resonance"] = 127, ["Env Amount"] = 127, ["Velocity"] = 127, ["Attack"] = 127,
+    ["Decay"] = 127, ["Sustain"] = 127, ["Release"] = 127, ["Mode"] = 2,
+  },
+  ["CF101"] = {
+    ["Delay"] = 127, ["Feedback"] = 127, ["Rate"] = 127, ["Modulation Amount"] = 127,
+  },
+  ["PH90"] = {
+    ["Frequency"] = 127, ["Split"] = 127, ["Width"] = 127, ["Rate"] = 127, ["Frequency Modulation"] = 127,
+    ["Feedback"] = 127,
+  },
+  ["UN16"] = {
+    ["Voice Count"] = 2, ["Detune"] = 127, ["Dry/Wet"] = 127,
+  },
+  ["COMP01"] = {
+    ["Ratio"] = 127, ["Threshold"] = 127, ["Attack"] = 127, ["Release"] = 127,
+  },
+  ["PEQ2"] = {
+    ["Filter A Freq"] = 127, ["Filter A Q"] = 127, ["Filter A Gain"] = 127, ["Filter B Freq"] = 127,
+    ["Filter B Q"] = 127, ["Filter B Gain"] = 127,
+  },
+  ["Audiomatic"] = {
+    ["Input Gain"] = 4194304, ["Preset"] = 15, ["Transform"] = 4194304, ["Dry Wet"] = 4194304, ["Volume"] = 4194304,
+  },
+  ["ChanDyn"] = {
+    ["Input Gain"] = 4194304, ["Comp Ratio"] = 4194304, ["Comp Threshold"] = 4194304, ["Comp Release"] = 4194304,
+    ["Gate Hold"] = 4194304, ["Gate Range"] = 4194304, ["Gate Threshold"] = 4194304, ["Gate Release"] = 4194304,
+    ["Mix"] = 4194304,
+  },
+  ["ChanEQ"] = {
+    ["LF Gain"] = 4194304, ["LMF Gain"] = 4194304, ["HMF Gain"] = 4194304, ["HF Gain"] = 4194304,
+    ["LF Frequency"] = 4194304, ["LMF Frequency"] = 4194304, ["HMF Frequency"] = 4194304, ["HF Frequency"] = 4194304,
+    ["HPF Frequency"] = 4194304, ["LMF Q"] = 4194304, ["HMF Q"] = 4194304, ["LPF Frequency"] = 4194304,
+    ["Gain"] = 4194304,
+  },
+  ["MasterComp"] = {
+    ["Threshold"] = 4194304, ["Attack"] = 5, ["Input Gain"] = 4194304, ["Ratio"] = 2, ["Release"] = 4,
+    ["Make-Up Gain"] = 4194304, ["Mix"] = 4194304,
+  },
+  ["Quartet"] = {
+    ["Chorus Delay"] = 4194304, ["Chorus Depth"] = 4194304, ["Chorus Rate"] = 4194304, ["Chorus Feedback"] = 4194304,
+    ["Chorus Width"] = 4194304, ["Chorus DryWet"] = 4194304, ["Effect Select"] = 3, ["BBD Delay"] = 4194304,
+    ["BBD Depth"] = 4194304, ["BBD Rate"] = 4194304, ["BBD Noise"] = 4194304, ["BBD Width"] = 4194304,
+    ["BBD DryWet"] = 4194304, ["FFT Size"] = 3, ["FFT Depth"] = 4194304, ["FFT Start"] = 4194304,
+    ["FFT End"] = 4194304, ["FFT Width"] = 4194304, ["FFT DryWet"] = 4194304, ["Grain Size"] = 4194304,
+    ["Grain Depth"] = 4194304, ["Grain Jitter"] = 4194304, ["Grain Density"] = 4194304, ["Grain Width"] = 4194304,
+    ["Grain DryWet"] = 4194304,
+  },
+  ["Sweeper"] = {
+    ["Filter Drive"] = 4194304, ["Freq"] = 4194304, ["Reso"] = 4194304, ["Filter Type"] = 8, ["Bandwidth"] = 4194304,
+    ["Phaser Stages"] = 40, ["Spread"] = 4194304, ["Feedback"] = 4194304, ["DryWet"] = 4194304, ["Type"] = 2,
+    ["Volume"] = 4194304, ["LFO Freq Mod"] = 4194304, ["Env Freq Mod"] = 4194304, ["LFO Amp Mod"] = 4194304,
+    ["Env Amp Mod"] = 4194304, ["LFO Wave"] = 9, ["LFO Rate"] = 4194304, ["LFO Synced Rate"] = 17,
+    ["Rate Mod"] = 4194304, ["Env Rate"] = 4194304, ["Env Synced Rate"] = 17, ["Trig Thres"] = 4194304,
+    ["Follow Gain"] = 4194304, ["Follow Attack"] = 4194304, ["Follow Release"] = 4194304,
+  },
+  ["Synchronous"] = {
+    ["Dist Amount"] = 4194304, ["Dist Character"] = 4194304, ["Filter Freq"] = 4194304, ["Filter Reso"] = 4194304,
+    ["Dist Type"] = 3, ["Filter Type"] = 3, ["Filter Lag"] = 4194304, ["DryWet"] = 4194304, ["Level"] = 4194304,
+    ["Master Level"] = 4194304, ["Delay  Amount"] = 4194304, ["Delay Time"] = 4194304, ["Delay Feedback"] = 4194304,
+    ["Delay Synched Time"] = 15, ["Delay Pan"] = 4194304, ["Reverb Amount"] = 4194304, ["Reverb Decay"] = 4194304,
+    ["Reverb Size"] = 4194304, ["Reverb Damp"] = 4194304,
+  },
+  ["GuitarAmp"] = {
+    ["Amp Switch"] = 4, ["Cab Switch"] = 4, ["Gate"] = 4194304, ["Gain"] = 4194304, ["Bass"] = 4194304,
+    ["Mid"] = 4194304, ["Treble"] = 4194304, ["Poweramp Gain"] = 4194304, ["Volume"] = 4194304,
+  },
+  ["BassAmp"] = {
+    ["Amp Switch"] = 2, ["Cab Switch"] = 3, ["Drive"] = 4194304, ["Bass"] = 4194304, ["Middle"] = 4194304,
+    ["Mid Freq"] = 4, ["Treble"] = 4194304, ["Volume"] = 4194304,
+  },
+  ["StereoTool"] = {
+    ["Widening"] = 4194304, ["Low Bypass"] = 4194304, ["Frequency"] = 4194304,
+  },
+  ["RPG8"] = {
+    ["Velocity/Manual"] = 128, ["Mode"] = 4, ["Octave"] = 3, ["Insert"] = 4, ["Octave Shift"] = 6, ["Rate"] = 16383,
+    ["Gate Length"] = 127, ["Pattern Step Count"] = 14,
+  },
+  ["LineMixer"] = {
+    ["Channel 1 Level"] = 127, ["Channel 2 Level"] = 127, ["Channel 3 Level"] = 127, ["Channel 4 Level"] = 127,
+    ["Channel 5 Level"] = 127, ["Channel 6 Level"] = 127, ["Aux Return Level"] = 127, ["Master Level"] = 127,
+    ["Channel 1 Pan"] = 127, ["Channel 2 Pan"] = 127, ["Channel 3 Pan"] = 127, ["Channel 4 Pan"] = 127,
+    ["Channel 5 Pan"] = 127, ["Channel 6 Pan"] = 127, ["Channel 1 Aux Send"] = 127, ["Channel 2 Aux Send"] = 127,
+    ["Channel 3 Aux Send"] = 127, ["Channel 4 Aux Send"] = 127, ["Channel 5 Aux Send"] = 127,
+    ["Channel 6 Aux Send"] = 127,
+  },
+  ["Master"] = {
+    ["Threshold"] = 127, ["Ratio"] = 2, ["Attack"] = 5, ["Release"] = 4, ["Make-Up Gain"] = 127, ["Rotary 1"] = 127,
+    ["Rotary 2"] = 127, ["Rotary 3"] = 127, ["Rotary 4"] = 127, ["Master Level"] = 1000, ["Ctrl Room Source"] = 2,
+    ["Ctrl Room FX Select"] = 7, ["Ctrl Room Level"] = 127, ["FX1 Send Level"] = 127, ["FX2 Send Level"] = 127,
+    ["FX3 Send Level"] = 127, ["FX4 Send Level"] = 127, ["FX5 Send Level"] = 127, ["FX6 Send Level"] = 127,
+    ["FX7 Send Level"] = 127, ["FX8 Send Level"] = 127, ["FX1 Return Level"] = 127, ["FX2 Return Level"] = 127,
+    ["FX3 Return Level"] = 127, ["FX4 Return Level"] = 127, ["FX5 Return Level"] = 127, ["FX6 Return Level"] = 127,
+    ["FX7 Return Level"] = 127, ["FX8 Return Level"] = 127, ["FX1 Pan"] = 200, ["FX2 Pan"] = 200, ["FX3 Pan"] = 200,
+    ["FX4 Pan"] = 200, ["FX5 Pan"] = 200, ["FX6 Pan"] = 200, ["FX7 Pan"] = 200, ["FX8 Pan"] = 200,
+  },
+}
+-- @@ranges end

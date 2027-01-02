@@ -4903,3 +4903,6 @@ Map	Transport Button 25		Move Loop Left
 Map	Transport Button 26		Move Loop Right
 Map	Transport Button 31		Precount On/Off
 Map	Transport Button 32		Stop
+// The loops' clock (1.3), output only, never shown: 15360 a beat, and 1/1000 BPM
+Map	Transport Position		Song Position
+Map	Transport Tempo		Tempo

@@ -4,7 +4,7 @@ A Reason Remote control surface for the [OXI E16](https://oxiinstruments.com/) t
 
 Click a device in Reason and the E16 follows it: the screen shows the device's name, the page, and a label for each of the 16 knobs, and each knob's ring lights in a color that tells you what it does (envelope, filter, pitch, modulation…). Turn a knob and the header shows the parameter and its value. With no device selected, the E16 becomes a transport and song controller.
 
-**New here?** The [QuickStart guide (PDF)](docs/QUICKSTART.pdf) shows how it works in six pages of pictures.
+**New here?** The [QuickStart guide (PDF)](docs/QUICKSTART.pdf) shows how it works in seven pages of pictures.
 
 > Unofficial. Not made or supported by OXI Instruments or Reason Studios.
 
@@ -17,7 +17,9 @@ Click a device in Reason and the E16 follows it: the screen shows the device's n
 - **Pages on Shift.** Hold Shift to see the device's pages and press a push to jump to one.
 - **Pushes do things too.** Each page has its own set of switches on the pushes (filter on, sync, mute, pattern select…).
 - **Patch browsing on knob 16.** One patch per detent, however fast you turn, with the patch name in the header.
-- **Song page.** Play / Stop, Record, Loop, tempo, click, locators, undo / redo, loop points, and track select. It shows whenever no mapped device is selected, and Shift + push 15 brings it up over any device. Pin it (Shift + push 14) to keep it up while you click around in Reason.
+- **Morph.** Store up to four states of a device and move between them with one knob, a push, or a glide of up to 60 seconds. Random makes variations of your sound.
+- **Loop.** Record knob turns and hear them play back in step with Reason, up to 12 knobs per device, each with its own length. Loops of several knobs fill Reason's Undo history: read [Loop](docs/USER_GUIDE.md#loop) in the user guide first.
+- **Song page.** Play / Stop, Record, Loop, tempo, click, locators, undo / redo, loop points, and track select. It shows whenever no mapped device is selected, and Shift + push 15 brings it up over any device. Pin it (Shift + push 14 on the Song page) to keep it up while you click around in Reason.
 
 ## Requirements
 
@@ -145,8 +147,10 @@ Reason remembers a surface's controls, so remove and re-add the surface when you
 | Press a push | Toggle the switch under that knob on the current page |
 | Hold **Shift** | See the device's pages |
 | **Shift** + push 1–12 | Go to that page |
-| **Shift** + push 14 | Pin the Song page, so selecting a device doesn't take the E16 off it (again: unpin) |
+| **Shift** + push 13 | Morph page: store up to four states of the device and move between them with one knob, a push, or a timed glide (again: back). See [Morph](docs/USER_GUIDE.md#morph) |
+| **Shift** + push 14 | Loop page: record knob turns that play back in step with Reason (again: back). See [Loop](docs/USER_GUIDE.md#loop) |
 | **Shift** + push 15 | Song page over the current device (again: back) |
+| **Shift** + push 14 on the Song page | Pin it, so selecting a device doesn't take the E16 off it (again: unpin) |
 | **Shift** + push 16 | Leave Remote mode and use your E16 scenes until you select another device |
 | Knob 16 on page 1 | Browse patches |
 

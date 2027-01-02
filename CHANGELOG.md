@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.3.0 (2027-01-01)
+
+The first release since 1.1.0: 1.2 was never published, and its feature, Morph, is in this one.
+
+### Added
+
+- **Morph.** Shift + push 13 opens a page that stores up to four states of the device in focus, the points A to D. One knob goes along them, and a push goes straight to one, at once or as a glide of up to 60 seconds. Random fills a point with a variation of your sound and leaves level and pitch alone. Each device keeps its own points while Reason runs. See [Morph](docs/USER_GUIDE.md#morph) in the user guide.
+- **Loop.** Shift + push 14 opens a page that records your knob turns and plays them back in step with Reason, through tempo changes, Reason's loop and jumps. Up to 12 knobs per device, each with its own length from 1 beat to 16 bars. Stopping a loop puts its knob back. Loops of several knobs fill Reason's Undo history within seconds: read [Loop](docs/USER_GUIDE.md#loop) in the user guide first.
+
+### Changed
+
+- **Shift + push 14 pins the Song page only while you are on it.** From a device page, press Shift + push 15 first. Over a device, Shift + push 14 is the Loop page.
+- **Updating needs the surface removed and added again,** because it has two new controls (the song position and the tempo). The steps are in the [README](README.md#updating-to-a-new-version).
+- The QuickStart guide has a page on Morph and Loop.
+
+### Fixed
+
+- A cell could keep showing the previous page if you opened and closed a page very quickly.
+
 ## 1.1.0 (2026-12-31)
 
 ### New devices
